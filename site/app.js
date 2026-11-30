@@ -7,6 +7,7 @@
   var REPO = 'https://github.com/Tharun2075/off-hours-ledger';
   var STALE_MIN = 45;
   var PAGE = 50;
+  var SAMPLE_DETAIL = { 2: 1, 3: 1, 4: 1, 6: 1, 7: 1, 8: 1, 9: 1, 14: 1 };
 
   var S = { base: RAW, sample: false, fetchedAt: null, summary: null, assets: [],
             q: '', type: '', sortK: null, sortDir: 1, page: 0, cache: {}, errors: [] };
@@ -57,6 +58,9 @@
 
   function getJSON(path) {
     if (S.cache[path]) return S.cache[path];
+    // the bundled sample carries hourly detail for these assets only; skip the request for the rest
+    var m = S.sample && /^asset\/(\d+)\.json$/.exec(path);
+    if (m && !SAMPLE_DETAIL[m[1]]) return Promise.reject(new Error('not in sample: ' + path));
     var p = fetch(S.base + path, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + path);
       return r.json();
