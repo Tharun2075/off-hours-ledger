@@ -14,6 +14,16 @@ The live line reads: *"N tokenized securities trading >1% away from Friday's clo
 
 These are historical statistics about past weekends. The project makes no predictions and gives no advice.
 
+## Live page
+
+https://tharun2075.github.io/off-hours-ledger/
+
+A static page (in `site/`) that reads the JSON in `data/derived/` straight from this repo: the live headline,
+every tracked security with its weekend record, an hourly chart per weekend, and a receipt for every number
+(endpoint, parameters, time, HTTP status, credit count, raw response). If the data cannot be fetched it falls back to
+the bundled sample and says "sample data". No API key is ever sent to the browser.
+Informational purposes only. Not financial advice.
+
 ## Who it is for
 
 - People who hold or track tokenized securities and want to know how often weekend prices carried into Monday.

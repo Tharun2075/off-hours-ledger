@@ -1,0 +1,1 @@
+{"receipt_id":"r20261005T1530-q","ts":"2026-10-05T15:30:00Z","endpoint":"/v5/real-world-assets/quotes/latest","params":{"id":"batch","convert":"USD"},"http":200,"error_code":"0","credit_count":1,"raw_url":"https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/main/data/raw/r20261005T1530-q.json.gz"}

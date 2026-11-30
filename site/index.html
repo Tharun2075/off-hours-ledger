@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-Hours Ledger: did the weekend move stick?</title>
+<meta name="description" content="Tokenized securities trade while their stock market is closed. Off-Hours Ledger records each weekend move and checks whether Monday's open kept it.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="brand-tokens/tokens.css">
+<link rel="stylesheet" href="app.css">
+<script>try{var t=localStorage.getItem('ohl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-stuck" viewBox="0 0 16 16"><path d="M2 11h5V5h7M11 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-faded" viewBox="0 0 16 16"><path d="M2 11h5V5h3v6h4M11 8l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-none" viewBox="0 0 16 16"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-sample" viewBox="0 0 16 16"><path d="M6 2h4M7 2v4L3 13.5h10L9 6V2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-error" viewBox="0 0 16 16"><path d="M8 2l6.5 12h-13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.5v3.5M8 11.5v1.2" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13 10A6 6 0 0 1 6 3a6 6 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#/"><img src="assets/mark.svg" alt="" width="28" height="28"><span>Off-Hours Ledger</span></a>
+  <nav class="barnav" aria-label="Sections">
+    <a href="#/assets">Assets</a>
+    <a href="#/issuers">Issuers</a>
+    <a href="#/how">How it works</a>
+    <button type="button" id="theme" class="ghost" aria-label="Switch light or dark theme"><svg class="ic"><use href="#i-moon"/></svg></button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="headline">
+    <p class="kicker" id="state">Loading the ledger…</p>
+    <h1 id="headline" aria-live="polite">Did the weekend move stick?</h1>
+    <p class="sub" id="sub"></p>
+    <div class="flags" id="flags"></div>
+  </section>
+
+  <section id="detail" class="detail" hidden aria-labelledby="d-title"></section>
+
+  <section id="assets" class="block" aria-labelledby="assets-h">
+    <div class="block-head">
+      <h2 id="assets-h">Every tracked security</h2>
+      <p class="note">A move <em>stuck</em> when Monday's first hour kept the weekend's direction. Click a symbol for its hourly chart; click any number for the API call behind it.</p>
+    </div>
+    <div class="tools">
+      <label class="search"><span class="vh">Search by symbol or name</span><input id="q" type="search" placeholder="Search symbol or name" autocomplete="off"></label>
+      <div class="seg" role="group" aria-label="Asset type">
+        <button type="button" data-type="" aria-pressed="true">All</button>
+        <button type="button" data-type="stock" aria-pressed="false">Stocks</button>
+        <button type="button" data-type="etf" aria-pressed="false">ETFs</button>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table class="grid" id="atable">
+        <caption class="vh">Tokenized securities and their weekend record</caption>
+        <thead><tr>
+          <th scope="col" data-k="symbol"><button type="button">Symbol</button></th>
+          <th scope="col" data-k="name" class="c-name"><button type="button">Name</button></th>
+          <th scope="col" data-k="asset_type"><button type="button">Type</button></th>
+          <th scope="col" data-k="n_weekends" class="r"><button type="button">Weekends</button></th>
+          <th scope="col" data-k="stick_rate" class="r"><button type="button">Stick rate</button></th>
+          <th scope="col" data-k="last_drift_pct" class="r"><button type="button">Last drift</button></th>
+          <th scope="col" data-k="last_gap_pct" class="r"><button type="button">Last gap</button></th>
+          <th scope="col" data-k="last_stuck"><button type="button">Last weekend</button></th>
+        </tr></thead>
+        <tbody id="arows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button type="button" id="prev" class="ghost">Previous</button>
+      <span id="pinfo" aria-live="polite"></span>
+      <button type="button" id="next" class="ghost">Next</button>
+    </div>
+  </section>
+
+  <section id="issuers" class="block" aria-labelledby="issuers-h">
+    <div class="block-head"><h2 id="issuers-h">By issuer</h2>
+      <p class="note">The same stock can trade as several tokens from different issuers.</p></div>
+    <div id="issuers-body"></div>
+  </section>
+
+  <section id="how" class="block two" aria-labelledby="how-h">
+    <div>
+      <h2 id="how-h">How it works</h2>
+      <p>Every hour a small job asks the API for the price of each tokenized security. For each weekend it keeps three prices: the last one at Friday's close, the last one before Monday's open, and the first one an hour after the open.</p>
+      <p><strong>Drift</strong> is the weekend move (pre-open price against Friday's close). <strong>Gap</strong> is where the stock stood an hour into Monday. The move <strong>stuck</strong> when both point the same way, and <strong>faded</strong> when they do not.</p>
+      <p><a href="https://github.com/Tharun2075/off-hours-ledger#how-it-works">Full method and the API endpoints used</a></p>
+    </div>
+    <div id="feedback">
+      <h2>API feedback</h2>
+      <p>What helped and what got in the way while building on the real-world-assets endpoints, including the paging limit we hit and the receipt for it.</p>
+      <p><a href="https://github.com/Tharun2075/off-hours-ledger#api-feedback">Read the API feedback</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>Informational purposes only. Not financial advice.</strong> A historical record of tokenized securities; no forecasts.</p>
+  <p>Data: CoinMarketCap API. Not affiliated. <a href="https://github.com/Tharun2075/off-hours-ledger">Source code and data on GitHub</a> (MIT).</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden tabindex="-1">
+  <div class="dr-head">
+    <h2 id="dr-title">Receipt</h2>
+    <button type="button" class="ghost" id="dr-close">Close <kbd>Esc</kbd></button>
+  </div>
+  <div id="dr-body"></div>
+</aside>
+<script src="app.js" defer></script>
+</body>
+</html>
