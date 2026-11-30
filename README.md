@@ -47,7 +47,7 @@ Informational purposes only. Not financial advice.
 |---|---|---|
 | `/v5/real-world-assets/map` | list tokenized stocks and ETFs, refreshed once a day | 0 |
 | `/v5/real-world-assets/quotes/latest` | price, per-token quotes and `last_updated` for every asset | 1 per 250 assets |
-| `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`), 14 weekends back to 2026-08-28 | 1 per 100 data points |
+| `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`); Basic serves one month back, so 4 full weekends (2026-11-06 to 11-27) plus part of 10-30 | 1 per 100 data points |
 
 Details, parameters and error handling: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).
 `uv run python scripts/check_endpoints.py` fails if this list and the code disagree.
@@ -65,8 +65,10 @@ The API key is sent only as a request header and is never written to receipts or
 
 ## Budget
 
-On the Basic plan (15,000 credits a month), the schedule measured over November 2025 takes 1,766 samples.
-That is 12% of the monthly credits, and no day goes over 96. See [docs/BUDGET.md](docs/BUDGET.md).
+December 2026 on Basic (15,000 credits): 912 tokenized assets cost 4 credits per sample, and the schedule takes
+1,589 samples = 6,356 credits (42%). The daily cap of 400 bounds the month at 12,400 even if every call is retried,
+so the key still has at least 5,000 credits left on 25 December. `ohl derive` costs 0.
+See [docs/BUDGET.md](docs/BUDGET.md); reproduce with `uv run python scripts/budget.py 2026-12 912 25`.
 
 ## API feedback
 
@@ -104,7 +106,23 @@ When the `CMC_API_KEY` secret is empty, it logs a skip line and does nothing.
 
 ## Licence
 
-MIT. Market calendar from `exchange_calendars` (Apache-2.0), HTTP via `httpx` (BSD-3-Clause).
+MIT (see [LICENSE](LICENSE)).
+
+## Third-party licences
+
+Runtime dependencies, installed by `uv sync`, not copied into this repo:
+
+| Package | Licence | Pulled in by |
+|---|---|---|
+| exchange_calendars | Apache-2.0 | direct (NYSE calendar) |
+| httpx, httpcore | BSD-3-Clause | direct (HTTP) |
+| pandas, numpy, toolz, python-dateutil, idna | BSD-3-Clause (numpy also MIT/Zlib/0BSD/CC0 parts) | exchange_calendars, httpx |
+| anyio, h11, pyluach, korean_lunar_calendar | MIT | httpx, exchange_calendars |
+| tzdata | Apache-2.0 | exchange_calendars |
+| certifi | MPL-2.0 (unmodified) | httpx |
+| typing_extensions | PSF-2.0 | anyio (transitive) |
+
+Test only: pytest, pluggy, iniconfig (MIT), packaging (Apache-2.0 or BSD-2-Clause), Pygments (BSD-2-Clause).
 
 ---
 
