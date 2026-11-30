@@ -174,3 +174,30 @@ def test_skip_mode_makes_no_calls(data_dir):
     replay, _, store, client = make(data_dir, tue, OK_SCRIPT)
     rep = sampler.run(tue, client, store)
     assert rep.status == "skip" and replay.calls == []
+
+
+def test_map_pages_at_250_and_never_sends_a_bigger_limit(data_dir, now):
+    """Live 2026-11-30: map with limit=500 -> 400/4001 "Must be an integer between 1 and 250"."""
+    import httpx
+
+    sent = []
+    total = {"stock": 260, "etf": 3}
+
+    def transport(request):
+        q = request.url.params
+        if request.url.path == QUOTES_LATEST:
+            return httpx.Response(200, json={"status": {"error_code": 0, "credit_count": 1}, "data": {"rwa_assets": []}})
+        limit, start = int(q["limit"]), int(q["start"])
+        sent.append((q["asset_type"], start, limit))
+        if limit > 250:
+            return httpx.Response(400, json={"status": {"error_code": 4001, "credit_count": 0,
+                                  "error_message": "limit: '500' is not valid. Must be an integer between 1 and 250."}})
+        n = max(0, min(limit, total[q["asset_type"]] - start + 1))
+        page = [{"rwa_id": start + i + (0 if q["asset_type"] == "stock" else 10_000), "has_tokens": True} for i in range(n)]
+        return httpx.Response(200, json={"status": {"error_code": 0, "credit_count": 0}, "data": {"rwa_assets": page}})
+
+    client = CMCClient(FAKE_KEY, data_dir=data_dir, transport=transport, clock=lambda: now)
+    ids, err = sampler.refresh_ids(client, Store(data_dir), now)
+    assert err is None
+    assert len(ids) == 263
+    assert sent == [("stock", 1, 250), ("stock", 251, 250), ("etf", 1, 250)]

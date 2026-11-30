@@ -12,7 +12,7 @@ from .store import Store
 
 ASSET_TYPES = ("stock", "etf")
 STALE_AFTER = timedelta(minutes=30)
-MAP_PAGE = 500
+MAP_PAGE = 250  # map rejects limit > 250 with 400/4001 (docs/FEEDBACK-NOTES.md F5)
 QUOTES_CHUNK = 250  # 1 credit per 250 assets
 STOP = {"rate_limited", "daily_cap", "monthly_cap", "ip_limit", "plan_locked", "window_locked",
         "auth_error", "http_error", "budget"}

@@ -1,0 +1,2 @@
+{"credit_count": 0, "endpoint": "/v5/real-world-assets/map", "error_code": 4001, "http_status": 400, "params": {"asset_type": "stock", "limit": 500, "start": 1}, "raw_path": "data/raw/2026/11/30/183320-v5-real-world-assets-map-0.json.gz", "ts": "2026-11-30T18:33:20Z"}
+{"credit_count": 0, "endpoint": "/v5/real-world-assets/map", "error_code": 0, "http_status": 200, "params": {"asset_type": "stock", "limit": 250, "start": 1}, "raw_path": "data/raw/2026/11/30/183320-v5-real-world-assets-map-1.json.gz", "ts": "2026-11-30T18:33:20Z"}
