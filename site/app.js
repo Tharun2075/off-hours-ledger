@@ -384,6 +384,7 @@
     p.then(function (ids) {
       if (!ids || !ids.length) throw new Error('none');
       return Promise.all(ids.map(function (rid) {
+        if (!/^[A-Za-z0-9_-]+$/.test(rid)) return { receipt_id: String(rid), _missing: true };
         return getJSON('receipts/' + rid + '.json').catch(function () { return { receipt_id: rid, _missing: true }; });
       }));
     }).then(function (rs) {
@@ -400,7 +401,7 @@
       ['Called at', utc(r.ts)], ['HTTP', String(r.http)], ['error_code', String(r.error_code)],
       ['credit_count', String(r.credit_count)], ['Receipt', r.receipt_id]];
     var dl = el('dl', { cls: 'rc' }, rows.map(function (x) { return el('div', null, [el('dt', { text: x[0] }), el('dd', { text: x[1] == null ? '—' : x[1] })]); }));
-    if (r.raw_url) dl.append(el('div', null, [el('dt', { text: 'Raw response' }),
+    if (r.raw_url && r.raw_url.indexOf(RAW_OK) === 0) dl.append(el('div', null, [el('dt', { text: 'Raw response' }),
       el('dd', null, [el('a', { href: r.raw_url, target: '_blank', rel: 'noopener', text: 'Open the saved body' })])]));
     return dl;
   }
@@ -436,11 +437,13 @@
     });
   }
 
+  var RAW_OK = 'https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/';
+
   // ---------- routing ----------
   function route() {
     var h = location.hash || '#/';
-    var m = h.match(/^#\/asset\/([^/?#]+)/);
-    if (m) { renderDetail(decodeURIComponent(m[1])); return; }
+    var m = h.match(/^#\/asset\/(\d+)$/);
+    if (m) { renderDetail(m[1]); return; }
     $('detail').hidden = true;
     if (ro) { ro.disconnect(); ro = null; }
     var sec = { '#/assets': 'assets', '#/issuers': 'issuers', '#/how': 'how', '#/feedback': 'feedback' }[h];
