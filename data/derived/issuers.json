@@ -9,10 +9,10 @@
   "n_stuck": 912,
   "n_tokens": 1218,
   "receipt_ids": [
-   "1b72deb254a1",
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
+   "54d97e666627",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -30,10 +30,10 @@
   "n_stuck": 813,
   "n_tokens": 592,
   "receipt_ids": [
-   "1b72deb254a1",
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
+   "54d97e666627",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -51,10 +51,10 @@
   "n_stuck": 563,
   "n_tokens": 233,
   "receipt_ids": [
-   "1b72deb254a1",
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
+   "54d97e666627",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -72,10 +72,10 @@
   "n_stuck": 685,
   "n_tokens": 325,
   "receipt_ids": [
-   "1b72deb254a1",
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
+   "54d97e666627",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -93,10 +93,10 @@
   "n_stuck": 453,
   "n_tokens": 123,
   "receipt_ids": [
-   "1b72deb254a1",
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
+   "54d97e666627",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -114,10 +114,10 @@
   "n_stuck": 415,
   "n_tokens": 111,
   "receipt_ids": [
-   "1b72deb254a1",
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
+   "54d97e666627",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -135,10 +135,10 @@
   "n_stuck": 308,
   "n_tokens": 71,
   "receipt_ids": [
-   "1b72deb254a1",
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
+   "54d97e666627",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -156,7 +156,7 @@
   "n_stuck": 94,
   "n_tokens": 91,
   "receipt_ids": [
-   "cabafcdfd4e0",
+   "3891b529c507",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -174,9 +174,9 @@
   "n_stuck": 57,
   "n_tokens": 16,
   "receipt_ids": [
-   "b25a80c5e917",
-   "cabafcdfd4e0",
-   "e40f61c344b7",
+   "097ba073a008",
+   "2f1da2fbde49",
+   "3891b529c507",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -194,7 +194,7 @@
   "n_stuck": 50,
   "n_tokens": 12,
   "receipt_ids": [
-   "cabafcdfd4e0",
+   "3891b529c507",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -212,7 +212,7 @@
   "n_stuck": 8,
   "n_tokens": 22,
   "receipt_ids": [
-   "cabafcdfd4e0",
+   "3891b529c507",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -230,7 +230,7 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "cabafcdfd4e0",
+   "3891b529c507",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -248,7 +248,7 @@
   "n_stuck": 3,
   "n_tokens": 1,
   "receipt_ids": [
-   "cabafcdfd4e0",
+   "3891b529c507",
    "553c4f4772c6",
    "352cece84192"
   ],
@@ -266,7 +266,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "cabafcdfd4e0",
+   "3891b529c507",
    "553c4f4772c6",
    "352cece84192"
   ],
