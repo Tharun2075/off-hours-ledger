@@ -244,7 +244,11 @@ def issuers(latest_live: dict, per_asset: dict) -> list[dict]:
 
 
 def coverage(data_dir: Path, recs: list[dict], pts: dict, weeks) -> list[dict]:
-    """Per Friday: ids asked for, ids with >= 2 points inside the closed band, ids whose price moved there."""
+    """Per Friday: ids asked for, ids with >= 2 points inside the closed band, ids whose price moved there.
+
+    n_refused counts ids whose history call was refused (e.g. 403/1014: Basic serves one month back);
+    status is "ok", "partial" (some refused), "refused" (all refused) or "not_asked".
+    """
     has_tokens = set()
     mp = data_dir / "backfill" / "map.json"
     if mp.exists():
@@ -254,18 +258,21 @@ def coverage(data_dir: Path, recs: list[dict], pts: dict, weeks) -> list[dict]:
         has_tokens = {r["rwa_id"] for r in rows if isinstance(r, dict) and r.get("has_tokens")}
     out = []
     for f, w in weeks:
-        asked = set()
+        asked, refused = set(), set()
         for r in recs:
             if r["endpoint"] != backfill.QUOTES_HISTORICAL:
                 continue
             s, e = _t(r["params"]["time_start"]), _t(r["params"]["time_end"])
             if s <= w.open and e >= w.close:
-                asked |= {int(i) for i in str(r["params"]["rwa_id"]).split(",") if i}
+                ids = {int(i) for i in str(r["params"]["rwa_id"]).split(",") if i}
+                (asked if backfill._ok(r) else refused).update(ids)
+        refused -= asked
         inside = {rid: [p for ts, (p, _) in d.items() if w.close <= ts <= w.open] for rid, d in pts.items()}
         ge2 = {rid for rid, ps in inside.items() if len(ps) >= 2}
         moved = {rid for rid in ge2 if len(set(inside[rid])) > 1}
         out.append({"friday": str(f), "close": _z(w.close), "open": _z(w.open),
-                    "n_asked": len(asked), "n_asked_has_tokens": len(asked & has_tokens) if has_tokens else None,
+                    "status": ("ok" if not refused else "partial") if asked else ("refused" if refused else "not_asked"),
+                    "n_asked": len(asked), "n_refused": len(refused), "n_asked_has_tokens": len(asked & has_tokens) if has_tokens else None,
                     "n_ge2_points": len(ge2), "n_changed": len(moved),
                     "pct_changed": round(100 * len(moved) / len(ge2), 1) if ge2 else None})
     return out

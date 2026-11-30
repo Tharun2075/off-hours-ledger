@@ -66,6 +66,7 @@ def test_derive_writes_contract(tmp_path, monkeypatch, capsys):
     assert files[f"receipts/{rid}.json"]["raw_url"].endswith("data/raw/backfill/h1.json.gz")
     cov = files["coverage.json"][0]
     assert (cov["n_asked"], cov["n_asked_has_tokens"], cov["n_ge2_points"], cov["n_changed"]) == (3, 2, 2, 1)
+    assert (cov["status"], cov["n_refused"]) == ("ok", 0)
     assert [a["symbol"] for a in files["assets.json"]] == ["AAA", "BBB"]
     text = json.dumps(files).lower()
     for word in ("buy", "sell", "hold"):
@@ -78,6 +79,23 @@ def test_derive_writes_contract(tmp_path, monkeypatch, capsys):
     assert first["written"] > 0
     cli.main(["derive"])
     assert json.loads(capsys.readouterr().out)["written"] == 0
+
+
+def test_coverage_marks_refused_weekend(tmp_path):
+    src, data = tmp_path / "bf", tmp_path / "repo" / "data"
+    make_backfill(src)
+    # a refused (403/1014) call for the 2026-09-04 weekend, like the windows Basic does not serve
+    old = {"ts": "2026-11-30T18:49:00+00:00", "endpoint": "/v5/real-world-assets/quotes/historical",
+           "params": {"rwa_id": "1,2", "time_start": "2026-09-04T19:00:00Z", "time_end": "2026-09-08T16:00:00Z",
+                      "interval": "hourly", "skip_invalid": "true"},
+           "http": 403, "error_code": "1014", "credit_count": 0, "raw": "raw/h0.json.gz"}
+    (src / "raw" / "h0.json.gz").write_bytes(gzip.compress(b'{"status": {"error_code": "1014"}}'))
+    with (src / "receipts.jsonl").open("a") as fh:
+        fh.write(json.dumps(old) + "\n")
+    backfill.import_dir(src, data)
+    cov = {c["friday"]: c for c in publish.build(data, datetime(2026, 9, 10, tzinfo=timezone.utc))["coverage.json"]}
+    assert (cov["2026-09-04"]["status"], cov["2026-09-04"]["n_refused"], cov["2026-09-04"]["n_asked"]) == ("refused", 2, 0)
+    assert cov["2026-08-28"]["status"] == "ok"
 
 
 def test_backfill_cli_respects_budget(tmp_path, monkeypatch, capsys):
