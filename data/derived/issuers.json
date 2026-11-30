@@ -4,13 +4,17 @@
   "issuer_name": "Backed Assets",
   "median_abs_drift_pct": 1.42,
   "n_asset_weekends": 1144,
-  "n_assets": 233,
+  "n_assets": 685,
   "n_scored": 1087,
   "n_stuck": 912,
   "n_tokens": 1218,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "1b72deb254a1",
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.839,
@@ -21,51 +25,63 @@
   "issuer_name": "Ondo Assets",
   "median_abs_drift_pct": 0.9,
   "n_asset_weekends": 1071,
-  "n_assets": 217,
+  "n_assets": 241,
   "n_scored": 956,
   "n_stuck": 813,
   "n_tokens": 592,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "1b72deb254a1",
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8504,
   "website": "https://ondo.finance/"
  },
  {
-  "issuer_id": "695e11f774b54210f3b95dc3",
-  "issuer_name": "NA (Derivatives)",
-  "median_abs_drift_pct": 1.69,
-  "n_asset_weekends": 830,
-  "n_assets": 172,
-  "n_scored": 817,
-  "n_stuck": 685,
-  "n_tokens": 325,
-  "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
-  ],
-  "source": "asset_level",
-  "stick_rate": 0.8384,
-  "website": null
- },
- {
   "issuer_id": "6a72fe7072996604d45c6733",
   "issuer_name": "Coinbase",
   "median_abs_drift_pct": 1.52,
   "n_asset_weekends": 713,
-  "n_assets": 143,
+  "n_assets": 228,
   "n_scored": 693,
   "n_stuck": 563,
   "n_tokens": 233,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "1b72deb254a1",
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8124,
   "website": "https://www.coinbase.com/en-sg/tokenize"
+ },
+ {
+  "issuer_id": "695e11f774b54210f3b95dc3",
+  "issuer_name": "NA (Derivatives)",
+  "median_abs_drift_pct": 1.69,
+  "n_asset_weekends": 830,
+  "n_assets": 173,
+  "n_scored": 817,
+  "n_stuck": 685,
+  "n_tokens": 325,
+  "receipt_ids": [
+   "1b72deb254a1",
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8384,
+  "website": null
  },
  {
   "issuer_id": "6a2aed5097c45356b1a5f710",
@@ -77,8 +93,12 @@
   "n_stuck": 453,
   "n_tokens": 123,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "1b72deb254a1",
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8467,
@@ -89,13 +109,17 @@
   "issuer_name": "Robinhood",
   "median_abs_drift_pct": 1.9,
   "n_asset_weekends": 523,
-  "n_assets": 105,
+  "n_assets": 110,
   "n_scored": 507,
   "n_stuck": 415,
   "n_tokens": 111,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "1b72deb254a1",
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8185,
@@ -111,8 +135,12 @@
   "n_stuck": 308,
   "n_tokens": 71,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "1b72deb254a1",
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8775,
@@ -123,13 +151,14 @@
   "issuer_name": "Dinari Assets",
   "median_abs_drift_pct": 1.15,
   "n_asset_weekends": 117,
-  "n_assets": 24,
+  "n_assets": 27,
   "n_scored": 113,
   "n_stuck": 94,
   "n_tokens": 91,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "cabafcdfd4e0",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8319,
@@ -145,8 +174,11 @@
   "n_stuck": 57,
   "n_tokens": 16,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "b25a80c5e917",
+   "cabafcdfd4e0",
+   "e40f61c344b7",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8143,
@@ -162,8 +194,9 @@
   "n_stuck": 50,
   "n_tokens": 12,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "cabafcdfd4e0",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.9091,
@@ -179,8 +212,9 @@
   "n_stuck": 8,
   "n_tokens": 22,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "cabafcdfd4e0",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8,
@@ -196,8 +230,9 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "cabafcdfd4e0",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8,
@@ -213,8 +248,9 @@
   "n_stuck": 3,
   "n_tokens": 1,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "cabafcdfd4e0",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.6,
@@ -230,8 +266,9 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "61fae2e91b22",
-   "553c4f4772c6"
+   "cabafcdfd4e0",
+   "553c4f4772c6",
+   "352cece84192"
   ],
   "source": "asset_level",
   "stick_rate": 0.8,

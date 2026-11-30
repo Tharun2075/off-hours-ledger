@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-11-30T21:25:12Z",
+ "generated_at": "2026-11-30T22:10:28Z",
  "header": {
-  "as_of": "2026-11-30T18:47:43Z",
+  "as_of": "2026-11-30T22:10:20Z",
   "key_usage": {
-   "day_used": 3281,
-   "month_left": 11719,
+   "day_used": 3290,
+   "month_left": 11710,
    "month_limit": 15000,
-   "month_used": 3281,
-   "receipt_id": "3f9b0e0b4cbe",
+   "month_used": 3290,
+   "receipt_id": "eaa804d5a5a5",
    "reset": "2026-12-01T00:00:00.000Z",
-   "ts": "2026-11-30T19:52:19Z"
+   "ts": "2026-11-30T22:10:27Z"
   },
   "last_fault": null,
-  "n_away_1pct": 0,
+  "n_away_1pct": 230,
   "n_tracked": 362,
-  "receipt_id": "0db61372decd",
+  "receipt_id": "cabafcdfd4e0",
   "ref_friday_close_ts": "2026-11-27T18:00:00Z",
-  "source": "last_weekend"
+  "source": "live"
  },
  "market_state": "closed",
  "next_open": "2026-12-01T14:30:00Z",
