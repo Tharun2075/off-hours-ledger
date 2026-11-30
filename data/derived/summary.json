@@ -1,11 +1,12 @@
 {
- "generated_at": "2026-11-30T18:52:45Z",
+ "generated_at": "2026-11-30T19:19:33Z",
  "header": {
-  "as_of": null,
+  "as_of": "2026-11-30T18:47:43Z",
   "n_away_1pct": 0,
-  "n_tracked": 0,
-  "receipt_id": null,
-  "ref_friday_close_ts": "2026-11-27T18:00:00Z"
+  "n_tracked": 362,
+  "receipt_id": "0db61372decd",
+  "ref_friday_close_ts": "2026-11-27T18:00:00Z",
+  "source": "last_weekend"
  },
  "market_state": "open",
  "next_open": "2026-12-01T14:30:00Z",
@@ -13,6 +14,8 @@
   "median_abs_drift_pct": 1.29,
   "n_asset_weekends": 1756,
   "n_assets": 362,
+  "n_scored": 1609,
+  "n_stuck": 1351,
   "n_weekends": 5,
   "stick_rate": 0.8397
  },
@@ -21,35 +24,50 @@
   {
    "friday": "2026-10-30",
    "median_drift_pct": 0.82,
+   "monday": "2026-11-02",
    "n_assets": 342,
+   "n_scored": 323,
+   "n_stuck": 230,
    "source": "backfill",
    "stick_rate": 0.7121
   },
   {
    "friday": "2026-11-06",
    "median_drift_pct": 0.36,
+   "monday": "2026-11-09",
    "n_assets": 343,
+   "n_scored": 316,
+   "n_stuck": 261,
    "source": "backfill",
    "stick_rate": 0.8259
   },
   {
    "friday": "2026-11-13",
    "median_drift_pct": -0.86,
+   "monday": "2026-11-16",
    "n_assets": 351,
+   "n_scored": 319,
+   "n_stuck": 283,
    "source": "backfill",
    "stick_rate": 0.8871
   },
   {
    "friday": "2026-11-20",
    "median_drift_pct": 2.42,
+   "monday": "2026-11-23",
    "n_assets": 358,
+   "n_scored": 337,
+   "n_stuck": 315,
    "source": "backfill",
    "stick_rate": 0.9347
   },
   {
    "friday": "2026-11-27",
    "median_drift_pct": 0.37,
+   "monday": "2026-11-30",
    "n_assets": 362,
+   "n_scored": 314,
+   "n_stuck": 262,
    "source": "backfill",
    "stick_rate": 0.8344
   }

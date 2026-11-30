@@ -156,6 +156,21 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
         if as_of is None or row["fetched_at"] > as_of:
             as_of, head_rid = row["fetched_at"], row["receipt_id"]
 
+    head_src = "live" if tracked else None
+    if not tracked and weeks:
+        # no live sample in the current window (market open): describe the last recorded weekend,
+        # counting assets with >= 2 points in its closed band; receipt = newest call that fed them
+        _, lw = weeks[-1]
+        feed = set()
+        for rid, d in pts.items():
+            inside = [r for ts, (_, r) in d.items() if lw.close <= ts <= lw.open]
+            if len(inside) >= 2:
+                tracked += 1
+                feed.update(r for r in inside if r in by_rid)
+        if feed:
+            head_rid = max(feed, key=lambda r: (_t(by_rid[r]["ts"]), r))
+            as_of, head_src = iso(_t(by_rid[head_rid]["ts"])), "last_weekend"
+
     tokens = defaultdict(list)
     for (rid, cid), row in sorted(latest_live.items()):
         if cid != 0 and row.get("issuer_name"):
@@ -197,12 +212,14 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     all_w = [w for ws in by_friday.values() for w in ws]
     all_scored = [w for w in all_w if w["stuck"] is not None]
     weekends_out = []
-    for f, _ in weeks:
+    for f, w in weeks:
         ws = by_friday.get(str(f), [])
         if not ws:
             continue
         sc = [w for w in ws if w["stuck"] is not None]
-        weekends_out.append({"friday": str(f), "n_assets": len(ws), "stick_rate": _rate(sum(w["stuck"] for w in sc), len(sc)),
+        weekends_out.append({"friday": str(f), "monday": str(w.open.date()), "n_assets": len(ws),
+                             "n_scored": len(sc), "n_stuck": sum(w["stuck"] for w in sc),
+                             "stick_rate": _rate(sum(w["stuck"] for w in sc), len(sc)),
                              "median_drift_pct": _median(w["drift_pct"] for w in ws),
                              "source": "live" if any(w["_source"] == "live" for w in ws) else "backfill"})
 
@@ -221,8 +238,9 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
         "generated_at": iso(now), "market_state": "open" if is_open else "closed",
         "state_since": _z(calendar.state_since(now)), "next_open": _z(calendar.next_open(now)),
         "header": {"n_away_1pct": away, "n_tracked": tracked, "ref_friday_close_ts": _z(ref_w.close),
-                   "as_of": as_of, "receipt_id": head_rid},
+                   "as_of": as_of, "receipt_id": head_rid, "source": head_src},
         "overall": {"n_assets": len(per_asset), "n_weekends": len(weekends_out), "n_asset_weekends": len(all_w),
+                    "n_scored": len(all_scored), "n_stuck": sum(w["stuck"] for w in all_scored),
                     "stick_rate": _rate(sum(w["stuck"] for w in all_scored), len(all_scored)),
                     "median_abs_drift_pct": _median(abs(w["drift_pct"]) for w in all_w if w["drift_pct"] is not None)},
         "weekends": weekends_out,

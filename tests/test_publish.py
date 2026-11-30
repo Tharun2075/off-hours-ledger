@@ -58,9 +58,13 @@ def test_derive_writes_contract(tmp_path, monkeypatch, capsys):
     assert a2["drift_pct"] == 0.0 and a2["stuck"] is None  # flat weekend is not scored
     s = files["summary.json"]
     assert s["overall"]["n_asset_weekends"] == 2 and s["overall"]["stick_rate"] == 1.0
-    assert s["weekends"] == [{"friday": "2026-08-28", "n_assets": 2, "stick_rate": 1.0,
-                              "median_drift_pct": 2.0, "source": "backfill"}]
-    assert s["header"]["n_tracked"] == 0  # no live snapshots yet
+    assert s["weekends"] == [{"friday": "2026-08-28", "monday": "2026-08-31", "n_assets": 2, "n_scored": 1,
+                              "n_stuck": 1, "stick_rate": 1.0, "median_drift_pct": 2.0, "source": "backfill"}]
+    # no live snapshot yet: header falls back to the last weekend, never null/0 when data exists
+    h = s["header"]
+    assert h["n_tracked"] == 2 and h["source"] == "last_weekend"
+    assert h["receipt_id"] == a1["receipt_ids"][0] and f"receipts/{h['receipt_id']}.json" in files
+    assert h["as_of"] == files[f"receipts/{h['receipt_id']}.json"]["ts"]
     assert files["issuers.json"] == []  # issuers come only from live tokens[]
     rid = a1["receipt_ids"][0]
     assert files[f"receipts/{rid}.json"]["raw_url"].endswith("data/raw/backfill/h1.json.gz")

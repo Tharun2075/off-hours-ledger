@@ -42,6 +42,13 @@
     var d = new Date(f + 'T12:00:00Z');
     return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   }
+  function thou(n) { return n == null ? '—' : Number(n).toLocaleString('en-US'); }
+  // "27–30 Nov", or "30 Oct – 2 Nov" across a month end
+  function span(f, m) {
+    if (!m) return dayLabel(f);
+    var a = dayLabel(f), b = dayLabel(m);
+    return a.split(' ')[1] === b.split(' ')[1] ? a.split(' ')[0] + '–' + b : a + ' – ' + b;
+  }
   // A number that opens the receipt drawer. `src` is a list of receipt ids
   // or a function returning a promise of one.
   function num(text, what, src, cls) {
@@ -93,20 +100,26 @@
     if (s.market_state === 'open') {
       $('state').textContent = 'US stock market open' + (s.state_since ? ' since ' + utc(s.state_since) : '') + '.';
       var last = wk[wk.length - 1] || {};
-      var n = last.n_assets || 0, k = last.stick_rate == null ? null : Math.round(last.stick_rate * n);
-      head.append('Market open. Last weekend: ',
-        num(k == null ? '—' : String(k), 'Moves that stuck last weekend', hdrSrc, 'big'),
-        ' of ' + n + ' moves stuck (' + rate(last.stick_rate) + ').');
+      var n = last.n_scored != null ? last.n_scored : (last.n_assets || 0);
+      var k = last.n_stuck != null ? last.n_stuck : (last.stick_rate == null ? null : Math.round(last.stick_rate * n));
+      head.append('Last weekend (' + span(last.friday, last.monday) + '): ',
+        num(k == null ? '—' : thou(k), 'Moves that stuck last weekend', hdrSrc, 'big'),
+        ' of ' + thou(n) + ' moves stuck (' + rate(last.stick_rate) + ').');
     } else {
       $('state').textContent = 'US stock market closed' + (s.next_open ? '. Opens ' + utc(s.next_open) : '') + '.';
       head.append(num(String(h.n_away_1pct), 'Securities more than 1% from Friday’s close', hdrSrc, 'big'),
         ' tokenized securities trading more than 1% away from Friday’s close');
     }
-    sub.append('Across ', num(String(o.n_weekends), 'Weekends recorded', hdrSrc), ' weekends and ',
-      num(String(o.n_asset_weekends), 'Asset-weekends recorded', hdrSrc), ' weekend moves, ',
+    sub.append('Over all ', num(thou(o.n_weekends), 'Weekends recorded', hdrSrc), ' recorded weekends: ',
+      num(thou(o.n_asset_weekends), 'Asset-weekends recorded', hdrSrc), ' moves, ',
       num(rate(o.stick_rate), 'Share of weekend moves that stuck', hdrSrc),
-      ' were still there an hour into Monday. Typical weekend move: ',
+      ' held into Monday’s first hour. Typical weekend move: ',
       num(o.median_abs_drift_pct == null ? '—' : o.median_abs_drift_pct.toFixed(2) + '%', 'Median absolute weekend drift', hdrSrc), '.');
+    var nt = s.weeknights;
+    if (nt && nt.n_scored) {
+      sub.append(' Weeknights too: ', num(thou(nt.n_stuck), 'Overnight moves that held', nt.receipt_id ? [nt.receipt_id] : []),
+        ' of ' + thou(nt.n_scored) + ' overnight moves held (' + rate(nt.stick_rate) + ').');
+    }
     renderFlags();
   }
 
