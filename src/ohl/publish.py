@@ -8,6 +8,7 @@ Historical statistics only.
 """
 from __future__ import annotations
 
+import bisect
 import json
 import statistics
 from collections import defaultdict
@@ -22,6 +23,7 @@ from .receipts import iso
 FIRST_FRIDAY = date(2026, 8, 28)  # first backfilled weekend
 SERIES_PAD = timedelta(hours=3)   # series shown around the closed band
 AWAY = 1.0                        # header threshold, percent
+NIGHT_REF_MAX = timedelta(hours=3)  # weeknight reference price must be this close to the session close
 RAW_BASE = "https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/main/"
 
 
@@ -104,6 +106,60 @@ def asset_weekend(pts: dict, friday: date, w: calendar.Window, backfill_ids: set
         "_source": "backfill" if rids and set(rids) <= backfill_ids else "live",
         "_drift": wk.drift,
     }
+
+
+def weeknight_windows(now: datetime, first: date) -> list[calendar.Window]:
+    """Short (one-night) XNYS closed windows from session `first` whose first open hour is over."""
+    out, d = [], first
+    while d <= now.date():
+        try:
+            w = calendar.friday_window(d)  # any session day: its close -> next open
+        except Exception:  # not a session day
+            d += timedelta(days=1)
+            continue
+        if w.open + stats.POST_OPEN_DELAY > now:
+            break
+        if not w.is_long:
+            out.append(w)
+        d += timedelta(days=1)
+    return out
+
+
+def weeknights(pts: dict, now: datetime, by_rid: dict) -> dict | None:
+    """Weeknight section: same drift/stuck rule as weekends over each short closed window.
+
+    drift = last price inside the night vs the last price at or before the close (21:00 UTC in winter);
+    stuck = the first price >= 1 h after the open keeps the drift's sign. An asset-night needs a point
+    inside the night, so nights with no overnight data are left out.
+    """
+    firsts = [min(d) for d in pts.values() if d]
+    if not firsts:
+        return None
+    wins = weeknight_windows(now, min(firsts).date())
+    rows, nights, feed = [], set(), set()
+    for d in pts.values():
+        ts_sorted = sorted(d)
+        for w in wins:
+            lo, hi = bisect.bisect_right(ts_sorted, w.close), bisect.bisect_left(ts_sorted, w.open)
+            inside = ts_sorted[lo:hi]
+            if not inside:
+                continue
+            near = ts_sorted[max(lo - 1, 0):bisect.bisect_right(ts_sorted, w.open + timedelta(hours=6))]
+            wk = stats.weekend_from_samples(str(w.close.date()), [(ts, d[ts][0], False) for ts in near],
+                                            close=w.close, open_=w.open)
+            if wk.drift is None or wk.fri_close_ts < w.close - NIGHT_REF_MAX:
+                continue
+            rows.append(wk)
+            nights.add(w.close)
+            feed.update(d[ts][1] for ts in inside if d[ts][1] in by_rid)
+    if not rows:
+        return None
+    scored = [w for w in rows if w.stuck is not None]
+    rid = max(feed, key=lambda r: (_t(by_rid[r]["ts"]), r)) if feed else None
+    return {"n_nights": len(nights), "n_asset_nights": len(rows), "n_scored": len(scored),
+            "n_stuck": sum(w.stuck for w in scored), "stick_rate": _rate(sum(w.stuck for w in scored), len(scored)),
+            "median_abs_drift_pct": _median(abs(w.drift) * 100 for w in rows),
+            "first_night": str(min(nights).date()), "last_night": str(max(nights).date()), "receipt_id": rid}
 
 
 def is_history(receipt: dict) -> bool:
@@ -236,6 +292,9 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     for row in files["issuers.json"]:
         shown_rids.update(row["receipt_ids"])
     files["coverage.json"] = coverage(data_dir, recs, pts, weeks)
+    nights = weeknights(pts, now, by_rid)
+    if nights and nights["receipt_id"]:
+        shown_rids.add(nights["receipt_id"])
     for r in sorted(x for x in shown_rids if x in by_rid):
         rec = by_rid[r]
         files[f"receipts/{r}.json"] = {
@@ -255,6 +314,7 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
                     "stick_rate": _rate(sum(w["stuck"] for w in all_scored), len(all_scored)),
                     "median_abs_drift_pct": _median(abs(w["drift_pct"]) for w in all_w if w["drift_pct"] is not None)},
         "weekends": weekends_out,
+        "weeknights": nights,
     }
     return files
 

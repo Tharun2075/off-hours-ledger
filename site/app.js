@@ -117,8 +117,11 @@
       num(o.median_abs_drift_pct == null ? '—' : o.median_abs_drift_pct.toFixed(2) + '%', 'Median absolute weekend drift', hdrSrc), '.');
     var nt = s.weeknights;
     if (nt && nt.n_scored) {
-      sub.append(' Weeknights too: ', num(thou(nt.n_stuck), 'Overnight moves that held', nt.receipt_id ? [nt.receipt_id] : []),
-        ' of ' + thou(nt.n_scored) + ' overnight moves held (' + rate(nt.stick_rate) + ').');
+      var ntSrc = nt.receipt_id ? [nt.receipt_id] : [];
+      sub.append(' Weeknights, kept separate (' + thou(nt.n_nights) + ' nights): ',
+        num(thou(nt.n_stuck), 'Overnight moves that held', ntSrc),
+        ' of ' + thou(nt.n_scored) + ' overnight moves held (' + rate(nt.stick_rate) + '); typical overnight move ',
+        num(nt.median_abs_drift_pct == null ? '—' : nt.median_abs_drift_pct.toFixed(2) + '%', 'Median absolute overnight drift', ntSrc), '.');
     }
     renderFlags();
   }

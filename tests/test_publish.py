@@ -115,3 +115,36 @@ def test_history_patch_counts_as_backfill_not_live():
     assert is_history({"raw_path": "data/raw/backfill/x.json.gz"})
     assert not is_history({"raw_path": "data/raw/2026/12/01/000000-v5-real-world-assets-quotes-latest-0.json.gz",
                            "endpoint": "/v5/real-world-assets/quotes/latest"})
+
+
+def test_weeknights_two_night_fixture(tmp_path):
+    """Two weeknights (XNYS close 21:00 UTC, open 14:30 UTC in November) with a known answer."""
+    src, data = tmp_path / "bf", tmp_path / "repo" / "data"
+    raw = src / "raw"
+    raw.mkdir(parents=True)
+    body = {"status": {"error_code": "0", "credit_count": 1}, "data": {"rwa_assets": [
+        # night 1: 100 -> 102 overnight (+2%), 101 after the open: held. night 2: 101 -> 99 (-1.98%), 102: reversed.
+        {"rwa_id": 1, "name": "Alpha", "symbol": "AAA", "asset_type": "stock", "quotes": _quotes([
+            ("2026-11-16T20:00:00.000Z", 100.0), ("2026-11-17T03:00:00.000Z", 102.0),
+            ("2026-11-17T15:30:00.000Z", 101.0), ("2026-11-17T20:00:00.000Z", 101.0),
+            ("2026-11-18T03:00:00.000Z", 99.0), ("2026-11-18T15:30:00.000Z", 102.0)])},
+        # flat night: counted as an asset-night, not scored
+        {"rwa_id": 2, "name": "Beta", "symbol": "BBB", "asset_type": "etf", "quotes": _quotes([
+            ("2026-11-16T20:00:00.000Z", 50.0), ("2026-11-17T03:00:00.000Z", 50.0),
+            ("2026-11-17T15:30:00.000Z", 51.0)])},
+    ]}}
+    (raw / "n1.json.gz").write_bytes(gzip.compress(json.dumps(body).encode()))
+    rec = {"ts": "2026-11-30T18:50:00+00:00", "endpoint": "/v5/real-world-assets/quotes/historical",
+           "params": {"rwa_id": "1,2", "time_start": "2026-11-16T20:00:00Z", "time_end": "2026-11-18T16:00:00Z",
+                      "interval": "hourly"}, "http": 200, "error_code": "0", "credit_count": 1,
+           "raw": "raw/n1.json.gz"}
+    (src / "receipts.jsonl").write_text(json.dumps(rec) + "\n")
+    backfill.import_dir(src, data)
+    files = publish.build(data, datetime(2026, 11, 19, 12, 0, tzinfo=timezone.utc))
+    nt = files["summary.json"]["weeknights"]
+    rid = backfill.all_receipts(data)[0]["receipt_id"]
+    assert nt == {"n_nights": 2, "n_asset_nights": 3, "n_scored": 2, "n_stuck": 1, "stick_rate": 0.5,
+                  "median_abs_drift_pct": 1.98, "first_night": "2026-11-16", "last_night": "2026-11-17",
+                  "receipt_id": rid}
+    assert f"receipts/{rid}.json" in files
+    assert files["summary.json"]["overall"]["n_asset_weekends"] == 0  # weekends stay separate
