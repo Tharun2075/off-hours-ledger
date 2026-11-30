@@ -21,7 +21,8 @@ from .receipts import Receipts, iso
 BASE_URL = "https://pro-api.coinmarketcap.com"
 MAP = "/v5/real-world-assets/map"
 QUOTES_LATEST = "/v5/real-world-assets/quotes/latest"
-ENDPOINTS_USED = (MAP, QUOTES_LATEST)
+QUOTES_HISTORICAL = "/v5/real-world-assets/quotes/historical"
+ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL)
 
 BACKOFF_SECONDS = 60  # the minute limit (1008) resets each minute
 
@@ -41,6 +42,8 @@ def credits_for(path: str, n_items: int = 0) -> int:
         return 0
     if path == QUOTES_LATEST:
         return max(1, math.ceil(n_items / 250))
+    if path == QUOTES_HISTORICAL:  # n_items = data points (assets x hours); 1 credit per 100 points
+        return max(1, math.ceil(n_items / 100))
     return 1
 
 

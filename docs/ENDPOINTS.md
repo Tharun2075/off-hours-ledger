@@ -11,7 +11,7 @@ Base URL `https://pro-api.coinmarketcap.com`, header `X-CMC_PRO_API_KEY`.
 | | |
 |---|---|
 | Purpose | list tokenized stocks and ETFs and their `rwa_id`; refreshed once per UTC day, cached in `data/state/rwa_ids.json` |
-| Params we send | `asset_type` (`stock`, then `etf`), `start` (1-based), `limit=500` |
+| Params we send | `asset_type` (`stock`, then `etf`), `start` (1-based), `limit=250`; next page while a page returns 250 rows (a bigger limit fails with 400/4001, F5) |
 | Credit cost | 0 ("No credit is needed when querying this endpoint") |
 | Plan tier | not stated on the page (see FEEDBACK-NOTES F4); treated as available on Basic |
 | Fields used | `data.rwa_assets[].rwa_id`, `.has_tokens`; `status.error_code`, `status.credit_count` |
@@ -27,11 +27,18 @@ Base URL `https://pro-api.coinmarketcap.com`, header `X-CMC_PRO_API_KEY`.
 | Plan tier | not stated on the page (F4); a 403/1006 reply marks it plan-locked in `data/state/plan_locked.json` and later runs skip it |
 | Fields used | `data.rwa_assets[]`: `rwa_id`, `symbol`, `asset_type`, `average_tokenized_price`, `last_updated`; `tokens[]`: `crypto_id`, `symbol`, `issuer_id`, `issuer_name`, `price`; `status`: `timestamp`, `error_code`, `error_message`, `credit_count` |
 
-## Read but not called yet
+## `GET /v5/real-world-assets/quotes/historical`
 
-`/v5/real-world-assets/quotes/historical` (hourly back 100 days, 1 credit per 100 points) would let us
-backfill weekends before the first live sample. It is not called: its plan table is missing (F1), so we
-cannot budget it on Basic. `info`, `market-pairs/list`, `issuers/list` are not needed for the numbers.
+| | |
+|---|---|
+| Purpose | hourly tokenized prices for past weekends, so the ledger starts with history (`ohl backfill`, `ohl import-backfill`) |
+| Params we send | `rwa_id` = comma list (10 per request), `time_start`, `time_end` (ISO UTC), `interval=hourly`, `skip_invalid=true` |
+| Credit cost | 1 credit per 100 data points returned (10 assets x 70 hours = 7 credits in our receipts); some small replies cost 0 |
+| Plan tier | works on Basic for hourly points within the last ~100 days (our receipts, 2026-11-30); the plan table on the page is missing (F1) |
+| Fields used | `data.rwa_assets[]`: `rwa_id`, `symbol`, `name`, `asset_type`; `quotes[]`: `timestamp`, `average_tokenized_price`; `status.error_code`, `status.credit_count` |
+| Budget guard | `ohl backfill --max-credits N` estimates each request as ceil(assets x hours / 100) and stops before the cap |
+
+`info`, `market-pairs/list`, `issuers/list` are not needed for the numbers.
 
 ## Error handling (client.py)
 

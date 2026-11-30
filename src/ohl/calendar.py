@@ -80,3 +80,20 @@ def last_long_window(ts: datetime) -> Window:
             return w
         t = cal.previous_open(close)
     raise LookupError("no long closed window in the last 30 sessions")
+
+
+def friday_window(day) -> Window:
+    """The closed window that starts at the XNYS close of session `day` (a date) and ends at the next open."""
+    cal = _cal()
+    close = cal.session_close(pd.Timestamp(day))
+    return Window(_dt(close), _dt(cal.next_open(close)))
+
+
+def next_open(ts: datetime) -> datetime:
+    return _dt(_cal().next_open(_ts(ts)))
+
+
+def state_since(ts: datetime) -> datetime:
+    """When the current market state (open or closed) began."""
+    t = _ts(ts) + pd.Timedelta(minutes=1)
+    return _dt(_cal().previous_open(t) if is_open(ts) else _cal().previous_close(t))

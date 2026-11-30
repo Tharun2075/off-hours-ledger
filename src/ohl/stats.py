@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
+
+# post-open = first price at or after open + 60 min: the first hour after the bell is when
+# tokenized prices catch up with the exchange, so the gap is read once that hour is over
+POST_OPEN_DELAY = timedelta(minutes=60)
 
 
 def sign(x: float | None) -> int | None:
@@ -59,12 +63,13 @@ def stick_rate(weekends) -> StickRate:
     return StickRate(scored=len(marks), stuck=sum(marks))
 
 
-def weekend_from_samples(key, samples, *, close: datetime, open_: datetime) -> Weekend:
+def weekend_from_samples(key, samples, *, close: datetime, open_: datetime,
+                         post_open_delay: timedelta = POST_OPEN_DELAY) -> Weekend:
     """samples: iterable of (ts, price, stale). Stale samples are never used."""
     good = sorted((ts, p) for ts, p, stale in samples if not stale and p is not None)
     before_close = [s for s in good if s[0] <= close]
     before_open = [s for s in good if close < s[0] < open_]
-    after_open = [s for s in good if s[0] >= open_]
+    after_open = [s for s in good if s[0] >= open_ + post_open_delay]
     fc = before_close[-1] if before_close else (None, None)
     po = before_open[-1] if before_open else (None, None)
     mo = after_open[0] if after_open else (None, None)

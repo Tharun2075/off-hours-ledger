@@ -77,7 +77,7 @@ def test_drift_from_series():
         (fri + timedelta(days=1), 101.0, False),
         (fri + timedelta(days=2, hours=17, minutes=15), 103.0, False),  # last before 14:30 open
         (fri + timedelta(days=2, hours=17, minutes=30), 104.0, True),   # stale: ignored
-        (fri + timedelta(days=2, hours=17, minutes=45), 102.0, False),  # first after open
+        (fri + timedelta(days=2, hours=18, minutes=30), 102.0, False),  # first at open + 60 min
     ]
     w = stats.weekend_from_samples(
         "X",

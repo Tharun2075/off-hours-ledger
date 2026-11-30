@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import re
 from datetime import datetime, timezone
@@ -10,6 +11,11 @@ from pathlib import Path
 
 def iso(ts: datetime) -> str:
     return ts.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def receipt_id(raw_path: str) -> str:
+    """Stable id of a call: hash of the repo path of its raw body."""
+    return hashlib.sha256(raw_path.encode()).hexdigest()[:12]
 
 
 class Receipts:
@@ -39,6 +45,7 @@ class Receipts:
             "raw_path": raw.relative_to(self.data_dir.parent).as_posix(),
             **(extra or {}),
         }
+        rec["receipt_id"] = receipt_id(rec["raw_path"])
         f = self._day_file(ts)
         f.parent.mkdir(parents=True, exist_ok=True)
         with f.open("a") as fh:

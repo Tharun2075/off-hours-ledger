@@ -14,7 +14,7 @@ def row(price, lu, stale=False):
 def test_header_and_weekend(tmp_path):
     s = Store(tmp_path / "data")
     s.ingest([row(100.0, "2025-12-05T20:58:00Z"), row(103.0, "2025-12-08T14:15:00Z"),
-              row(102.0, "2025-12-08T14:45:00Z")])
+              row(102.0, "2025-12-08T15:30:00Z")])
     h = derive.header(s, datetime(2025, 12, 8, 15, 0, tzinfo=timezone.utc))
     assert h["count"] == 1 and h["rows"][0]["fri_close"] == 100.0
     wk = [w for w in derive.weekends(s, datetime(2025, 12, 8, 15, 0, tzinfo=timezone.utc), n=1)]

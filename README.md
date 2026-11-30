@@ -37,6 +37,7 @@ These are historical statistics about past weekends. The project makes no predic
 |---|---|---|
 | `/v5/real-world-assets/map` | list tokenized stocks and ETFs, refreshed once a day | 0 |
 | `/v5/real-world-assets/quotes/latest` | price, per-token quotes and `last_updated` for every asset | 1 per 250 assets |
+| `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`), 14 weekends back to 2026-08-28 | 1 per 100 data points |
 
 Details, parameters and error handling: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).
 `uv run python scripts/check_endpoints.py` fails if this list and the code disagree.
