@@ -1,3 +1,5 @@
+<img src="site/assets/logo-tile-512.png" alt="Off-Hours Ledger logo" width="128" height="128">
+
 # Off-Hours Ledger
 
 **Did the weekend move stick?**
