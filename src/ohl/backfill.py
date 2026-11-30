@@ -65,6 +65,7 @@ def import_dir(src: Path, data_dir: Path) -> dict:
     raw_dir = data_dir / "raw" / "backfill"
     raw_dir.mkdir(parents=True, exist_ok=True)
     out = data_dir / BACKFILL_RECEIPTS
+    out.parent.mkdir(parents=True, exist_ok=True)
     seen = set()
     if out.exists():
         seen = {json.loads(line)["receipt_id"] for line in out.read_text().splitlines() if line}

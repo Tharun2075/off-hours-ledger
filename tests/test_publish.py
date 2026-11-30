@@ -1,0 +1,86 @@
+"""Backfill import + `ohl derive`: the DATA-CONTRACT files from a small fake backfill dir."""
+import gzip
+import json
+from datetime import datetime, timezone
+
+from ohl import backfill, cli, publish
+
+NOW = datetime(2026, 9, 2, 12, 0, tzinfo=timezone.utc)  # after the 2026-08-28 weekend
+
+
+def _quotes(prices):
+    return [{"timestamp": ts, "average_tokenized_price": p} for ts, p in prices]
+
+
+def make_backfill(root):
+    """One historical call for the 2026-08-28 weekend (XNYS close 20:00 UTC, open Mon 13:30 UTC)."""
+    raw = root / "raw"
+    raw.mkdir(parents=True)
+    body = {"status": {"error_code": "0", "credit_count": 1}, "data": {"rwa_assets": [
+        {"rwa_id": 1, "name": "Alpha", "symbol": "AAA", "slug": "a", "asset_type": "stock", "has_tokens": True,
+         "quotes": _quotes([("2026-08-28T19:00:00.000Z", 100.0), ("2026-08-29T12:00:00.000Z", 103.0),
+                            ("2026-08-31T13:00:00.000Z", 104.0), ("2026-08-31T15:00:00.000Z", 102.0)])},
+        {"rwa_id": 2, "name": "Beta", "symbol": "BBB", "slug": "b", "asset_type": "etf", "has_tokens": True,
+         "quotes": _quotes([("2026-08-28T19:00:00.000Z", 50.0), ("2026-08-30T12:00:00.000Z", 50.0),
+                            ("2026-08-31T13:00:00.000Z", 50.0), ("2026-08-31T15:00:00.000Z", 49.0)])},
+    ]}}
+    (raw / "h1.json.gz").write_bytes(gzip.compress(json.dumps(body).encode()))
+    rec = {"ts": "2026-11-30T18:30:00+00:00", "endpoint": "/v5/real-world-assets/quotes/historical",
+           "params": {"rwa_id": "1,2,3", "time_start": "2026-08-28T19:00:00Z", "time_end": "2026-08-31T16:00:00Z",
+                      "interval": "hourly", "skip_invalid": "true"},
+           "http": 200, "error_code": "0", "credit_count": 1, "raw": "raw/h1.json.gz"}
+    (root / "receipts.jsonl").write_text(json.dumps(rec) + "\n")
+    (root / "map.json").write_text(json.dumps({"data": [{"rwa_id": 1, "has_tokens": True},
+                                                        {"rwa_id": 2, "has_tokens": True},
+                                                        {"rwa_id": 3, "has_tokens": False}]}))
+
+
+def test_import_is_idempotent_and_adds_receipt_id(tmp_path):
+    src, data = tmp_path / "bf", tmp_path / "repo" / "data"
+    make_backfill(src)
+    assert backfill.import_dir(src, data) == {"added": 1, "total": 1}
+    assert backfill.import_dir(src, data) == {"added": 0, "total": 1}
+    rec = json.loads((data / "receipts" / "backfill.jsonl").read_text())
+    assert rec["raw_path"] == "data/raw/backfill/h1.json.gz" and len(rec["receipt_id"]) == 12
+    assert rec["credit_count"] == 1 and rec["params"]["interval"] == "hourly"
+
+
+def test_derive_writes_contract(tmp_path, monkeypatch, capsys):
+    src, data = tmp_path / "bf", tmp_path / "repo" / "data"
+    make_backfill(src)
+    backfill.import_dir(src, data)
+    files = publish.build(data, NOW)
+    a1 = files["asset/1.json"]["weekends"][0]
+    assert a1["fri_close"] == 100.0 and a1["pre_open"] == 104.0 and a1["post_open"] == 102.0
+    assert a1["drift_pct"] == 4.0 and a1["gap_pct"] == 2.0 and a1["stuck"] is True
+    assert a1["closed_band"] == {"start": "2026-08-28T20:00:00Z", "end": "2026-08-31T13:30:00Z"}
+    a2 = files["asset/2.json"]["weekends"][0]
+    assert a2["drift_pct"] == 0.0 and a2["stuck"] is None  # flat weekend is not scored
+    s = files["summary.json"]
+    assert s["overall"]["n_asset_weekends"] == 2 and s["overall"]["stick_rate"] == 1.0
+    assert s["weekends"] == [{"friday": "2026-08-28", "n_assets": 2, "stick_rate": 1.0,
+                              "median_drift_pct": 2.0, "source": "backfill"}]
+    assert s["header"]["n_tracked"] == 0  # no live snapshots yet
+    assert files["issuers.json"] == []  # issuers come only from live tokens[]
+    rid = a1["receipt_ids"][0]
+    assert files[f"receipts/{rid}.json"]["raw_url"].endswith("data/raw/backfill/h1.json.gz")
+    cov = files["coverage.json"][0]
+    assert (cov["n_asked"], cov["n_asked_has_tokens"], cov["n_ge2_points"], cov["n_changed"]) == (3, 2, 2, 1)
+    assert [a["symbol"] for a in files["assets.json"]] == ["AAA", "BBB"]
+    text = json.dumps(files).lower()
+    for word in ("buy", "sell", "hold"):
+        assert f'"{word}' not in text
+
+    # second run with no new data rewrites nothing
+    monkeypatch.setenv("OHL_DATA_DIR", str(data))
+    assert cli.main(["derive"]) == 0
+    first = json.loads(capsys.readouterr().out)
+    assert first["written"] > 0
+    cli.main(["derive"])
+    assert json.loads(capsys.readouterr().out)["written"] == 0
+
+
+def test_backfill_cli_respects_budget(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("CMC_API_KEY", "")
+    assert cli.main(["--data", str(tmp_path), "backfill", "--friday", "2026-08-28", "--ids", "1"]) == 0
+    assert "nothing fetched" in capsys.readouterr().out

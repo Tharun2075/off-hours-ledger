@@ -37,6 +37,9 @@ jobs:
         env:
           CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
         run: uv run ohl sample
+      - name: Derive (data/derived/ from committed data, no API calls)
+        if: always() && steps.key.outputs.run == 'true'
+        run: uv run ohl derive
       - name: Commit data (one commit per run)
         if: steps.key.outputs.run == 'true'
         run: |

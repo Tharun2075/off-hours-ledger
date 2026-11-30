@@ -1,4 +1,4 @@
-"""ohl sample | rebuild | header | weekends"""
+"""ohl sample | rebuild | header | weekends | derive | backfill | import-backfill"""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import derive, sampler
+from . import backfill, derive, publish, sampler
 from .client import CMCClient
 from .store import Store
 
@@ -24,6 +24,14 @@ def main(argv=None) -> int:
     sub.add_parser("rebuild", help="rebuild the SQLite index from committed snapshots")
     sub.add_parser("header", help="print the live header as JSON")
     sub.add_parser("weekends", help="print per-weekend drift, gap and stick as JSON")
+    sub.add_parser("derive", help="write data/derived/ (summary, assets, asset/, issuers, receipts/, coverage)")
+    b = sub.add_parser("backfill", help="fetch hourly history for past weekends (budget-guarded)")
+    b.add_argument("--friday", required=True, action="append", help="YYYY-MM-DD, repeatable")
+    b.add_argument("--ids", required=True, help="comma list of rwa_id")
+    b.add_argument("--max-credits", type=int, default=10, help="stop before spending more (default 10)")
+    b.add_argument("--chunk", type=int, default=backfill.CHUNK)
+    i = sub.add_parser("import-backfill", help="copy a backfill dir (receipts.jsonl, raw/, map.json) into data/")
+    i.add_argument("dir")
     a = p.parse_args(argv)
     data = Path(a.data)
     now = datetime.now(timezone.utc).replace(microsecond=0)
@@ -36,6 +44,31 @@ def main(argv=None) -> int:
         rep = sampler.run(now, CMCClient(key, data_dir=data), Store(data), force=a.force)
         print(json.dumps(rep.__dict__, default=str))
         return rep.exit_code
+    if a.cmd == "derive":
+        print(json.dumps(publish.write(data, now)))
+        return 0
+    if a.cmd == "import-backfill":
+        print(json.dumps(backfill.import_dir(Path(a.dir), data)))
+        return 0
+    if a.cmd == "backfill":
+        key = os.environ.get("CMC_API_KEY", "")
+        if not key:
+            print("ohl: CMC_API_KEY is empty, nothing fetched")
+            return 0
+        from datetime import date
+        ids = [int(x) for x in a.ids.split(",") if x.strip()]
+        client = CMCClient(key, data_dir=data, run_credit_cap=a.max_credits)
+        total = {"calls": 0, "credits": 0, "stopped": None}
+        for f in a.friday:
+            start, end = backfill.weekend_span(date.fromisoformat(f))
+            rep = backfill.fetch(client, ids, start, end, max_credits=a.max_credits - total["credits"],
+                                 chunk=a.chunk)
+            total = {"calls": total["calls"] + rep["calls"], "credits": total["credits"] + rep["credits"],
+                     "stopped": rep["stopped"]}
+            if rep["stopped"]:
+                break
+        print(json.dumps(total))
+        return 0 if not total["stopped"] else 3
     store = Store(data)
     if a.cmd == "rebuild":
         print(f"indexed {store.count_rows()} rows")

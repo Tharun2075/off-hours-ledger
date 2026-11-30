@@ -1,0 +1,293 @@
+"""`ohl derive`: write every file of the derived-data contract under data/derived/.
+
+Inputs are only committed files: historical raw bodies (backfill and later calls) and live
+snapshots. Asset-level series use average_tokenized_price; issuers come only from live
+quotes/latest tokens[]. Files are rewritten only when their content changes, and only
+summary.json carries generated_at, so a run with no new data leaves git clean.
+Historical statistics only.
+"""
+from __future__ import annotations
+
+import json
+import statistics
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from . import backfill, calendar, stats
+from .client import QUOTES_LATEST
+from .receipts import iso
+
+FIRST_FRIDAY = date(2026, 8, 28)  # first backfilled weekend
+SERIES_PAD = timedelta(hours=3)   # series shown around the closed band
+AWAY = 1.0                        # header threshold, percent
+RAW_BASE = "https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/main/"
+
+
+def _t(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def _z(ts: datetime | None) -> str | None:
+    return iso(ts) if ts else None
+
+
+def _price(p: float | None) -> float | None:
+    return None if p is None else float(f"{p:.6g}")
+
+
+def _pct(x: float | None) -> float | None:
+    return None if x is None else round(x * 100, 2)
+
+
+def _rate(stuck: int, scored: int) -> float | None:
+    return round(stuck / scored, 4) if scored else None
+
+
+def _median(xs) -> float | None:
+    xs = [x for x in xs if x is not None]
+    return round(statistics.median(xs), 2) if xs else None
+
+
+def fridays(now: datetime, first: date = FIRST_FRIDAY) -> list[tuple[date, calendar.Window]]:
+    """Fridays from `first` whose weekend is over (post-open point can exist), with their XNYS window."""
+    out, d = [], first
+    while True:
+        try:
+            w = calendar.friday_window(d)
+        except Exception:  # Friday holiday: no session close
+            d += timedelta(days=7)
+            continue
+        if w.open + stats.POST_OPEN_DELAY > now:
+            return out
+        out.append((d, w))
+        d += timedelta(days=7)
+
+
+def live_inputs(data_dir: Path, receipts: dict) -> tuple[dict, list[dict]]:
+    """Asset points {rwa_id: {ts: (price, receipt_id)}} and all live rows (with receipt_id) from snapshots."""
+    points, rows = defaultdict(dict), []
+    for p in sorted((data_dir / "snapshots").rglob("*.json")):
+        snap = json.loads(p.read_text())
+        by_id = {}
+        for raw in snap.get("receipts") or []:
+            r = receipts.get(raw)
+            if r and r["endpoint"] == QUOTES_LATEST:
+                for i in str(r["params"].get("rwa_id", "")).split(","):
+                    if i:
+                        by_id[int(i)] = r["receipt_id"]
+        for row in snap.get("rows") or []:
+            row = {**row, "receipt_id": by_id.get(row["rwa_id"])}
+            rows.append(row)
+            if row["crypto_id"] == 0 and not row["stale"] and row["price"] is not None:
+                points[row["rwa_id"]].setdefault(_t(row["last_updated"]), (float(row["price"]), row["receipt_id"]))
+    return points, rows
+
+
+def asset_weekend(pts: dict, friday: date, w: calendar.Window, backfill_ids: set) -> dict | None:
+    samples = [(ts, p, False) for ts, (p, _) in pts.items()]
+    wk = stats.weekend_from_samples(str(friday), samples, close=w.close, open_=w.open)
+    if wk.fri_close is None and wk.pre_open is None:
+        return None
+    span = sorted((ts, p, rid) for ts, (p, rid) in pts.items() if w.close - SERIES_PAD <= ts <= w.open + SERIES_PAD)
+    rids = sorted({rid for _, _, rid in span if rid})
+    return {
+        "friday": str(friday),
+        "fri_close_ts": _z(wk.fri_close_ts), "fri_close": _price(wk.fri_close),
+        "pre_open_ts": _z(wk.pre_open_ts), "pre_open": _price(wk.pre_open),
+        "post_open_ts": _z(wk.mon_open_ts), "post_open": _price(wk.mon_open),
+        "drift_pct": _pct(wk.drift), "gap_pct": _pct(wk.gap), "stuck": wk.stuck,
+        "series": [[_z(ts), _price(p)] for ts, p, _ in span],
+        "closed_band": {"start": _z(w.close), "end": _z(w.open)},
+        "receipt_ids": rids,
+        "_source": "backfill" if rids and set(rids) <= backfill_ids else "live",
+        "_drift": wk.drift,
+    }
+
+
+def build(data_dir: Path, now: datetime) -> dict[str, object]:
+    """All derived files as {relative path: content}."""
+    data_dir = Path(data_dir)
+    now = now.astimezone(timezone.utc).replace(microsecond=0)
+    recs = backfill.all_receipts(data_dir)
+    by_raw = {r["raw_path"]: r for r in recs}
+    by_rid = {r["receipt_id"]: r for r in recs}
+    backfill_ids = {r["receipt_id"] for r in recs if "/backfill/" in r["raw_path"]}
+    meta, hist = backfill.history(data_dir)
+    live_pts, live_rows = live_inputs(data_dir, by_raw)
+
+    pts = defaultdict(dict)
+    for src in (hist, live_pts):
+        for rid, d in src.items():
+            for ts, v in d.items():
+                pts[rid].setdefault(ts, v)
+    latest_live = {}
+    for row in live_rows:
+        meta.setdefault(row["rwa_id"], {"symbol": row["rwa_symbol"], "name": None, "asset_type": row["asset_type"]})
+        latest_live[(row["rwa_id"], row["crypto_id"])] = row
+
+    weeks = fridays(now)
+    per_asset = {}
+    for rid in sorted(pts):
+        wks = [x for f, w in weeks if (x := asset_weekend(pts[rid], f, w, backfill_ids))]
+        if wks:
+            per_asset[rid] = wks
+
+    # live header: latest non-stale aggregate row vs the price at the last long-window close
+    ref_w = calendar.last_long_window(now)
+    away, tracked, as_of, head_rid, current = 0, 0, None, None, {}
+    for (rid, cid), row in latest_live.items():
+        if cid != 0 or row["stale"] or row["price"] is None:
+            continue
+        before = [ts for ts in pts.get(rid, {}) if ts <= ref_w.close]
+        if not before:
+            continue
+        ref = pts[rid][max(before)][0]
+        if not ref:
+            continue
+        tracked += 1
+        current[rid] = row["price"] / ref - 1
+        away += abs(current[rid]) * 100 > AWAY
+        if as_of is None or row["fetched_at"] > as_of:
+            as_of, head_rid = row["fetched_at"], row["receipt_id"]
+
+    tokens = defaultdict(list)
+    for (rid, cid), row in sorted(latest_live.items()):
+        if cid != 0 and row.get("issuer_name"):
+            tokens[rid].append({"issuer_name": row["issuer_name"], "token_symbol": row["symbol"], "crypto_id": cid,
+                                "price": _price(row["price"]), "last_updated": row["last_updated"],
+                                "receipt_id": row["receipt_id"]})
+
+    files: dict[str, object] = {}
+    shown_rids = {head_rid} if head_rid else set()
+    assets = []
+    for rid, wks in per_asset.items():
+        m = meta.get(rid, {})
+        scored = [w for w in wks if w["stuck"] is not None]
+        last = wks[-1]
+        for w in wks:
+            shown_rids.update(w["receipt_ids"])
+        for t in tokens.get(rid, []):
+            shown_rids.add(t["receipt_id"])
+        files[f"asset/{rid}.json"] = {
+            "rwa_id": rid, "symbol": m.get("symbol"), "name": m.get("name"), "asset_type": m.get("asset_type"),
+            "weekends": [{k: v for k, v in w.items() if not k.startswith("_")} for w in wks],
+            "tokens": tokens.get(rid, []),
+        }
+        assets.append({
+            "rwa_id": rid, "symbol": m.get("symbol"), "name": m.get("name"), "asset_type": m.get("asset_type"),
+            "n_weekends": len(wks), "n_stuck": sum(w["stuck"] for w in scored),
+            "stick_rate": _rate(sum(w["stuck"] for w in scored), len(scored)),
+            "last_friday": last["friday"], "last_drift_pct": last["drift_pct"], "last_gap_pct": last["gap_pct"],
+            "last_stuck": last["stuck"], "current_away_pct": _pct(current.get(rid)),
+            "issuers": sorted({t["issuer_name"] for t in tokens.get(rid, [])}),
+        })
+    assets.sort(key=lambda a: (-a["n_weekends"], a["symbol"] or ""))
+    files["assets.json"] = assets
+
+    by_friday = defaultdict(list)
+    for wks in per_asset.values():
+        for w in wks:
+            by_friday[w["friday"]].append(w)
+    all_w = [w for ws in by_friday.values() for w in ws]
+    all_scored = [w for w in all_w if w["stuck"] is not None]
+    weekends_out = []
+    for f, _ in weeks:
+        ws = by_friday.get(str(f), [])
+        if not ws:
+            continue
+        sc = [w for w in ws if w["stuck"] is not None]
+        weekends_out.append({"friday": str(f), "n_assets": len(ws), "stick_rate": _rate(sum(w["stuck"] for w in sc), len(sc)),
+                             "median_drift_pct": _median(w["drift_pct"] for w in ws),
+                             "source": "live" if any(w["_source"] == "live" for w in ws) else "backfill"})
+
+    files["issuers.json"] = issuers(latest_live, per_asset)
+    files["coverage.json"] = coverage(data_dir, recs, pts, weeks)
+    for r in sorted(x for x in shown_rids if x in by_rid):
+        rec = by_rid[r]
+        files[f"receipts/{r}.json"] = {
+            "receipt_id": r, "ts": rec["ts"].replace("+00:00", "Z") if "+" in rec["ts"] else rec["ts"],
+            "endpoint": rec["endpoint"], "params": rec["params"], "http": rec.get("http_status", rec.get("http")),
+            "error_code": rec.get("error_code"), "credit_count": rec.get("credit_count"),
+            "raw_url": RAW_BASE + rec["raw_path"],
+        }
+    is_open = calendar.is_open(now)
+    files["summary.json"] = {
+        "generated_at": iso(now), "market_state": "open" if is_open else "closed",
+        "state_since": _z(calendar.state_since(now)), "next_open": _z(calendar.next_open(now)),
+        "header": {"n_away_1pct": away, "n_tracked": tracked, "ref_friday_close_ts": _z(ref_w.close),
+                   "as_of": as_of, "receipt_id": head_rid},
+        "overall": {"n_assets": len(per_asset), "n_weekends": len(weekends_out), "n_asset_weekends": len(all_w),
+                    "stick_rate": _rate(sum(w["stuck"] for w in all_scored), len(all_scored)),
+                    "median_abs_drift_pct": _median(abs(w["drift_pct"]) for w in all_w if w["drift_pct"] is not None)},
+        "weekends": weekends_out,
+    }
+    return files
+
+
+def issuers(latest_live: dict, per_asset: dict) -> list[dict]:
+    """Issuer rows from live token rows only; weekend stats use the issuer's token-level live series."""
+    names = defaultdict(set)
+    for (rid, cid), row in latest_live.items():
+        if cid != 0 and row.get("issuer_name"):
+            names[row["issuer_name"]].add((rid, cid))
+    out = []
+    for name, toks in sorted(names.items()):
+        rids = {rid for rid, _ in toks}
+        ws = [w for rid in rids for w in per_asset.get(rid, []) if w["_source"] == "live"]
+        sc = [w for w in ws if w["stuck"] is not None]
+        out.append({"issuer_name": name, "n_tokens": len(toks), "n_asset_weekends": len(ws),
+                    "stick_rate": _rate(sum(w["stuck"] for w in sc), len(sc)),
+                    "median_abs_drift_pct": _median(abs(w["drift_pct"]) for w in ws if w["drift_pct"] is not None),
+                    "source": "live"})
+    return out
+
+
+def coverage(data_dir: Path, recs: list[dict], pts: dict, weeks) -> list[dict]:
+    """Per Friday: ids asked for, ids with >= 2 points inside the closed band, ids whose price moved there."""
+    has_tokens = set()
+    mp = data_dir / "backfill" / "map.json"
+    if mp.exists():
+        body = json.loads(mp.read_text())
+        rows = body.get("data", body) if isinstance(body, dict) else body
+        rows = rows.get("rwa_assets", rows) if isinstance(rows, dict) else rows
+        has_tokens = {r["rwa_id"] for r in rows if isinstance(r, dict) and r.get("has_tokens")}
+    out = []
+    for f, w in weeks:
+        asked = set()
+        for r in recs:
+            if r["endpoint"] != backfill.QUOTES_HISTORICAL:
+                continue
+            s, e = _t(r["params"]["time_start"]), _t(r["params"]["time_end"])
+            if s <= w.open and e >= w.close:
+                asked |= {int(i) for i in str(r["params"]["rwa_id"]).split(",") if i}
+        inside = {rid: [p for ts, (p, _) in d.items() if w.close <= ts <= w.open] for rid, d in pts.items()}
+        ge2 = {rid for rid, ps in inside.items() if len(ps) >= 2}
+        moved = {rid for rid in ge2 if len(set(inside[rid])) > 1}
+        out.append({"friday": str(f), "close": _z(w.close), "open": _z(w.open),
+                    "n_asked": len(asked), "n_asked_has_tokens": len(asked & has_tokens) if has_tokens else None,
+                    "n_ge2_points": len(ge2), "n_changed": len(moved),
+                    "pct_changed": round(100 * len(moved) / len(ge2), 1) if ge2 else None})
+    return out
+
+
+def write(data_dir: Path, now: datetime) -> dict:
+    """Write data/derived/; returns counts of written and unchanged files."""
+    out_dir = Path(data_dir) / "derived"
+    written = same = 0
+    for rel, content in build(data_dir, now).items():
+        p = out_dir / rel
+        text = json.dumps(content, sort_keys=True, separators=(",", ":") if rel.startswith("asset/") else None,
+                          indent=None if rel.startswith(("asset/", "receipts/")) else 1) + "\n"
+        if rel == "summary.json" and p.exists():
+            old = json.loads(p.read_text())
+            if {**old, "generated_at": None} == {**content, "generated_at": None}:
+                same += 1
+                continue
+        if p.exists() and p.read_text() == text:
+            same += 1
+            continue
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+        written += 1
+    return {"written": written, "unchanged": same}
