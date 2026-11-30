@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T19:19:33Z",
+ "generated_at": "2026-11-30T19:41:51Z",
  "header": {
   "as_of": "2026-11-30T18:47:43Z",
   "n_away_1pct": 0,
@@ -71,5 +71,16 @@
    "source": "backfill",
    "stick_rate": 0.8344
   }
- ]
+ ],
+ "weeknights": {
+  "first_night": "2026-11-02",
+  "last_night": "2026-11-24",
+  "median_abs_drift_pct": 1.13,
+  "n_asset_nights": 4877,
+  "n_nights": 14,
+  "n_scored": 4418,
+  "n_stuck": 3158,
+  "receipt_id": "00879e7e329c",
+  "stick_rate": 0.7148
+ }
 }
