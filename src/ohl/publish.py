@@ -105,6 +105,11 @@ def asset_weekend(pts: dict, friday: date, w: calendar.Window, backfill_ids: set
     }
 
 
+def is_history(receipt: dict) -> bool:
+    """History (imported backfill or a later quotes/historical patch), not a live quotes/latest sample."""
+    return "/backfill/" in receipt["raw_path"] or receipt.get("endpoint", "").endswith("/quotes/historical")
+
+
 def build(data_dir: Path, now: datetime) -> dict[str, object]:
     """All derived files as {relative path: content}."""
     data_dir = Path(data_dir)
@@ -112,7 +117,7 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     recs = backfill.all_receipts(data_dir)
     by_raw = {r["raw_path"]: r for r in recs}
     by_rid = {r["receipt_id"]: r for r in recs}
-    backfill_ids = {r["receipt_id"] for r in recs if "/backfill/" in r["raw_path"]}
+    backfill_ids = {r["receipt_id"] for r in recs if is_history(r)}
     meta, hist = backfill.history(data_dir)
     live_pts, live_rows = live_inputs(data_dir, by_raw)
 

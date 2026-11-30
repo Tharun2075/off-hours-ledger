@@ -102,3 +102,12 @@ def test_backfill_cli_respects_budget(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("CMC_API_KEY", "")
     assert cli.main(["--data", str(tmp_path), "backfill", "--friday", "2026-08-28", "--ids", "1"]) == 0
     assert "nothing fetched" in capsys.readouterr().out
+
+
+def test_history_patch_counts_as_backfill_not_live():
+    from ohl.publish import is_history
+    assert is_history({"raw_path": "data/raw/2026/11/30/184708-v5-real-world-assets-quotes-historical-0.json.gz",
+                       "endpoint": "/v5/real-world-assets/quotes/historical"})
+    assert is_history({"raw_path": "data/raw/backfill/x.json.gz"})
+    assert not is_history({"raw_path": "data/raw/2026/12/01/000000-v5-real-world-assets-quotes-latest-0.json.gz",
+                           "endpoint": "/v5/real-world-assets/quotes/latest"})
