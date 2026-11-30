@@ -1,0 +1,16 @@
+GET /v5/real-world-assets/map?asset_type=etf&limit=1 -> HTTP 200
+  status.error_code = '0' (str)
+  status.error_message = '' (str)
+  status.credit_count = 0 (int)
+  data items: 1
+GET /v3/cryptocurrency/quotes/latest?id=1 -> HTTP 200
+  status.error_code = '0' (str)
+  status.error_message = '' (str)
+  status.credit_count = 1 (int)
+  data items: 1
+GET /v5/real-world-assets/map?limit=251 -> HTTP 400
+  status.error_code = '4001' (str)
+  status.error_message = 'Invalid parameter.' (str)
+  status.error_detail = "limit: '251' is not valid. Must be an integer between 1 and 250." (str)
+  status.credit_count = 0 (int)
+  data items: None

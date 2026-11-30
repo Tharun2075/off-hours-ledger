@@ -60,14 +60,23 @@ That is 12% of the monthly credits, and no day goes over 96. See [docs/BUDGET.md
 
 ## API feedback
 
-Gaps we hit in the API documentation are written up in [docs/FEEDBACK-NOTES.md](docs/FEEDBACK-NOTES.md).
-Each one has a small script in [repro/](repro/) that shows it:
+Gaps we hit in the API documentation, each with a script you can run (`python repro/<n>.py`, needs
+`CMC_API_KEY`, at most 1 credit) and the output of our live run in `repro/out/`. Full table:
+[docs/FEEDBACK-NOTES.md](docs/FEEDBACK-NOTES.md).
 
-- the historical quotes page promises a plan table that is not there;
-- error `1014` is returned but missing from the error-code list;
-- `status.error_code` is typed as integer or string;
-- no RWA page states which plan includes it;
-- the maximum `limit` and number of ids per call are not documented.
+1. **`map` caps `limit` at 250, and the docs do not say so.** `limit=500` and `limit=251` return 400/4001
+   "Invalid parameter."; the real cap is only in `status.error_detail`. Our sampler failed every run until we
+   paged at 250. `python repro/05_map_limit.py`, output `repro/out/05_map_limit.txt`.
+2. **Basic reaches back one month in `quotes/historical`, and the plan table is missing.** The page says
+   "as listed below" with no list. 30 days back works; 32 days back is 403/1014 "Your plan allows 1 months of
+   historical access." `python repro/01_historical_window.py`, output `repro/out/01_historical_window.txt`.
+3. **Error 1014 is not on the error-code list, and its message hides the reason.** `error_message` always
+   says the range exceeds the plan; only `error_detail` tells the plan month from the 100-day hourly cap.
+   `python repro/02_error_1014.py`, output `repro/out/02_error_1014.txt`.
+4. **`status.error_code` is documented as integer or string; it was always a string.** `python
+   repro/03_error_code_type.py`, output `repro/out/03_error_code_type.txt`.
+5. **No RWA page states its plan tier.** `quotes/latest` works on Basic for 1 credit. `python
+   repro/04_plan_tier.py`, output `repro/out/04_plan_tier.txt`.
 
 ## Run it
 

@@ -1,0 +1,11 @@
+GET /v5/real-world-assets/quotes/historical?rwa_id=14&interval=hourly&time_start=2026-10-31T18%3A00%3A00Z&time_end=2026-10-31T19%3A00%3A00Z -> HTTP 200
+  status.error_code = '0' (str)
+  status.error_message = '' (str)
+  status.credit_count = 1 (int)
+  data items: 1
+GET /v5/real-world-assets/quotes/historical?rwa_id=14&interval=hourly&time_start=2026-10-29T18%3A00%3A00Z&time_end=2026-10-29T19%3A00%3A00Z -> HTTP 403
+  status.error_code = '1014' (str)
+  status.error_message = "The requested time range exceeds your plan's historical data access limit. Please upgrade your plan or adjust the time range." (str)
+  status.error_detail = 'Your plan allows 1 months of historical access.' (str)
+  status.credit_count = 0 (int)
+  data items: None

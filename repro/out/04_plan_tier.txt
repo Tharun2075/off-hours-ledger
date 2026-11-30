@@ -1,0 +1,5 @@
+GET /v5/real-world-assets/quotes/latest?rwa_id=14 -> HTTP 200
+  status.error_code = '0' (str)
+  status.error_message = '' (str)
+  status.credit_count = 1 (int)
+  data items: 1
