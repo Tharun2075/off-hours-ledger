@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import backfill, calendar, stats
-from .client import QUOTES_LATEST
+from .client import CODES, MAP, QUOTES_LATEST
 from . import meta as refdata
 from .receipts import iso
 
@@ -93,6 +93,8 @@ def asset_weekend(pts: dict, friday: date, w: calendar.Window, backfill_ids: set
     if wk.fri_close is None and wk.pre_open is None:
         return None
     span = sorted((ts, p, rid) for ts, (p, rid) in pts.items() if w.close - SERIES_PAD <= ts <= w.open + SERIES_PAD)
+    if not span:  # nothing recorded near this weekend (refused or never asked): a close carried from days back is not a row
+        return None
     rids = sorted({rid for _, _, rid in span if rid})
     return {
         "friday": str(friday),
@@ -162,6 +164,21 @@ def weeknights(pts: dict, now: datetime, by_rid: dict) -> dict | None:
             "first_night": str(min(nights).date()), "last_night": str(max(nights).date()), "receipt_id": rid}
 
 
+def last_fault(recs: list[dict]) -> dict | None:
+    """The newest sampler call (map or quotes/latest), labelled when CMC refused it; None when it succeeded.
+    The page keeps the last good numbers and shows this label instead of going blank."""
+    calls = [(i, r) for i, r in enumerate(recs) if r.get("endpoint") in (MAP, QUOTES_LATEST) and not is_history(r)]
+    if not calls:
+        return None
+    # calls in one run share a second; the log order breaks the tie
+    _, r = max(calls, key=lambda c: (_t(c[1]["ts"]), c[0]))
+    code = int(r.get("error_code") or 0)
+    if not code:
+        return None
+    return {"error_code": code, "kind": CODES.get(code, "error"), "receipt_id": r["receipt_id"],
+            "ts": iso(_t(r["ts"]))}
+
+
 def is_history(receipt: dict) -> bool:
     """History (imported backfill or a later quotes/historical patch), not a live quotes/latest sample."""
     return "/backfill/" in receipt["raw_path"] or receipt.get("endpoint", "").endswith("/quotes/historical")
@@ -205,11 +222,11 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
         before = [ts for ts in pts.get(rid, {}) if ts <= ref_w.close]
         if not before:
             continue
-        ref = pts[rid][max(before)][0]
-        if not ref:
+        base = pts[rid][max(before)][0]
+        if not base:
             continue
         tracked += 1
-        current[rid] = row["price"] / ref - 1
+        current[rid] = row["price"] / base - 1
         away += abs(current[rid]) * 100 > AWAY
         if as_of is None or row["fetched_at"] > as_of:
             as_of, head_rid = row["fetched_at"], row["receipt_id"]
@@ -218,16 +235,24 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     if not tracked and weeks:
         # no live sample in the current window (market open): describe the last recorded weekend,
         # counting assets with >= 2 points in its closed band; receipt = newest call that fed them
-        _, lw = weeks[-1]
+        # walking back past weekends CMC refused (1014) so the header is never blank while data exists
         feed = set()
-        for rid, d in pts.items():
-            inside = [r for ts, (_, r) in d.items() if lw.close <= ts <= lw.open]
-            if len(inside) >= 2:
-                tracked += 1
-                feed.update(r for r in inside if r in by_rid)
+        for _, lw in reversed(weeks):
+            tracked, feed = 0, set()
+            for rid, d in pts.items():
+                inside = [r for ts, (_, r) in d.items() if lw.close <= ts <= lw.open]
+                if len(inside) >= 2:
+                    tracked += 1
+                    feed.update(r for r in inside if r in by_rid)
+            if feed:
+                break
         if feed:
             head_rid = max(feed, key=lambda r: (_t(by_rid[r]["ts"]), r))
             as_of, head_src = iso(_t(by_rid[head_rid]["ts"])), "last_weekend"
+
+    fault = last_fault(recs)
+    if fault:
+        head_rid = head_rid or fault["receipt_id"]
 
     tokens = defaultdict(list)
     for (rid, cid), row in sorted(latest_live.items()):
@@ -238,6 +263,8 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
 
     files: dict[str, object] = {}
     shown_rids = {head_rid} if head_rid else set()
+    if fault:
+        shown_rids.add(fault["receipt_id"])
     assets = []
     for rid, wks in per_asset.items():
         m = meta.get(rid, {})
@@ -308,7 +335,7 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
         "generated_at": iso(now), "market_state": "open" if is_open else "closed",
         "state_since": _z(calendar.state_since(now)), "next_open": _z(calendar.next_open(now)),
         "header": {"n_away_1pct": away, "n_tracked": tracked, "ref_friday_close_ts": _z(ref_w.close),
-                   "as_of": as_of, "receipt_id": head_rid, "source": head_src},
+                   "as_of": as_of, "receipt_id": head_rid, "source": head_src, "last_fault": fault},
         "overall": {"n_assets": len(per_asset), "n_weekends": len(weekends_out), "n_asset_weekends": len(all_w),
                     "n_scored": len(all_scored), "n_stuck": sum(w["stuck"] for w in all_scored),
                     "stick_rate": _rate(sum(w["stuck"] for w in all_scored), len(all_scored)),

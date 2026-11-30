@@ -1,0 +1,11 @@
+{
+ "status": {
+  "timestamp": "2026-11-30T18:48:06.328Z",
+  "error_code": "1014",
+  "error_message": "The requested time range exceeds your plan's historical data access limit. Please upgrade your plan or adjust the time range.",
+  "elapsed": 1,
+  "credit_count": 0,
+  "category": "AUTH",
+  "error_detail": "Your plan allows 1 months of historical access."
+ }
+}

@@ -79,6 +79,37 @@ The history backfill keeps the same receipts in `data/receipts/backfill.jsonl` a
 - `issuers.json`: token issuers, taken only from the live `tokens[]` list in `quotes/latest`. The history endpoint
   has no `tokens[]`, so until the live sampler has stored some, this file is `[]`.
 
+## Failure handling
+
+When CMC refuses a call, the page keeps the last good numbers and says why; it never goes blank or crashes.
+The sampler writes nothing on a refused run, `ohl derive` keeps the last weekend that has data, and the header
+gets a `last_fault` label (code, reason, receipt). The page shows it as a chip, "last call refused: daily cap reached
+(1009), showing last good data", that opens the refused call's receipt. The tests feed the error bodies CMC
+really sent us (`tests/fixtures/err_*.json`: 1006 plan-locked, 1008 rate limit, 1009 daily cap, 1014 history
+window) and check the derived page data: header source, receipt, asset list and the label.
+
+Output of `uv run pytest -q -k "fault or error or 100"` (30 Nov 2026):
+
+```
+..........                                                               [100%]
+10 passed, 64 deselected in 0.47s
+```
+
+The same run with `-v`:
+
+```
+tests/test_fault_page.py::test_fault_keeps_last_weekend_labelled[403-err_403_1006.json-1006-plan_locked] PASSED
+tests/test_fault_page.py::test_fault_keeps_last_weekend_labelled[429-err_429_1008.json-1008-rate_limited] PASSED
+tests/test_fault_page.py::test_fault_keeps_last_weekend_labelled[429-err_429_1009.json-1009-daily_cap] PASSED
+tests/test_fault_page.py::test_fault_1014_history_window_refused_is_labelled PASSED
+tests/test_fault_page.py::test_fault_cleared_by_next_good_sample PASSED
+tests/test_sampler.py::test_429_1008_backs_off_then_succeeds PASSED
+tests/test_sampler.py::test_429_1008_twice_writes_nothing PASSED
+tests/test_sampler.py::test_1009_daily_cap_stops_run PASSED
+tests/test_sampler.py::test_403_1006_marks_plan_locked_and_skips_next_run PASSED
+tests/test_sampler.py::test_string_error_code_is_success PASSED
+```
+
 ## Budget
 
 December 2026 on Basic (15,000 credits): 912 tokenized assets cost 4 credits per sample, and the schedule takes

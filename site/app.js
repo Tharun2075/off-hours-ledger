@@ -135,6 +135,15 @@
     var age = asOf ? (Date.now() - new Date(asOf).getTime()) / 60000 : Infinity;
     if (age > STALE_MIN) f.append(el('span', { cls: 'chip warn', title: 'Data is more than ' + STALE_MIN + ' minutes old' }, [icon('i-clock'), 'stale']));
     if (S.sample) f.append(el('span', { cls: 'chip info', title: 'Live data could not be fetched; showing the bundled sample' }, [icon('i-sample'), 'sample data']));
+    var lf = h.last_fault;
+    if (lf) {
+      var why = { plan_locked: 'not in our plan', rate_limited: 'rate limited', daily_cap: 'daily cap reached',
+        monthly_cap: 'monthly cap reached', ip_limit: 'IP limit', window_locked: 'outside the history window' }[lf.kind] || 'refused';
+      var chip = el('button', { cls: 'chip warn', type: 'button', title: 'The newest CMC call at ' + utc(lf.ts) + ' was refused; numbers shown are from the last good data' },
+        [icon('i-error'), 'last call refused: ' + why + ' (' + lf.error_code + '), showing last good data']);
+      chip.addEventListener('click', function () { openDrawer('Refused CMC call', [lf.receipt_id], chip); });
+      f.append(chip);
+    }
     if (S.errors.length) f.append(el('span', { cls: 'chip err', title: 'Could not load: ' + S.errors.join(', ') }, [icon('i-error'), 'error loading ' + S.errors.join(', ')]));
   }
 
