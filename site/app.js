@@ -114,8 +114,9 @@
     var f = $('flags'), h = (S.summary && S.summary.header) || {};
     f.textContent = '';
     if (S.fetchedAt) f.append(el('span', null, [icon('i-clock'), ' Fetched ' + hhmm(S.fetchedAt)]));
-    if (h.as_of) f.append(el('span', { text: 'Data as of ' + utc(h.as_of) }));
-    var age = h.as_of ? (Date.now() - new Date(h.as_of).getTime()) / 60000 : Infinity;
+    var asOf = h.as_of || (S.summary && S.summary.generated_at);
+    if (asOf) f.append(el('span', { text: 'Data as of ' + utc(asOf) }));
+    var age = asOf ? (Date.now() - new Date(asOf).getTime()) / 60000 : Infinity;
     if (age > STALE_MIN) f.append(el('span', { cls: 'chip warn', title: 'Data is more than ' + STALE_MIN + ' minutes old' }, [icon('i-clock'), 'stale']));
     if (S.sample) f.append(el('span', { cls: 'chip info', title: 'Live data could not be fetched; showing the bundled sample' }, [icon('i-sample'), 'sample data']));
     if (S.errors.length) f.append(el('span', { cls: 'chip err', title: 'Could not load: ' + S.errors.join(', ') }, [icon('i-error'), 'error loading ' + S.errors.join(', ')]));
