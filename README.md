@@ -43,6 +43,46 @@ Informational purposes only. Not financial advice.
 4. `src/ohl/derive.py` and `src/ohl/stats.py` compute the drift, gap, stick rate and header.
    Every number carries its fetch timestamp and a stale flag; a price older than 30 minutes is stale and never scored.
 
+## The 10 most-held tokenized securities
+
+"Most held" = the largest `tokenized_market_cap` (USD value held in tokens, all issuers) in the newest
+`quotes/latest` receipt. Weekend columns are the 5 recorded weekends (30 Oct to 30 Nov) from
+`data/derived/asset/<rwa_id>.json`; "Stuck" counts scored weekends where Monday's open kept the weekend move.
+The API gives no chain field (see API feedback), so the venue column is the primary listing exchange from `info`.
+Regenerate with `uv run python scripts/top_held.py` (reads committed files, 0 credits).
+
+| # | Symbol | Held in tokens (USD) | Top issuer (share of token cap) | Primary exchange | Weekends | Median weekend drift | Stuck | Receipt |
+|---|---|---|---|---|---|---|---|---|
+| 1 | NVDA | 432,200,076 | bStocks (49%) | Nasdaq | 5 | 3.54% | 5/5 | `61fae2e91b22` |
+| 2 | SPCX | 327,046,889 | bStocks (36%) | — | 5 | 2.01% | 4/5 | `61fae2e91b22` |
+| 3 | CRCL | 290,796,525 | bStocks (39%) | New York Stock Exchange | 5 | 2.27% | 4/5 | `61fae2e91b22` |
+| 4 | QQQ | 250,697,404 | bStocks (40%) | Nasdaq | 5 | 0.94% | 5/5 | `61fae2e91b22` |
+| 5 | GOOGL | 223,867,225 | bStocks (41%) | Nasdaq | 5 | 2.05% | 5/5 | `61fae2e91b22` |
+| 6 | MSTR | 189,755,115 | Backed Assets (46%) | Nasdaq | 5 | 2.96% | 5/5 | `61fae2e91b22` |
+| 7 | SPY | 183,401,911 | Backed Assets (44%) | NYSE Arca, Inc. | 5 | 0.70% | 5/5 | `61fae2e91b22` |
+| 8 | SOXL | 163,322,414 | bStocks (84%) | — | 5 | 8.08% | 5/5 | `61fae2e91b22` |
+| 9 | MU | 147,017,380 | bStocks (55%) | Nasdaq | 5 | 4.47% | 4/5 | `61fae2e91b22` |
+| 10 | TSLA | 124,977,610 | Backed Assets (57%) | Nasdaq | 5 | 1.64% | 5/5 | `61fae2e91b22` |
+
+Per issuer (all tracked securities, from `data/derived/issuers.json`, receipts `61fae2e91b22` + `553c4f4772c6`):
+
+| Issuer | Securities | Asset-weekends scored | Stuck | Stick rate | Median weekend drift |
+|---|---|---|---|---|---|
+| Backed Assets | 233 | 1,087 | 912 | 84% | 1.42% |
+| Ondo Assets | 217 | 956 | 813 | 85% | 0.90% |
+| NA (Derivatives) | 172 | 817 | 685 | 84% | 1.69% |
+| Coinbase | 143 | 693 | 563 | 81% | 1.52% |
+| bStocks | 111 | 535 | 453 | 85% | 2.31% |
+| Robinhood | 105 | 507 | 415 | 82% | 1.90% |
+| Reality | 71 | 351 | 308 | 88% | 2.56% |
+| Dinari Assets | 24 | 113 | 94 | 83% | 1.15% |
+| Backpack | 14 | 70 | 57 | 81% | 1.98% |
+| Hyperliquid Assets | 11 | 55 | 50 | 91% | 1.20% |
+| PreStocks Assets | 2 | 10 | 8 | 80% | 2.04% |
+| Republic | 1 | 5 | 4 | 80% | 2.01% |
+| Superstate Assets | 1 | 5 | 3 | 60% | 1.30% |
+| Tessera Assets | 1 | 5 | 4 | 80% | 2.01% |
+
 ## API endpoints used
 
 | Endpoint | Used for | Credits |
