@@ -4,7 +4,7 @@ from datetime import timedelta
 from conftest import FAKE_KEY, Replay, load
 
 from ohl import backfill, meta, publish
-from ohl.client import INFO, ISSUERS_LIST, MARKET_PAIRS, QUOTES_LATEST, CMCClient
+from ohl.client import INFO, ISSUERS_LIST, KEY_INFO, MARKET_PAIRS, QUOTES_LATEST, CMCClient
 
 BACKED, DINARI, ONDO, NA = ("6878977dcbbf471de3366e85", "688c6172abae9b5b9fb30359",
                             "688ca4ccabae9b5b9fb3167a", "695e11f774b54210f3b95dc3")
@@ -38,16 +38,17 @@ def test_plan_locked_and_empty_bodies_parse_to_nothing():
 
 
 def test_refresh_runs_once_per_utc_day(data_dir, now):
-    script = {INFO: [(200, "info_ok.json")], ISSUERS_LIST: [(200, "issuers_list_ok.json")]}
+    script = {INFO: [(200, "info_ok.json")], ISSUERS_LIST: [(200, "issuers_list_ok.json")],
+              KEY_INFO: [(200, "key_info.json")]}
     replay, c = client(data_dir, now, script)
     assert meta.refresh(c, data_dir, [3, 14, 191], now) == []
-    assert replay.paths() == [INFO, ISSUERS_LIST]
+    assert replay.paths() == [INFO, ISSUERS_LIST, KEY_INFO]
     assert replay.calls[0].url.params["rwa_id"] == "3,14,191"
     assert replay.calls[1].url.params["limit"] == "100"
     assert meta.refresh(c, data_dir, [3, 14, 191], now + timedelta(hours=3)) == []
-    assert len(replay.calls) == 2  # same UTC day: no second call
+    assert len(replay.calls) == 3  # same UTC day: no second call
     meta.refresh(c, data_dir, [3], now + timedelta(days=1))
-    assert len(replay.calls) == 4
+    assert len(replay.calls) == 6
 
 
 def test_refresh_reports_a_refusal_and_retries_next_run(data_dir, now):
@@ -59,7 +60,7 @@ def test_refresh_reports_a_refusal_and_retries_next_run(data_dir, now):
 
 def test_load_and_issuer_table_join_receipts(data_dir, now):
     script = {INFO: [(200, "info_ok.json")], ISSUERS_LIST: [(200, "issuers_list_ok.json")],
-              QUOTES_LATEST: [(200, "quotes_latest_tokens.json")]}
+              QUOTES_LATEST: [(200, "quotes_latest_tokens.json")], KEY_INFO: [(200, "key_info.json")]}
     _, c = client(data_dir, now, script)
     c.get(QUOTES_LATEST, {"rwa_id": "3,14"}, 1)
     meta.refresh(c, data_dir, [3, 14], now)
@@ -79,3 +80,32 @@ def test_load_and_issuer_table_join_receipts(data_dir, now):
 def test_market_pairs_is_documented_as_plan_locked():
     assert MARKET_PAIRS.endswith("market-pairs/list")
     assert load("market_pairs_403_1006.json")["status"]["error_code"] in ("1006", 1006)
+
+
+def test_key_info_parses_the_recorded_body():
+    u = meta.parse_key_info(load("key_info.json"))
+    assert (u["month_used"], u["month_left"], u["month_limit"]) == (3281, 11719, 15000)
+    assert u["reset"].startswith("2026-12-01")
+    assert meta.parse_key_info(load("market_pairs_403_1006.json")) == {}
+
+
+def test_key_info_reaches_the_page_header_with_its_receipt(data_dir, now):
+    script = {INFO: [(200, "info_ok.json")], ISSUERS_LIST: [(200, "issuers_list_ok.json")],
+              KEY_INFO: [(200, "key_info.json")]}
+    _, c = client(data_dir, now, script)
+    meta.refresh(c, data_dir, [3], now)
+    recs = backfill.all_receipts(data_dir)
+    u = meta.load(data_dir, recs)["key_usage"]
+    rid = next(r["receipt_id"] for r in recs if r["endpoint"] == KEY_INFO)
+    assert u["receipt_id"] == rid and u["month_used"] == 3281
+    assert next(r for r in recs if r["endpoint"] == KEY_INFO)["credit_count"] == 0
+
+
+def test_refused_key_info_leaves_no_usage_and_does_not_block_the_day(data_dir, now):
+    script = {INFO: [(200, "info_ok.json")], ISSUERS_LIST: [(200, "issuers_list_ok.json")],
+              KEY_INFO: [(403, "market_pairs_403_1006.json")]}
+    _, c = client(data_dir, now, script)
+    notes = meta.refresh(c, data_dir, [3], now)
+    assert notes and notes[0].startswith("key/info:")
+    assert (data_dir / "state" / "meta_day.json").exists()
+    assert meta.load(data_dir, backfill.all_receipts(data_dir))["key_usage"] is None

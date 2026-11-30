@@ -16,3 +16,4 @@ real recorded bodies replace them (same file names).
 | `market_pairs_403_1006.json` | `/v5/real-world-assets/market-pairs/list` | the 403/1006 plan-locked refusal |
 | `exchange_map_ok.json` | `/v1/exchange/map` | 3 exchanges |
 | `err_403_1014.json` | `/v5/real-world-assets/quotes/historical` | the real 403/1014 refusal for a window older than Basic's 1-month history (receipt `691de844c943`) |
+| `key_info.json` | `/v1/key/info` | the real body from receipt `3f9b0e0b4cbe` (3,281 of 15,000 credits used in November) |

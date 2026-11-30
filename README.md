@@ -53,6 +53,7 @@ Informational purposes only. Not financial advice.
 | `/v5/real-world-assets/info` | industry and primary exchange on each security's page; refreshed once a day | 1 per 250 assets |
 | `/v5/real-world-assets/issuers/list` | issuer names, websites and token counts for the issuer table; once a day (`limit=100`; 500 is refused with 4001) | 1 |
 | `/v5/real-world-assets/market-pairs/list` | per-venue spreads: probed once, refused on Basic (403/1006, plan-locked), so not shown | 0 |
+| `/v1/key/info` | credits used and left this month, shown as a chip under the headline with its receipt; once a day | 0 |
 | `/v1/exchange/map` | venue names for market pairs: probed once (1 credit); not wired, because market pairs are plan-locked | 1 |
 
 Details, parameters and error handling: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).

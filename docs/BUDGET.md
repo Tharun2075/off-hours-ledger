@@ -34,6 +34,7 @@ Reproduce with `uv run python scripts/budget.py 2026-12 912 25`.
 |---|---|---|
 | Sampler, 1,589 samples x 4 | 6,356 | 42% |
 | Reference data once per UTC day: `info` ceil(912/250) = 4 + `issuers/list` 1 (25 issuers, one page of 100) = 5, x 31 days | 155 | 1% |
+| `/v1/key/info` once per UTC day (credit check for the page chip; receipt `3f9b0e0b4cbe` shows `credit_count` 0) | 0 | 0% |
 | **Planned total** (6,356 + 155) | **6,511** | **43%** |
 | `ohl derive` (reads committed files only) | 0 | 0% |
 | Hard ceiling: daily cap 400 x 31 days, even if every call is retried | 12,400 | 83% |
@@ -41,6 +42,8 @@ Reproduce with `uv run python scripts/budget.py 2026-12 912 25`.
 
 So with the sampler every 15 minutes all month, December needs 6,511 of 15,000 credits and leaves 8,489.
 `market-pairs/list` and `/v1/exchange/map` are not in the plan: they were probed once in November (0 and 1 credit).
+Cross-check from the API itself: `/v1/key/info` on 2026-11-30T19:52Z reported 3,281 credits used in November and
+11,719 left (receipt `3f9b0e0b4cbe`); the counter resets 2026-12-01T00:00Z, and the page shows the latest reading.
 
 Survives to 25 December: through 2026-12-25 the schedule takes 1,253 samples = **5,012 credits** (10,024 if every
 call were retried). The daily cap bounds it harder: 25 days x 400 = **10,000 credits at most** by the end of the

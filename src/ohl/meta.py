@@ -11,7 +11,7 @@ import math
 from datetime import datetime
 from pathlib import Path
 
-from .client import INFO, ISSUERS_LIST, QUOTES_LATEST, CMCClient, credits_for
+from .client import INFO, ISSUERS_LIST, KEY_INFO, QUOTES_LATEST, CMCClient, credits_for
 
 INFO_CHUNK = 250  # 1 credit per 250 ids, like quotes/latest
 ISSUERS_PAGE = 100  # limit=500 is rejected with 4001 "Invalid parameter." (FEEDBACK-NOTES)
@@ -49,6 +49,19 @@ def token_issuers(body: dict) -> dict[int, dict[str, str]]:
             if t.get("issuer_id"):
                 out.setdefault(rid, {})[t["issuer_id"]] = t.get("issuer_name") or t["issuer_id"]
     return out
+
+
+def parse_key_info(body: dict) -> dict:
+    """Credits used/left this month from a /v1/key/info body ({} when refused)."""
+    d = (body or {}).get("data") or {}
+    plan, use = d.get("plan") or {}, d.get("usage") or {}
+    month = use.get("current_month") or {}
+    if month.get("credits_used") is None:
+        return {}
+    return {"month_used": month.get("credits_used"), "month_left": month.get("credits_left"),
+            "month_limit": plan.get("credit_limit_monthly"),
+            "reset": plan.get("credit_limit_monthly_reset_timestamp"),
+            "day_used": (use.get("current_day") or {}).get("credits_used")}
 
 
 def _ok(r: dict) -> bool:
@@ -89,12 +102,16 @@ def load(data_dir: Path, recs: list[dict]) -> dict:
         for rid, m in token_issuers(json.loads(gzip.decompress(p.read_bytes()))).items():
             links[rid] = m
             link_rid[rid] = r["receipt_id"]
+    usage = {}
+    for r, body in latest_bodies(data_dir, recs, KEY_INFO):  # newest call of the newest day wins
+        if parse_key_info(body):
+            usage = {**parse_key_info(body), "ts": r["ts"], "receipt_id": r["receipt_id"]}
     return {"info": info, "info_rids": info_rids, "issuers": iss, "issuer_rids": iss_rids,
-            "links": links, "link_rid": link_rid}
+            "links": links, "link_rid": link_rid, "key_usage": usage or None}
 
 
 def refresh(client: CMCClient, data_dir: Path, ids: list[int], now: datetime) -> list[str]:
-    """Once per UTC day: /info for the tracked ids and /issuers/list. Returns notes; never raises on API errors."""
+    """Once per UTC day: /info for the tracked ids, /issuers/list and /v1/key/info (0 credits). Returns notes; never raises on API errors."""
     state = Path(data_dir) / "state" / "meta_day.json"
     day = now.strftime("%Y-%m-%d")
     if state.exists() and json.loads(state.read_text()).get("day") == day:
@@ -114,6 +131,9 @@ def refresh(client: CMCClient, data_dir: Path, ids: list[int], now: datetime) ->
         if not ((res.data or {}).get("has_more")):
             break
         start += ISSUERS_PAGE
+    res = client.get(KEY_INFO, {}, 0)
+    if not res.ok:  # budget panel only; the reference data above is still good for today
+        notes.append(f"key/info: {res.kind} {res.error_code}")
     state.parent.mkdir(parents=True, exist_ok=True)
     state.write_text(json.dumps({"day": day}) + "\n")
     return notes

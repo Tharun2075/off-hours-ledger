@@ -26,7 +26,8 @@ INFO = "/v5/real-world-assets/info"
 ISSUERS_LIST = "/v5/real-world-assets/issuers/list"
 MARKET_PAIRS = "/v5/real-world-assets/market-pairs/list"  # plan-locked on Basic (1006), probed once
 EXCHANGE_MAP = "/v1/exchange/map"  # probed once; would name market-pair venues
-ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL, INFO, ISSUERS_LIST, MARKET_PAIRS, EXCHANGE_MAP)
+KEY_INFO = "/v1/key/info"  # credits used today and this month, once a day for the budget panel
+ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL, INFO, ISSUERS_LIST, MARKET_PAIRS, EXCHANGE_MAP, KEY_INFO)
 
 BACKOFF_SECONDS = 60  # the minute limit (1008) resets each minute
 
@@ -42,7 +43,7 @@ CODES = {
 
 def credits_for(path: str, n_items: int = 0) -> int:
     """Credit estimate before the call (docs/ENDPOINTS.md)."""
-    if path == MAP:
+    if path in (MAP, KEY_INFO):
         return 0
     if path in (QUOTES_LATEST, INFO):
         return max(1, math.ceil(n_items / 250))

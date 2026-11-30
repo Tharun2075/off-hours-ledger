@@ -265,6 +265,8 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     shown_rids = {head_rid} if head_rid else set()
     if fault:
         shown_rids.add(fault["receipt_id"])
+    if ref.get("key_usage"):
+        shown_rids.add(ref["key_usage"]["receipt_id"])
     assets = []
     for rid, wks in per_asset.items():
         m = meta.get(rid, {})
@@ -335,7 +337,8 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
         "generated_at": iso(now), "market_state": "open" if is_open else "closed",
         "state_since": _z(calendar.state_since(now)), "next_open": _z(calendar.next_open(now)),
         "header": {"n_away_1pct": away, "n_tracked": tracked, "ref_friday_close_ts": _z(ref_w.close),
-                   "as_of": as_of, "receipt_id": head_rid, "source": head_src, "last_fault": fault},
+                   "as_of": as_of, "receipt_id": head_rid, "source": head_src, "last_fault": fault,
+                   "key_usage": ref.get("key_usage")},
         "overall": {"n_assets": len(per_asset), "n_weekends": len(weekends_out), "n_asset_weekends": len(all_w),
                     "n_scored": len(all_scored), "n_stuck": sum(w["stuck"] for w in all_scored),
                     "stick_rate": _rate(sum(w["stuck"] for w in all_scored), len(all_scored)),

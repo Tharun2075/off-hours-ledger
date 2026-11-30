@@ -69,6 +69,18 @@ of the securities it tokenizes (asset-level average price, not the issuer's own 
 | Purpose | would give per-venue prices for a spread column |
 | Result on Basic | 403 / 1006 "Your API Key subscription plan doesn't support this endpoint.", 0 credits (2026-11-30, `symbol=AAPL`); stored in `data/state/plan_locked.json`, never called again |
 
+## `GET /v1/key/info`
+
+| | |
+|---|---|
+| Purpose | the "CMC credits this month" chip under the headline; once per UTC day, after the reference data (`ohl.meta.refresh`) |
+| Params we send | none |
+| Credit cost | 0 (receipt `3f9b0e0b4cbe`, 2026-11-30T19:52:19Z, HTTP 200, `credit_count` 0) |
+| Plan tier | works on Basic |
+| Fields used | `data.plan.credit_limit_monthly`, `data.plan.credit_limit_monthly_reset_timestamp`, `data.usage.current_month.credits_used` / `credits_left`, `data.usage.current_day.credits_used` |
+| Seen live | 3,281 of 15,000 used in November, 11,719 left, reset 2026-12-01T00:00:00Z, 50 requests/minute |
+| On refusal | the chip is simply not shown; the day's reference data still counts (`key/info: <kind> <code>` note in the sample log) |
+
 ## `GET /v1/exchange/map`
 
 | | |

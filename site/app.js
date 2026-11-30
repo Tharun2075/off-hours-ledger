@@ -47,7 +47,9 @@
   function span(f, m) {
     if (!m) return dayLabel(f);
     var a = dayLabel(f), b = dayLabel(m);
-    return a.split(' ')[1] === b.split(' ')[1] ? a.split(' ')[0] + '–' + b : a + ' – ' + b;
+    // U+2060 word joiners and U+00A0 keep "27–30 Nov" on one line: browsers may break after an en dash
+    return a.split(' ')[1] === b.split(' ')[1] ? a.split(' ')[0] + '\u2060–\u2060' + b.replace(' ', '\u00a0')
+      : a.replace(' ', '\u00a0') + '\u00a0– ' + b.replace(' ', '\u00a0');
   }
   // A number that opens the receipt drawer. `src` is a list of receipt ids
   // or a function returning a promise of one.
@@ -143,6 +145,13 @@
         [icon('i-error'), 'last call refused: ' + why + ' (' + lf.error_code + '), showing last good data']);
       chip.addEventListener('click', function () { openDrawer('Refused CMC call', [lf.receipt_id], chip); });
       f.append(chip);
+    }
+    var ku = h.key_usage;
+    if (ku && ku.month_limit) {
+      var kc = el('button', { cls: 'chip info', type: 'button', title: 'From /v1/key/info at ' + utc(ku.ts) + ' (0 credits); resets ' + utc(ku.reset) },
+        [icon('i-clock'), 'CMC credits this month: ' + thou(ku.month_used) + ' of ' + thou(ku.month_limit)]);
+      kc.addEventListener('click', function () { openDrawer('CMC credit usage', [ku.receipt_id], kc); });
+      f.append(kc);
     }
     if (S.errors.length) f.append(el('span', { cls: 'chip err', title: 'Could not load: ' + S.errors.join(', ') }, [icon('i-error'), 'error loading ' + S.errors.join(', ')]));
   }
