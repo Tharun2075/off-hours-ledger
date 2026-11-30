@@ -1,0 +1,57 @@
+{
+ "generated_at": "2026-11-30T18:50:39Z",
+ "header": {
+  "as_of": null,
+  "n_away_1pct": 0,
+  "n_tracked": 0,
+  "receipt_id": null,
+  "ref_friday_close_ts": "2026-11-27T18:00:00Z"
+ },
+ "market_state": "open",
+ "next_open": "2026-12-01T14:30:00Z",
+ "overall": {
+  "median_abs_drift_pct": 1.29,
+  "n_asset_weekends": 1756,
+  "n_assets": 362,
+  "n_weekends": 5,
+  "stick_rate": 0.8397
+ },
+ "state_since": "2026-11-30T14:30:00Z",
+ "weekends": [
+  {
+   "friday": "2026-10-30",
+   "median_drift_pct": 0.82,
+   "n_assets": 342,
+   "source": "backfill",
+   "stick_rate": 0.7121
+  },
+  {
+   "friday": "2026-11-06",
+   "median_drift_pct": 0.36,
+   "n_assets": 343,
+   "source": "backfill",
+   "stick_rate": 0.8259
+  },
+  {
+   "friday": "2026-11-13",
+   "median_drift_pct": -0.86,
+   "n_assets": 351,
+   "source": "backfill",
+   "stick_rate": 0.8871
+  },
+  {
+   "friday": "2026-11-20",
+   "median_drift_pct": 2.42,
+   "n_assets": 358,
+   "source": "backfill",
+   "stick_rate": 0.9347
+  },
+  {
+   "friday": "2026-11-27",
+   "median_drift_pct": 0.37,
+   "n_assets": 362,
+   "source": "live",
+   "stick_rate": 0.8344
+  }
+ ]
+}

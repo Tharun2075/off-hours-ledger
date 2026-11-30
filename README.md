@@ -47,7 +47,7 @@ Informational purposes only. Not financial advice.
 |---|---|---|
 | `/v5/real-world-assets/map` | list tokenized stocks and ETFs, refreshed once a day | 0 |
 | `/v5/real-world-assets/quotes/latest` | price, per-token quotes and `last_updated` for every asset | 1 per 250 assets |
-| `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`); Basic serves one month back, so 4 full weekends (2026-11-06 to 11-27) plus part of 10-30 | 1 per 100 data points |
+| `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`); Basic serves one month back, so 5 weekends (2026-10-30 to 11-27); 10-23 and older were refused (403/1014, 0 credits) | 1 per 100 data points |
 
 Details, parameters and error handling: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).
 `uv run python scripts/check_endpoints.py` fails if this list and the code disagree.
@@ -62,6 +62,16 @@ Every API call, including failed and rate-limited ones, leaves a receipt:
 - `data/snapshots/YYYY/MM/DD/HHMM.json`: the rows each run stored, with the receipts it used and its credit total.
 
 The API key is sent only as a request header and is never written to receipts or raw files.
+
+The history backfill keeps the same receipts in `data/receipts/backfill.jsonl` and `data/raw/backfill/`.
+`ohl derive` (0 credits) turns all of it into `data/derived/`, the files the page reads:
+
+- `summary.json`, `assets.json`, `asset/<id>.json`: per weekend Friday close, pre-open, post-open, drift and gap,
+  each value linked to the receipt it came from (`receipts/<id>.json`).
+- `coverage.json`: per weekend the ids asked, refused by the plan (`status`, `n_refused`), with 2 or more points, and
+  with a price change inside the closed band.
+- `issuers.json`: token issuers, taken only from the live `tokens[]` list in `quotes/latest`. The history endpoint
+  has no `tokens[]`, so until the live sampler has stored some, this file is `[]`.
 
 ## Budget
 
