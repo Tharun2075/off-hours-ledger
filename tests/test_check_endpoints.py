@@ -1,0 +1,34 @@
+"""T8: endpoints called in code equal the README's "API endpoints used" list."""
+import importlib.util
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load():
+    spec = importlib.util.spec_from_file_location("check_endpoints", ROOT / "scripts" / "check_endpoints.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_readme_matches_code():
+    assert load().main() == 0
+
+
+def test_code_matches_client_constants():
+    from ohl.client import ENDPOINTS_USED
+
+    assert load().in_code() == set(ENDPOINTS_USED)
+
+
+def test_missing_endpoint_fails(tmp_path, capsys):
+    mod = load()
+    shutil.copytree(ROOT / "src", tmp_path / "src")
+    text = (ROOT / "README.md").read_text().replace("/v5/real-world-assets/map", "/v5/real-world-assets/other")
+    (tmp_path / "README.md").write_text(text)
+    mod.ROOT = tmp_path
+    assert mod.main() == 1
+    out = capsys.readouterr().out
+    assert "missing from README: /v5/real-world-assets/map" in out

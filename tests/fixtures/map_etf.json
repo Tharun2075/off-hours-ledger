@@ -1,0 +1,4 @@
+{"status":{"timestamp":"2025-12-06T12:00:00.000Z","error_code":0,"error_message":null,"elapsed":5,"credit_count":0,"notice":null},
+ "data":{"rwa_assets":[
+  {"rwa_id":201,"name":"SPDR S&P 500 ETF Trust","symbol":"SPY","slug":"spdr-sp-500","asset_type":"etf","rwa_rank":3,"has_tokens":true}
+ ]}}

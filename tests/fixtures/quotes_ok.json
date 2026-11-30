@@ -1,0 +1,19 @@
+{"status":{"timestamp":"2025-12-06T12:00:05.000Z","error_code":0,"error_message":null,"elapsed":12,"credit_count":1,"notice":null},
+ "data":{"rwa_assets":[
+  {"rwa_id":101,"name":"Tesla","symbol":"TSLA","slug":"tesla","asset_type":"stock","rwa_rank":1,"has_tokens":true,
+   "average_tokenized_price":452.1,"tokenized_market_cap":120000000,"tokenized_volume_24h":3400000,"last_updated":"2025-12-06T11:58:00.000Z",
+   "tokens":[
+    {"crypto_id":9001,"symbol":"TSLAx","name":"Tesla xStock","issuer_id":"backed","issuer_name":"Backed Finance","price":452.5,"market_cap":80000000,"volume_24h":2000000},
+    {"crypto_id":9002,"symbol":"TSLAon","name":"Tesla (Ondo Tokenized)","issuer_id":"ondo","issuer_name":"Ondo Global Markets","price":451.7,"market_cap":40000000,"volume_24h":1400000}],
+   "tradfi_markets":[{"exchange":{"exchange_id":1,"name":"NASDAQ","slug":"nasdaq"},"ticker":"TSLA","market_url":"https://www.nasdaq.com/market-activity/stocks/tsla"}]},
+  {"rwa_id":102,"name":"Apple","symbol":"AAPL","slug":"apple","asset_type":"stock","rwa_rank":2,"has_tokens":true,
+   "average_tokenized_price":283.0,"tokenized_market_cap":50000000,"tokenized_volume_24h":900000,"last_updated":"2025-12-06T11:59:00.000Z",
+   "tokens":[
+    {"crypto_id":9003,"symbol":"AAPLx","name":"Apple xStock","issuer_id":"backed","issuer_name":"Backed Finance","price":283.0,"market_cap":50000000,"volume_24h":900000}],
+   "tradfi_markets":[]},
+  {"rwa_id":201,"name":"SPDR S&P 500 ETF Trust","symbol":"SPY","slug":"spdr-sp-500","asset_type":"etf","rwa_rank":3,"has_tokens":true,
+   "average_tokenized_price":684.2,"tokenized_market_cap":30000000,"tokenized_volume_24h":500000,"last_updated":"2025-12-06T11:15:00.000Z",
+   "tokens":[
+    {"crypto_id":9004,"symbol":"SPYx","name":"SP500 xStock","issuer_id":"backed","issuer_name":"Backed Finance","price":684.2,"market_cap":30000000,"volume_24h":500000}],
+   "tradfi_markets":[]}
+ ]}}

@@ -1,0 +1,27 @@
+[project]
+name = "off-hours-ledger"
+version = "0.1.0"
+description = "Did the weekend move stick? Tokenized securities between Friday close and Monday open."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "exchange-calendars>=4.5",
+]
+
+[project.scripts]
+ohl = "ohl.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ohl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
