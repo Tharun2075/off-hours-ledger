@@ -2,7 +2,8 @@ name: sample
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # off the :00/:15 peak, where GitHub drops scheduled runs under load
+    - cron: "7-59/15 * * * *"
   workflow_dispatch:
 
 concurrency:
