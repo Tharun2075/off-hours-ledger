@@ -5,3 +5,13 @@ listed in `docs/ENDPOINTS.md` (fields, nesting, error codes). They were written
 from the published response models because no live key was available when the
 tests were first written; once `scripts/record_fixtures.py` runs with a key,
 real recorded bodies replace them (same file names).
+
+## Recorded on Basic, 2026-11-30 (trimmed real bodies)
+
+| File | Endpoint | What it keeps |
+|---|---|---|
+| `info_ok.json` | `/v5/real-world-assets/info` | AAPL, TSLA and AAOI (AAOI has null `industry` / `primary_exchange`) |
+| `issuers_list_ok.json` | `/v5/real-world-assets/issuers/list` | 4 of the 25 issuers, `has_more: false` |
+| `quotes_latest_tokens.json` | `/v5/real-world-assets/quotes/latest` | AAPL and TSLA with 4 tokens each (`issuer_id`, `issuer_name`); `tradfi_markets` dropped |
+| `market_pairs_403_1006.json` | `/v5/real-world-assets/market-pairs/list` | the 403/1006 plan-locked refusal |
+| `exchange_map_ok.json` | `/v1/exchange/map` | 3 exchanges |

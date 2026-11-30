@@ -1,0 +1,9 @@
+{
+ "status": {
+  "timestamp": "2026-11-30T19:21:56.015Z",
+  "error_code": "1006",
+  "error_message": "Your API Key subscription plan doesn't support this endpoint.",
+  "elapsed": 0,
+  "credit_count": 0
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "data": {
+  "rwa_assets": [
+   {
+    "name": "Apple Inc.",
+    "symbol": "AAPL",
+    "slug": "apple",
+    "website": "https://www.apple.com",
+    "employees": 164000,
+    "founded": "1976-03-31",
+    "industry": "Electronic Computers",
+    "cik": "0000320193",
+    "about": {
+     "description": "### What is Apple Inc., and when was it founded?\n\nRetail investors often struggle to differentiate between tech brands t"
+    },
+    "rwa_id": 3,
+    "asset_type": "stock",
+    "rwa_rank": 2,
+    "has_tokens": true,
+    "primary_exchange": "Nasdaq"
+   },
+   {
+    "name": "Tesla, Inc.",
+    "symbol": "TSLA",
+    "slug": "tesla",
+    "website": "https://www.tesla.com",
+    "employees": 125665,
+    "founded": "2003-06-30",
+    "industry": "Motor Vehicles & Passenger Car Bodies",
+    "cik": "0001318605",
+    "about": {
+     "description": "### What is Tesla, who founded it, who is the current CEO and when was it founded?\n\nRetail investors often assume Elon M"
+    },
+    "rwa_id": 14,
+    "asset_type": "stock",
+    "rwa_rank": 10,
+    "has_tokens": true,
+    "primary_exchange": "Nasdaq"
+   },
+   {
+    "name": "Applied Optoelectronics, Inc.",
+    "symbol": "AAOI",
+    "slug": "applied-optoelectronics-inc",
+    "website": null,
+    "employees": null,
+    "founded": null,
+    "industry": null,
+    "cik": null,
+    "about": {
+     "description": ""
+    },
+    "rwa_id": 191,
+    "asset_type": "stock",
+    "rwa_rank": 1535,
+    "has_tokens": true,
+    "primary_exchange": null
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-11-30T19:21:54.698Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 5,
+  "credit_count": 2
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "data": {
+  "issuers": [
+   {
+    "name": "Backed Assets",
+    "website": "https://assets.backed.fi/",
+    "logo": null,
+    "issuer_id": "6878977dcbbf471de3366e85",
+    "num_tokens": 1218
+   },
+   {
+    "name": "Dinari Assets",
+    "website": "https://dinari.com/",
+    "logo": "https://s2.coinmarketcap.com/static/img/issuer/5a59aaed_253f_4771_8e52_4ecc50ef127c_medium.jpg",
+    "issuer_id": "688c6172abae9b5b9fb30359",
+    "num_tokens": 91
+   },
+   {
+    "name": "NA (Derivatives)",
+    "website": null,
+    "logo": null,
+    "issuer_id": "695e11f774b54210f3b95dc3",
+    "num_tokens": 325
+   },
+   {
+    "name": "Ondo Assets",
+    "website": "https://ondo.finance/",
+    "logo": null,
+    "issuer_id": "688ca4ccabae9b5b9fb3167a",
+    "num_tokens": 592
+   }
+  ],
+  "total_size": 25,
+  "has_more": false
+ },
+ "status": {
+  "timestamp": "2026-11-30T19:22:02.636Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 3,
+  "credit_count": 1
+ }
+}

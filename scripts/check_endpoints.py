@@ -1,4 +1,5 @@
-"""T8: endpoints called in src/ must equal the README's "API endpoints used" list. Exit 0 on an empty diff."""
+"""T8: endpoints called in src/ must equal the README's "API endpoints used" list, and each needs a
+section in docs/ENDPOINTS.md. Exit 0 when all three agree."""
 import re
 import sys
 from pathlib import Path
@@ -22,13 +23,20 @@ def in_readme() -> set[str]:
     return set(PATH.findall(m.group(1)))
 
 
+def in_endpoints_doc() -> set[str]:
+    text = (ROOT / "docs" / "ENDPOINTS.md").read_text()
+    return set(re.findall(r"^## `GET (/v[^`]+)`", text, re.M))
+
+
 def main() -> int:
-    code, readme = in_code(), in_readme()
+    code, readme, doc = in_code(), in_readme(), in_endpoints_doc()
+    for p in sorted(code - doc):
+        print(f"+ in code, missing from docs/ENDPOINTS.md: {p}")
     for p in sorted(code - readme):
         print(f"+ in code, missing from README: {p}")
     for p in sorted(readme - code):
         print(f"- in README, not called by code: {p}")
-    if code == readme:
+    if code == readme and code <= doc:
         print(f"ok: {len(code)} endpoints, README and code agree: {', '.join(sorted(code))}")
         return 0
     return 1

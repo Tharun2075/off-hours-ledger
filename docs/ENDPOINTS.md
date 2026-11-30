@@ -34,11 +34,48 @@ Base URL `https://pro-api.coinmarketcap.com`, header `X-CMC_PRO_API_KEY`.
 | Purpose | hourly tokenized prices for past weekends, so the ledger starts with history (`ohl backfill`, `ohl import-backfill`) |
 | Params we send | `rwa_id` = comma list (10 per request), `time_start`, `time_end` (ISO UTC), `interval=hourly`, `skip_invalid=true` |
 | Credit cost | 1 credit per 100 data points returned (10 assets x 70 hours = 7 credits in our receipts); some small replies cost 0 |
-| Plan tier | works on Basic for hourly points within the last ~100 days (our receipts, 2026-11-30); the plan table on the page is missing (F1) |
+| Plan tier | works on Basic for one month back; older windows are refused with 403/1014 (our receipts, 2026-11-30); the plan table on the page is missing (F1) |
 | Fields used | `data.rwa_assets[]`: `rwa_id`, `symbol`, `name`, `asset_type`; `quotes[]`: `timestamp`, `average_tokenized_price`; `status.error_code`, `status.credit_count` |
 | Budget guard | `ohl backfill --max-credits N` estimates each request as ceil(assets x hours / 100) and stops before the cap |
 
-`info`, `market-pairs/list`, `issuers/list` are not needed for the numbers.
+## `GET /v5/real-world-assets/info`
+
+| | |
+|---|---|
+| Purpose | reference data on each security's page; refreshed once per UTC day by the sampler (`ohl.meta.refresh`) |
+| Params we send | `rwa_id` = comma list (250 per request), `skip_invalid=true` |
+| Credit cost | 2 credits for 362 ids in our receipt (2026-11-30), so we estimate 1 per 250 ids like quotes/latest |
+| Plan tier | works on Basic (receipt 2026-11-30) |
+| Fields used | `data.rwa_assets[]`: `rwa_id`, `industry`, `primary_exchange`, `website`, `founded` |
+| Not available | no chain or platform field, here or in quotes/latest `tokens[]`, so the page cannot name the chain a token lives on (FEEDBACK-NOTES) |
+
+## `GET /v5/real-world-assets/issuers/list`
+
+| | |
+|---|---|
+| Purpose | issuer names and token counts for the "By issuer" table; once per UTC day |
+| Params we send | `start`, `limit=100` (next page while `has_more`); `limit=500` is refused with 400/4001 "Invalid parameter." at 0 credits |
+| Credit cost | 1 per call (receipt 2026-11-30) |
+| Plan tier | works on Basic |
+| Fields used | `data.issuers[]`: `issuer_id`, `name`, `website`, `num_tokens`; `data.has_more` |
+
+Issuer stats join `issuers/list` to quotes/latest `tokens[].issuer_id`; each issuer row is the weekend record
+of the securities it tokenizes (asset-level average price, not the issuer's own token price).
+
+## `GET /v5/real-world-assets/market-pairs/list`
+
+| | |
+|---|---|
+| Purpose | would give per-venue prices for a spread column |
+| Result on Basic | 403 / 1006 "Your API Key subscription plan doesn't support this endpoint.", 0 credits (2026-11-30, `symbol=AAPL`); stored in `data/state/plan_locked.json`, never called again |
+
+## `GET /v1/exchange/map`
+
+| | |
+|---|---|
+| Purpose | would turn market-pair venue ids into names |
+| Result on Basic | works, 1 credit, 500 exchanges (`limit=500`, 2026-11-30); called once as a probe and not wired, since market pairs are plan-locked |
+| Fields seen | `data[]`: `id`, `name`, `slug`, `is_active`, `first_historical_data`, `last_historical_data` |
 
 ## Error handling (client.py)
 

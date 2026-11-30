@@ -1,0 +1,143 @@
+{
+ "data": {
+  "rwa_assets": [
+   {
+    "name": "Apple Inc.",
+    "symbol": "AAPL",
+    "slug": "apple",
+    "quotes": [
+     {
+      "symbol": "USD",
+      "crypto_id": 2781,
+      "average_tokenized_price": 355.86487874866134,
+      "tokenized_market_cap": 31671523.720353402,
+      "tokenized_volume_24h": 27932883.50748995,
+      "last_updated": "2026-11-30T19:21:05.000Z"
+     }
+    ],
+    "rwa_id": 3,
+    "asset_type": "stock",
+    "rwa_rank": 2,
+    "has_tokens": true,
+    "average_tokenized_price": 355.86487874866134,
+    "tokenized_market_cap": 31671523.720353402,
+    "tokenized_volume_24h": 27932883.50748995,
+    "last_updated": "2026-11-30T19:21:11.318Z",
+    "tokens": [
+     {
+      "symbol": "AAPLX",
+      "name": "Apple tokenized stock (xStock)",
+      "price": 355.9528217316546,
+      "crypto_id": 36994,
+      "issuer_id": "6878977dcbbf471de3366e85",
+      "issuer_name": "Backed Assets",
+      "market_cap": 13122395.48195825,
+      "volume_24h": 9116895.307975816
+     },
+     {
+      "symbol": "AAPL.D",
+      "name": "AAPL tokenized stock (Dinari)",
+      "price": null,
+      "crypto_id": 28624,
+      "issuer_id": "688c6172abae9b5b9fb30359",
+      "issuer_name": "Dinari Assets",
+      "market_cap": null,
+      "volume_24h": null
+     },
+     {
+      "symbol": "AAPLon",
+      "name": "Apple Tokenized Stock (Ondo)",
+      "price": 355.32306565779896,
+      "crypto_id": 38037,
+      "issuer_id": "688ca4ccabae9b5b9fb3167a",
+      "issuer_name": "Ondo Assets",
+      "market_cap": 7339092.712078913,
+      "volume_24h": 5110481.345113054
+     },
+     {
+      "symbol": "AAPL",
+      "name": "Apple Inc (Derivatives)",
+      "price": 355.19085250605025,
+      "crypto_id": 39491,
+      "issuer_id": "695e11f774b54210f3b95dc3",
+      "issuer_name": "NA (Derivatives)",
+      "market_cap": 0,
+      "volume_24h": 0
+     }
+    ]
+   },
+   {
+    "name": "Tesla, Inc.",
+    "symbol": "TSLA",
+    "slug": "tesla",
+    "quotes": [
+     {
+      "symbol": "USD",
+      "crypto_id": 2781,
+      "average_tokenized_price": 412.1526922506689,
+      "tokenized_market_cap": 124977610.31910959,
+      "tokenized_volume_24h": 53972166.35607732,
+      "last_updated": "2026-11-30T19:21:05.000Z"
+     }
+    ],
+    "rwa_id": 14,
+    "asset_type": "stock",
+    "rwa_rank": 10,
+    "has_tokens": true,
+    "average_tokenized_price": 412.1526922506689,
+    "tokenized_market_cap": 124977610.31910959,
+    "tokenized_volume_24h": 53972166.35607732,
+    "last_updated": "2026-11-30T19:21:11.302Z",
+    "tokens": [
+     {
+      "symbol": "TSLAX",
+      "name": "Tesla tokenized stock (xStock)",
+      "price": 411.7731896635848,
+      "crypto_id": 37004,
+      "issuer_id": "6878977dcbbf471de3366e85",
+      "issuer_name": "Backed Assets",
+      "market_cap": 71098422.6968568,
+      "volume_24h": 16410982.622312952
+     },
+     {
+      "symbol": "TSLA.D",
+      "name": "TSLA tokenized stock (Dinari)",
+      "price": null,
+      "crypto_id": 28626,
+      "issuer_id": "688c6172abae9b5b9fb30359",
+      "issuer_name": "Dinari Assets",
+      "market_cap": null,
+      "volume_24h": null
+     },
+     {
+      "symbol": "TSLAon",
+      "name": "Tesla Tokenized Stock (Ondo)",
+      "price": 412.3211902544472,
+      "crypto_id": 38029,
+      "issuer_id": "688ca4ccabae9b5b9fb3167a",
+      "issuer_name": "Ondo Assets",
+      "market_cap": 25589755.18918324,
+      "volume_24h": 9905881.875435282
+     },
+     {
+      "symbol": "TSLA",
+      "name": "Tesla (Derivatives)",
+      "price": 412.1961198442241,
+      "crypto_id": 38152,
+      "issuer_id": "695e11f774b54210f3b95dc3",
+      "issuer_name": "NA (Derivatives)",
+      "market_cap": 0,
+      "volume_24h": 0
+     }
+    ]
+   }
+  ]
+ },
+ "status": {
+  "timestamp": "2026-11-30T19:21:55.028Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 39,
+  "credit_count": 2
+ }
+}

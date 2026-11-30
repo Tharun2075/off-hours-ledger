@@ -22,7 +22,11 @@ BASE_URL = "https://pro-api.coinmarketcap.com"
 MAP = "/v5/real-world-assets/map"
 QUOTES_LATEST = "/v5/real-world-assets/quotes/latest"
 QUOTES_HISTORICAL = "/v5/real-world-assets/quotes/historical"
-ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL)
+INFO = "/v5/real-world-assets/info"
+ISSUERS_LIST = "/v5/real-world-assets/issuers/list"
+MARKET_PAIRS = "/v5/real-world-assets/market-pairs/list"  # plan-locked on Basic (1006), probed once
+EXCHANGE_MAP = "/v1/exchange/map"  # probed once; would name market-pair venues
+ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL, INFO, ISSUERS_LIST, MARKET_PAIRS, EXCHANGE_MAP)
 
 BACKOFF_SECONDS = 60  # the minute limit (1008) resets each minute
 
@@ -40,7 +44,7 @@ def credits_for(path: str, n_items: int = 0) -> int:
     """Credit estimate before the call (docs/ENDPOINTS.md)."""
     if path == MAP:
         return 0
-    if path == QUOTES_LATEST:
+    if path in (QUOTES_LATEST, INFO):
         return max(1, math.ceil(n_items / 250))
     if path == QUOTES_HISTORICAL:  # n_items = data points (assets x hours); 1 credit per 100 points
         return max(1, math.ceil(n_items / 100))
@@ -79,7 +83,7 @@ class CMCClient:
             raise ValueError("CMC_API_KEY is empty")
         self.data_dir = Path(data_dir)
         self.receipts = Receipts(self.data_dir)
-        self.run_credit_cap = int(os.environ.get("OHL_RUN_CREDIT_CAP", 8)) if run_credit_cap is None else run_credit_cap
+        self.run_credit_cap = int(os.environ.get("OHL_RUN_CREDIT_CAP", 12)) if run_credit_cap is None else run_credit_cap
         self.daily_credit_cap = int(os.environ.get("OHL_DAILY_CREDIT_CAP", 400)) if daily_credit_cap is None else daily_credit_cap
         self.sleep = sleep
         self.clock = clock or (lambda: datetime.now(timezone.utc))

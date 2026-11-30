@@ -220,20 +220,21 @@
     if (!list || !list.length) {
       box.append(el('p', { cls: 'msg', text: list == null && S.errors.indexOf('issuers') >= 0
         ? 'The issuer table could not be loaded.'
-        : 'Issuer data is collected live from 2026-12-04; the first full weekend is 5–7 Dec. This table fills in after that weekend.' }));
+        : 'No issuer data yet: the sampler loads the issuer list once a day.' }));
       return;
     }
     var tb = el('tbody');
     list.forEach(function (r) {
       tb.append(el('tr', null, [
         el('td', { text: r.issuer_name }),
-        el('td', { cls: 'r num', text: String(r.n_tokens) }),
+        el('td', { cls: 'r num', text: r.n_tokens == null ? '—' : String(r.n_tokens) }),
+        el('td', { cls: 'r num', text: String(r.n_assets) }),
         el('td', { cls: 'r num', text: String(r.n_asset_weekends) }),
-        el('td', { cls: 'r num', text: rate(r.stick_rate) }),
+        el('td', { cls: 'r' }, [num(rate(r.stick_rate), r.issuer_name + ' stick rate (' + r.n_stuck + ' of ' + r.n_scored + ' scored)', r.receipt_ids || [])]),
         el('td', { cls: 'r num', text: r.median_abs_drift_pct == null ? '—' : r.median_abs_drift_pct.toFixed(2) + '%' })
       ]));
     });
-    var head = el('tr', null, ['Issuer', 'Tokens', 'Weekend moves', 'Stick rate', 'Typical move'].map(function (t, i) {
+    var head = el('tr', null, ['Issuer', 'Tokens (all)', 'Stocks tracked', 'Weekend moves', 'Stick rate', 'Typical move'].map(function (t, i) {
       return el('th', { scope: 'col', cls: i ? 'r' : '', text: t });
     }));
     box.append(el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])]));
@@ -283,6 +284,10 @@
       });
       picker.append(b);
     });
+    if (d.info) {
+      var bits = [d.info.industry, d.info.primary_exchange, (d.info.issuers || []).join(', ')].filter(Boolean);
+      if (bits.length) body.append(el('p', { cls: 'note d-info' }, [num(bits.join(' · '), 'Reference data (info, issuers/list)', d.info.receipt_ids || [])]));
+    }
     body.append(el('p', { cls: 'note', text: 'Pick the weekend (by its Friday):' }), picker, chart, stats);
 
     if (d.tokens && d.tokens.length) {

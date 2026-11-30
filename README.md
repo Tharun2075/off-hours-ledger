@@ -50,6 +50,10 @@ Informational purposes only. Not financial advice.
 | `/v5/real-world-assets/map` | list tokenized stocks and ETFs, refreshed once a day | 0 |
 | `/v5/real-world-assets/quotes/latest` | price, per-token quotes and `last_updated` for every asset | 1 per 250 assets |
 | `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`); Basic serves one month back, so 5 weekends (2026-10-30 to 11-27); 10-23 and older were refused (403/1014, 0 credits) | 1 per 100 data points |
+| `/v5/real-world-assets/info` | industry and primary exchange on each security's page; refreshed once a day | 1 per 250 assets |
+| `/v5/real-world-assets/issuers/list` | issuer names, websites and token counts for the issuer table; once a day (`limit=100`; 500 is refused with 4001) | 1 |
+| `/v5/real-world-assets/market-pairs/list` | per-venue spreads: probed once, refused on Basic (403/1006, plan-locked), so not shown | 0 |
+| `/v1/exchange/map` | venue names for market pairs: probed once (1 credit); not wired, because market pairs are plan-locked | 1 |
 
 Details, parameters and error handling: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).
 `uv run python scripts/check_endpoints.py` fails if this list and the code disagree.

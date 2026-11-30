@@ -33,13 +33,18 @@ Reproduce with `uv run python scripts/budget.py 2026-12 912 25`.
 | Item | Credits in December | Share of 15,000 |
 |---|---|---|
 | Sampler, 1,589 samples x 4 | 6,356 | 42% |
+| Reference data once per UTC day: `info` ceil(912/250) = 4 + `issuers/list` 1 (25 issuers, one page of 100) = 5, x 31 days | 155 | 1% |
+| **Planned total** (6,356 + 155) | **6,511** | **43%** |
 | `ohl derive` (reads committed files only) | 0 | 0% |
 | Hard ceiling: daily cap 400 x 31 days, even if every call is retried | 12,400 | 83% |
 | Reserve left under the ceiling (repros, one-off history patches) | 2,600 | 17% |
 
+So with the sampler every 15 minutes all month, December needs 6,511 of 15,000 credits and leaves 8,489.
+`market-pairs/list` and `/v1/exchange/map` are not in the plan: they were probed once in November (0 and 1 credit).
+
 Survives to 25 December: through 2026-12-25 the schedule takes 1,253 samples = **5,012 credits** (10,024 if every
 call were retried). The daily cap bounds it harder: 25 days x 400 = **10,000 credits at most** by the end of the
-25th, leaving at least 5,000. The worst day is 96 samples x 4 = 384 credits, under the 400 cap, so a normal day
+25th, leaving at least 5,000. The worst day is 96 samples x 4 + 5 reference = 389 credits, under the 400 cap, so a normal day
 is never cut short; a day with many retries stops at 400 and resumes after 00:00 UTC.
 
 Not in December: `/quotes/historical` backfill. Basic serves only one month back (see FEEDBACK-NOTES.md F2),
@@ -48,7 +53,7 @@ and live sampling covers the new weekends, so no history call is planned.
 November 2025 for comparison: 1,766 samples (Thanksgiving), `uv run python scripts/budget.py 2025-11`.
 
 The caps are enforced in code before each call:
-`OHL_RUN_CREDIT_CAP` (default 8 per run) and `OHL_DAILY_CREDIT_CAP` (default 400, summed from receipts).
+`OHL_RUN_CREDIT_CAP` (default 12 per run: the first run of a UTC day takes 4 + 5 = 9) and `OHL_DAILY_CREDIT_CAP` (default 400, summed from receipts).
 A capped call is not made and the run writes nothing.
 
 Rate: 4 quotes requests per run; the first run of a UTC day also reads the map (about 32 pages of 250, 0 credits), so at most ~36 requests in one run, one run per 15 minutes; under the 50 requests/minute limit.

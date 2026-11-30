@@ -1,1 +1,240 @@
-[]
+[
+ {
+  "issuer_id": "6878977dcbbf471de3366e85",
+  "issuer_name": "Backed Assets",
+  "median_abs_drift_pct": 1.42,
+  "n_asset_weekends": 1144,
+  "n_assets": 233,
+  "n_scored": 1087,
+  "n_stuck": 912,
+  "n_tokens": 1218,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.839,
+  "website": "https://assets.backed.fi/"
+ },
+ {
+  "issuer_id": "688ca4ccabae9b5b9fb3167a",
+  "issuer_name": "Ondo Assets",
+  "median_abs_drift_pct": 0.9,
+  "n_asset_weekends": 1071,
+  "n_assets": 217,
+  "n_scored": 956,
+  "n_stuck": 813,
+  "n_tokens": 592,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8504,
+  "website": "https://ondo.finance/"
+ },
+ {
+  "issuer_id": "695e11f774b54210f3b95dc3",
+  "issuer_name": "NA (Derivatives)",
+  "median_abs_drift_pct": 1.69,
+  "n_asset_weekends": 830,
+  "n_assets": 172,
+  "n_scored": 817,
+  "n_stuck": 685,
+  "n_tokens": 325,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8384,
+  "website": null
+ },
+ {
+  "issuer_id": "6a72fe7072996604d45c6733",
+  "issuer_name": "Coinbase",
+  "median_abs_drift_pct": 1.52,
+  "n_asset_weekends": 713,
+  "n_assets": 143,
+  "n_scored": 693,
+  "n_stuck": 563,
+  "n_tokens": 233,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8124,
+  "website": "https://www.coinbase.com/en-sg/tokenize"
+ },
+ {
+  "issuer_id": "6a2aed5097c45356b1a5f710",
+  "issuer_name": "bStocks",
+  "median_abs_drift_pct": 2.31,
+  "n_asset_weekends": 536,
+  "n_assets": 111,
+  "n_scored": 535,
+  "n_stuck": 453,
+  "n_tokens": 123,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8467,
+  "website": null
+ },
+ {
+  "issuer_id": "6a465832fbe3004b1a0ea2dd",
+  "issuer_name": "Robinhood",
+  "median_abs_drift_pct": 1.9,
+  "n_asset_weekends": 523,
+  "n_assets": 105,
+  "n_scored": 507,
+  "n_stuck": 415,
+  "n_tokens": 111,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8185,
+  "website": "https://robinhood.com/us/en/"
+ },
+ {
+  "issuer_id": "6a43600c282e7240b76c8bbb",
+  "issuer_name": "Reality",
+  "median_abs_drift_pct": 2.56,
+  "n_asset_weekends": 355,
+  "n_assets": 71,
+  "n_scored": 351,
+  "n_stuck": 308,
+  "n_tokens": 71,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8775,
+  "website": null
+ },
+ {
+  "issuer_id": "688c6172abae9b5b9fb30359",
+  "issuer_name": "Dinari Assets",
+  "median_abs_drift_pct": 1.15,
+  "n_asset_weekends": 117,
+  "n_assets": 24,
+  "n_scored": 113,
+  "n_stuck": 94,
+  "n_tokens": 91,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8319,
+  "website": "https://dinari.com/"
+ },
+ {
+  "issuer_id": "6a2d54b697c45356b1a634f4",
+  "issuer_name": "Backpack",
+  "median_abs_drift_pct": 1.98,
+  "n_asset_weekends": 70,
+  "n_assets": 14,
+  "n_scored": 70,
+  "n_stuck": 57,
+  "n_tokens": 16,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8143,
+  "website": "https://backpack.exchange"
+ },
+ {
+  "issuer_id": "699ed38db54c9320b15928e3",
+  "issuer_name": "Hyperliquid Assets",
+  "median_abs_drift_pct": 1.2,
+  "n_asset_weekends": 55,
+  "n_assets": 11,
+  "n_scored": 55,
+  "n_stuck": 50,
+  "n_tokens": 12,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.9091,
+  "website": "https://app.hyperliquid.xyz/trade"
+ },
+ {
+  "issuer_id": "689612983f270c6ff4781b96",
+  "issuer_name": "PreStocks Assets",
+  "median_abs_drift_pct": 2.04,
+  "n_asset_weekends": 10,
+  "n_assets": 2,
+  "n_scored": 10,
+  "n_stuck": 8,
+  "n_tokens": 22,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8,
+  "website": "https://prestocks.com/"
+ },
+ {
+  "issuer_id": "6a436076282e7240b76c8bf9",
+  "issuer_name": "Republic",
+  "median_abs_drift_pct": 2.01,
+  "n_asset_weekends": 5,
+  "n_assets": 1,
+  "n_scored": 5,
+  "n_stuck": 4,
+  "n_tokens": 2,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8,
+  "website": "https://republic.com/"
+ },
+ {
+  "issuer_id": "68b902a8f972b459c80de6a5",
+  "issuer_name": "Superstate Assets",
+  "median_abs_drift_pct": 1.3,
+  "n_asset_weekends": 5,
+  "n_assets": 1,
+  "n_scored": 5,
+  "n_stuck": 3,
+  "n_tokens": 1,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.6,
+  "website": "https://superstate.com/"
+ },
+ {
+  "issuer_id": "6a0be4e680ee5978ec4455ce",
+  "issuer_name": "Tessera Assets",
+  "median_abs_drift_pct": 2.01,
+  "n_asset_weekends": 5,
+  "n_assets": 1,
+  "n_scored": 5,
+  "n_stuck": 4,
+  "n_tokens": 1,
+  "receipt_ids": [
+   "61fae2e91b22",
+   "553c4f4772c6"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8,
+  "website": "https://www.tessera.pe/"
+ }
+]

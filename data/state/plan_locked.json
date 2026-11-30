@@ -1,0 +1,7 @@
+{
+ "/v5/real-world-assets/market-pairs/list": {
+  "error_code": 1006,
+  "message": "Your API Key subscription plan doesn't support this endpoint.",
+  "since": "2026-11-30T19:21:55Z"
+ }
+}

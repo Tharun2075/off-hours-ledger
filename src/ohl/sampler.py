@@ -5,7 +5,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
-from . import calendar
+from . import calendar, meta
 from .client import MAP, QUOTES_LATEST, CMCClient, credits_for
 from .receipts import iso
 from .store import Store
@@ -116,4 +116,10 @@ def run(now: datetime, client: CMCClient, store: Store, force: bool = False) -> 
             "cas": {"inserted": cas.inserted, "skipped": cas.skipped, "conflicts": cas.conflicts},
             "stale_after_minutes": int(STALE_AFTER.total_seconds() // 60),
         })
-        return Report("ok", mode, snap.relative_to(store.data_dir.parent).as_posix(), len(rows), client.spent)
+        # reference data (info + issuers/list) once per UTC day; it can never fail the sample
+        try:
+            notes = meta.refresh(client, store.data_dir, ids, now)
+        except Exception as e:  # noqa: BLE001
+            notes = [f"meta refresh skipped: {type(e).__name__}"]
+        return Report("ok", mode, snap.relative_to(store.data_dir.parent).as_posix(), len(rows), client.spent,
+                      notes=notes)

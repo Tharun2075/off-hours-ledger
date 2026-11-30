@@ -1,8 +1,8 @@
 """`ohl derive`: write every file of the derived-data contract under data/derived/.
 
 Inputs are only committed files: historical raw bodies (backfill and later calls) and live
-snapshots. Asset-level series use average_tokenized_price; issuers come only from live
-quotes/latest tokens[]. Files are rewritten only when their content changes, and only
+snapshots. Asset-level series use average_tokenized_price; token -> issuer links come from
+quotes/latest tokens[].issuer_id, names from issuers/list. Files are rewritten only when their content changes, and only
 summary.json carries generated_at, so a run with no new data leaves git clean.
 Historical statistics only.
 """
@@ -16,6 +16,7 @@ from pathlib import Path
 
 from . import backfill, calendar, stats
 from .client import QUOTES_LATEST
+from . import meta as refdata
 from .receipts import iso
 
 FIRST_FRIDAY = date(2026, 8, 28)  # first backfilled weekend
@@ -120,6 +121,7 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     backfill_ids = {r["receipt_id"] for r in recs if is_history(r)}
     meta, hist = backfill.history(data_dir)
     live_pts, live_rows = live_inputs(data_dir, by_raw)
+    ref = refdata.load(data_dir, recs)
 
     pts = defaultdict(dict)
     for src in (hist, live_pts):
@@ -189,10 +191,17 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
             shown_rids.update(w["receipt_ids"])
         for t in tokens.get(rid, []):
             shown_rids.add(t["receipt_id"])
+        info, links = ref["info"].get(rid), ref["links"].get(rid, {})
+        names = sorted({ref["issuers"].get(i, {}).get("name") or n for i, n in links.items()}
+                       | {t["issuer_name"] for t in tokens.get(rid, [])})
+        ref_rids = ref["info_rids"] if info else []
+        ref_rids = ref_rids + ([ref["link_rid"][rid]] if links else []) + (ref["issuer_rids"] if links else [])
+        shown_rids.update(ref_rids)
         files[f"asset/{rid}.json"] = {
             "rwa_id": rid, "symbol": m.get("symbol"), "name": m.get("name"), "asset_type": m.get("asset_type"),
             "weekends": [{k: v for k, v in w.items() if not k.startswith("_")} for w in wks],
             "tokens": tokens.get(rid, []),
+            "info": {**(info or {}), "issuers": names, "receipt_ids": ref_rids} if (info or names) else None,
         }
         assets.append({
             "rwa_id": rid, "symbol": m.get("symbol"), "name": m.get("name"), "asset_type": m.get("asset_type"),
@@ -200,7 +209,7 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
             "stick_rate": _rate(sum(w["stuck"] for w in scored), len(scored)),
             "last_friday": last["friday"], "last_drift_pct": last["drift_pct"], "last_gap_pct": last["gap_pct"],
             "last_stuck": last["stuck"], "current_away_pct": _pct(current.get(rid)),
-            "issuers": sorted({t["issuer_name"] for t in tokens.get(rid, [])}),
+            "issuers": names,
         })
     assets.sort(key=lambda a: (-a["n_weekends"], a["symbol"] or ""))
     files["assets.json"] = assets
@@ -223,7 +232,9 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
                              "median_drift_pct": _median(w["drift_pct"] for w in ws),
                              "source": "live" if any(w["_source"] == "live" for w in ws) else "backfill"})
 
-    files["issuers.json"] = issuers(latest_live, per_asset)
+    files["issuers.json"] = issuers(ref, per_asset)
+    for row in files["issuers.json"]:
+        shown_rids.update(row["receipt_ids"])
     files["coverage.json"] = coverage(data_dir, recs, pts, weeks)
     for r in sorted(x for x in shown_rids if x in by_rid):
         rec = by_rid[r]
@@ -248,21 +259,30 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     return files
 
 
-def issuers(latest_live: dict, per_asset: dict) -> list[dict]:
-    """Issuer rows from live token rows only; weekend stats use the issuer's token-level live series."""
-    names = defaultdict(set)
-    for (rid, cid), row in latest_live.items():
-        if cid != 0 and row.get("issuer_name"):
-            names[row["issuer_name"]].add((rid, cid))
+def issuers(ref: dict, per_asset: dict) -> list[dict]:
+    """One row per issuer_id: the asset-level weekends of every tracked security it tokenizes.
+
+    Links come from quotes/latest tokens[].issuer_id, names from issuers/list. The weekend
+    stats are the security's (average tokenized price), not the issuer's own token price.
+    """
+    assets_of = defaultdict(set)
+    for rid, m in ref["links"].items():
+        for iid in m:
+            assets_of[iid].add(rid)
     out = []
-    for name, toks in sorted(names.items()):
-        rids = {rid for rid, _ in toks}
-        ws = [w for rid in rids for w in per_asset.get(rid, []) if w["_source"] == "live"]
+    for iid, rids in assets_of.items():
+        info = ref["issuers"].get(iid, {})
+        name = info.get("name") or next(ref["links"][r][iid] for r in sorted(rids))
+        ws = [w for rid in rids for w in per_asset.get(rid, [])]
         sc = [w for w in ws if w["stuck"] is not None]
-        out.append({"issuer_name": name, "n_tokens": len(toks), "n_asset_weekends": len(ws),
+        link_rids = sorted({ref["link_rid"][r] for r in rids})
+        out.append({"issuer_id": iid, "issuer_name": name, "website": info.get("website"),
+                    "n_tokens": info.get("num_tokens"), "n_assets": len(rids), "n_asset_weekends": len(ws),
+                    "n_scored": len(sc), "n_stuck": sum(w["stuck"] for w in sc),
                     "stick_rate": _rate(sum(w["stuck"] for w in sc), len(sc)),
                     "median_abs_drift_pct": _median(abs(w["drift_pct"]) for w in ws if w["drift_pct"] is not None),
-                    "source": "live"})
+                    "receipt_ids": link_rids + (ref["issuer_rids"] if info else []), "source": "asset_level"})
+    out.sort(key=lambda r: (-r["n_assets"], r["issuer_name"]))
     return out
 
 
