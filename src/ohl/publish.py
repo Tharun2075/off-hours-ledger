@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import backfill, calendar, stats, venues
+from . import backfill, calendar, derive, stats, venues
 from .client import CODES, MAP, QUOTES_LATEST
 from . import meta as refdata
 from .receipts import iso
@@ -367,6 +367,18 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     files["issuers.json"] = issuers(ref, per_asset)
     for row in files["issuers.json"]:
         shown_rids.update(row["receipt_ids"])
+    for row in files["issuers.json"]:
+        if row.get("detail_receipt_id"):
+            shown_rids.add(row["detail_receipt_id"])
+    wr = derive.wrappers(live_rows, weeks, ref.get("ranks"))
+    wr["rank_receipt_id"] = ref.get("rank_rid")
+    files["wrappers.json"] = wr
+    for u in wr["underlyings"]:
+        for w in u["wrappers"]:
+            shown_rids.add(w["receipt_id"])
+            shown_rids.update(w["weekend_receipt_ids"])
+    if wr["rank_receipt_id"]:
+        shown_rids.add(wr["rank_receipt_id"])
     files["coverage.json"] = coverage(data_dir, recs, pts, weeks)
     nights = weeknights(pts, now, by_rid)
     if nights and nights["receipt_id"]:
@@ -417,12 +429,16 @@ def issuers(ref: dict, per_asset: dict) -> list[dict]:
         ws = [w for rid in rids for w in per_asset.get(rid, [])]
         sc = [w for w in ws if w["stuck"] is not None]
         link_rids = sorted({ref["link_rid"][r] for r in rids})
+        det = (ref.get("issuer_detail") or {}).get(iid)
         out.append({"issuer_id": iid, "issuer_name": name, "website": info.get("website"),
                     "n_tokens": info.get("num_tokens"), "n_assets": len(rids), "n_asset_weekends": len(ws),
                     "n_scored": len(sc), "n_stuck": sum(w["stuck"] for w in sc),
                     "stick_rate": _rate(sum(w["stuck"] for w in sc), len(sc)),
                     "median_abs_drift_pct": _median(abs(w["drift_pct"]) for w in ws if w["drift_pct"] is not None),
-                    "receipt_ids": link_rids + (ref["issuer_rids"] if info else []), "source": "asset_level"})
+                    "receipt_ids": link_rids + (ref["issuer_rids"] if info else []), "source": "asset_level",
+                    "detail": {"n_linked": det["num_tokens"], "n_listed": len(det["tokens"]),
+                               "sample": [t["symbol"] for t in det["tokens"][:12]]} if det else None,
+                    "detail_receipt_id": det["receipt_id"] if det else None})
     out.sort(key=lambda r: (-r["n_assets"], r["issuer_name"]))
     return out
 

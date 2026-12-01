@@ -92,6 +92,8 @@
     }).then(function () {
       // optional: the venue block shows nothing when this file is missing
       return getJSON('venues.json').then(function (v) { S.venues = v; }, function () { S.venues = null; });
+    }).then(function () {
+      return getJSON('wrappers.json').then(function (w) { S.wrappers = w; }, function () { S.wrappers = null; });
     });
   }
 
@@ -260,8 +262,13 @@
     }
     var tb = el('tbody');
     list.forEach(function (r) {
+      var d = r.detail, name = d && d.sample.length
+        ? el('details', { cls: 'drill' }, [el('summary', { text: r.issuer_name }),
+            el('p', { cls: 'note' }, [d.n_linked + ' linked tokens, first ' + d.sample.length + ': ' + d.sample.join(', ') + ' (receipt ',
+              num(r.detail_receipt_id, r.issuer_name + ': linked tokens from the single-issuer call', [r.detail_receipt_id]), ')'])])
+        : r.issuer_name;
       tb.append(el('tr', null, [
-        el('td', { text: r.issuer_name }),
+        el('td', null, [name]),
         el('td', { cls: 'r num', text: r.n_tokens == null ? '—' : String(r.n_tokens) }),
         el('td', { cls: 'r num', text: String(r.n_assets) }),
         el('td', { cls: 'r num', text: String(r.n_asset_weekends) }),
@@ -275,6 +282,40 @@
     box.append(el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])]));
   }
 
+  // ---------- same stock, different wrapper ----------
+  function renderWrappers() {
+    var box = $('wrappers-body'); if (!box) return; box.textContent = '';
+    var w = S.wrappers;
+    if (!w || !(w.underlyings || []).length) {
+      box.append(el('p', { cls: 'msg', text: 'No stock has two issuer tokens in the samples yet.' }));
+      return;
+    }
+    if (!w.enough) box.append(el('p', { cls: 'note', text: 'Only ' + w.n_qualifying + ' stocks have two or more issuer tokens so far.' }));
+    var tb = el('tbody');
+    w.underlyings.forEach(function (u) {
+      u.wrappers.forEach(function (t, i) {
+        var src = [t.receipt_id].concat(t.weekend_receipt_ids || []);
+        tb.append(el('tr', { cls: i ? '' : 'grp' }, [
+          el('td', null, i ? [] : [el('a', { href: '#/asset/' + u.rwa_id, text: u.symbol || String(u.rwa_id) })]),
+          el('td', { text: t.issuer_name || '—' }),
+          el('td', { text: t.token_symbol || '—' }),
+          el('td', { cls: 'r' }, [num(usd(t.price), t.token_symbol + ' latest price', src)]),
+          el('td', { cls: 'r num', text: pct(t.vs_average_pct) }),
+          el('td', { cls: 'r num', text: String(t.weekends_seen) }),
+          el('td', { cls: 'r num', text: pct(t.mean_drift_pct) }),
+          el('td', { cls: 'r num', text: rate(t.stick_rate) }),
+          el('td', { cls: 'r num', text: pct(t.last_gap_pct) })
+        ]));
+      });
+    });
+    var head = el('tr', null, ['Stock', 'Issuer', 'Token', 'Price', 'vs average', 'Weekends seen', 'Mean weekend drift', 'Stick rate', 'Last Monday gap'].map(function (h, i) {
+      return el('th', { scope: 'col', cls: i > 2 ? 'r' : '', text: h });
+    }));
+    box.append(el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])]));
+    if (!w.underlyings.some(function (u) { return u.wrappers.some(function (t) { return t.weekends_seen; }); }))
+      box.append(el('p', { cls: 'note', text: 'Per-token prices are recorded since 30 Nov 2026, so weekend columns fill from the weekend of 5 Dec on; until then they show —.' }));
+  }
+
   // ---------- where it trades (per-venue prices; off until the plan allows market-pairs) ----------
   function usd(v) { return v == null ? '—' : '$' + v.toFixed(v < 10 ? 4 : 2); }
   function renderVenues() {
@@ -283,7 +324,9 @@
     if (v.status === 'plan_locked' && v.receipt_id) {
       anchor.append(el('p', { cls: 'note venue-lock' }, [
         'Per-venue prices need a higher CMC plan (' + (v.http || 403) + '/' + v.error_code + ', receipt ',
-        num(v.receipt_id, 'market-pairs refused on the current plan', [v.receipt_id]), ').']));
+        num(v.receipt_id, 'market-pairs refused on the current plan', [v.receipt_id]), ')'].concat(v.map_receipt_id ? [
+        '; the venue names they would join to are already loaded (' + v.n_exchanges + ' exchanges, receipt ',
+        num(v.map_receipt_id, 'exchange names from /v1/exchange/map', [v.map_receipt_id]), ')'] : []).concat(['.'])));
       return;
     }
     if (v.status !== 'ok' || !(v.tokens || []).length) return;
@@ -542,7 +585,7 @@
     if (m) { renderDetail(m[1]); return; }
     $('detail').hidden = true;
     if (ro) { ro.disconnect(); ro = null; }
-    var sec = { '#/assets': 'assets', '#/issuers': 'issuers', '#/how': 'how', '#/feedback': 'feedback' }[h];
+    var sec = { '#/assets': 'assets', '#/issuers': 'issuers', '#/wrappers': 'wrappers', '#/how': 'how', '#/feedback': 'feedback' }[h];
     if (sec) $(sec).scrollIntoView({ block: 'start' });
     else if (h === '#/') window.scrollTo(0, 0);
   }
@@ -550,7 +593,7 @@
   // ---------- boot ----------
   wireTable(); wireDrawer(); wireTheme();
   load().then(function () {
-    renderHero(); renderTable(); renderIssuers(); renderVenues(); route();
+    renderHero(); renderTable(); renderIssuers(); renderVenues(); renderWrappers(); route();
     window.addEventListener('hashchange', route);
     setInterval(renderFlags, 60000);
   }).catch(function (e) {

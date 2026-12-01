@@ -6,7 +6,7 @@
 
 Tokenized securities (tokenized stocks and ETFs) keep trading on chain while the US stock market is closed.
 Off-Hours Ledger samples their prices from the CoinMarketCap API and keeps a public, dated ledger of what
-happened between Friday's close and Monday's open, per asset, per issuer and per venue token:
+happened between Friday's close and Monday's open, per asset, per issuer, per wrapper token and listing exchange:
 
 - **Weekend drift**: Friday's close to the last price before the Monday open.
 - **Monday gap**: Friday's close to the first price after the open.
@@ -47,7 +47,7 @@ Built and run on the free Basic plan: running on the CoinMarketCap Basic plan si
 
 - People who hold or track tokenized securities and want to know how often weekend prices carried into Monday.
 - Researchers and journalists who need a dated, reproducible record of off-hours pricing.
-- Issuers and venues comparing how their tokens tracked the underlying across closed markets.
+- Issuers comparing how their wrapper tokens tracked the same underlying stock across closed markets.
 
 ## How it works
 
@@ -109,6 +109,8 @@ Per issuer (all tracked securities, from `data/derived/issuers.json`, receipts `
 | `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`); Basic serves one month back, so 5 weekends (2026-10-30 to 11-27); 10-23 and older were refused (403/1014, 0 credits) | 1 per 100 data points |
 | `/v5/real-world-assets/info` | industry and primary exchange on each security's page; refreshed once a day | 1 per 250 assets |
 | `/v5/real-world-assets/issuers/list` | issuer names, websites and token counts for the issuer table; once a day (`limit=100`; 500 is refused with 4001) | 1 |
+| `/v5/real-world-assets/assets/list` | CMC rank and tokenized market cap; picks the top 10 securities for "Same stock, different wrapper"; once a day | 1 per 250 |
+| `/v5/real-world-assets/issuers` | one issuer's linked tokens: the drill-down under each issuer row; once a day for the 8 biggest issuers | 1 |
 | `/v5/real-world-assets/market-pairs/list` | per-venue prices: built and tested (`src/ohl/venues.py`, 13 tests), off by default and switched on by `ohl venues --enable` when the plan allows; Basic refuses it (403/1006, re-probed 2026-12-01T17:46Z, receipt `ac6af5525e81`), so the page shows one line only | 0 |
 | `/v1/key/info` | credits used and left this month, shown as a chip under the headline with its receipt; once a day | 0 |
 | `/v1/exchange/map` | venue names for market pairs: joined by `src/ohl/venues.py` once market pairs are allowed (receipt `91ac3e96f413`) | 1 |

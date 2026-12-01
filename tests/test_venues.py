@@ -88,6 +88,7 @@ def test_1006_is_recorded_once_and_never_retried(data_dir, now):
     out = venues.derive(data_dir, backfill.all_receipts(data_dir))
     assert out["status"] == "plan_locked" and out["error_code"] == 1006 and out["http"] == 403
     assert out["receipt_id"] and out["tokens"] == []
+    assert out["map_receipt_id"] and out["n_exchanges"] > 0  # the venue-name map still reaches the drawer
 
 
 def test_upgrade_lifts_the_lock_once_per_key_reading(data_dir, now, monkeypatch):

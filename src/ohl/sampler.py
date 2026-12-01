@@ -121,6 +121,11 @@ def run(now: datetime, client: CMCClient, store: Store, force: bool = False) -> 
             notes = meta.refresh(client, store.data_dir, ids, now)
         except Exception as e:  # noqa: BLE001
             notes = [f"meta refresh skipped: {type(e).__name__}"]
+        # rank list + single-issuer detail, once per UTC day, only within the run's credit cap
+        try:
+            notes = notes + meta.refresh_extra(client, store.data_dir, now)
+        except Exception as e:  # noqa: BLE001
+            notes = notes + [f"meta extra skipped: {type(e).__name__}"]
         # per-venue prices: off unless switched on and the plan check passes; never fails the sample
         try:
             notes = notes + venues.run(client, store.data_dir, now)

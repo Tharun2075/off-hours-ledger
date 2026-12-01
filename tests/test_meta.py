@@ -109,3 +109,47 @@ def test_refused_key_info_leaves_no_usage_and_does_not_block_the_day(data_dir, n
     assert notes and notes[0].startswith("key/info:")
     assert (data_dir / "state" / "meta_day.json").exists()
     assert meta.load(data_dir, backfill.all_receipts(data_dir))["key_usage"] is None
+
+
+# ---- /v5/real-world-assets/assets/list and the single-issuer call (gap: interesting use) ----
+from ohl.client import ASSETS_LIST, ISSUER  # noqa: E402
+
+
+def test_parse_assets_list_ranks_and_skips_null_ids():
+    ranks = meta.parse_assets_list(load("assets_list_ok.json"))
+    assert set(ranks) == {1, 2, 3, 4, 7}  # the null-rwa_id row is dropped
+    assert ranks[3]["rank"] == 2 and ranks[1]["rank"] == 1
+    assert meta.parse_assets_list(load("market_pairs_403_1006.json")) == {}
+
+
+def test_parse_issuer_lists_linked_tokens():
+    d = meta.parse_issuer(load("issuer_ok.json"))
+    assert d["issuer_id"] == BACKED and d["name"] == "Backed Assets" and d["num_tokens"] == 1218
+    assert [t["symbol"] for t in d["tokens"]] == ["COINX", "NVDAX", "AAPLX", "MSTRX"]
+    assert d["tokens"][2]["crypto_id"] == 36994 and d["tokens"][2]["rwa_id"] == 3
+    assert meta.parse_issuer(load("market_pairs_403_1006.json")) is None
+
+
+def test_refresh_extra_once_a_day_then_load_exposes_ranks_and_issuer_detail(data_dir, now):
+    script = {INFO: [(200, "info_ok.json")], ISSUERS_LIST: [(200, "issuers_list_ok.json")],
+              KEY_INFO: [(200, "key_info.json")], ASSETS_LIST: [(200, "assets_list_ok.json")],
+              ISSUER: [(200, "issuer_ok.json")] * 8}
+    replay, c = client(data_dir, now, script)
+    meta.refresh(c, data_dir, [3, 14, 191], now)
+    assert meta.refresh_extra(c, data_dir, now) == []
+    paths = replay.paths()[3:]
+    assert paths[0] == ASSETS_LIST and set(paths[1:]) == {ISSUER} and len(paths) == 5  # list + 4 issuers
+    assert replay.calls[3].url.params["limit"] == "250"
+    assert meta.refresh_extra(c, data_dir, now + timedelta(hours=2)) == []
+    assert len(replay.calls) == 8  # same UTC day: nothing new
+    ref = meta.load(data_dir, backfill.all_receipts(data_dir))
+    assert ref["ranks"][3]["rank"] == 2 and ref["rank_rid"]
+    assert ref["issuer_detail"][BACKED]["receipt_id"] and len(ref["issuer_detail"][BACKED]["tokens"]) == 4
+
+
+def test_refresh_extra_respects_the_run_credit_cap(data_dir, now):
+    replay = Replay({ASSETS_LIST: [(200, "assets_list_ok.json")], ISSUER: [(200, "issuer_ok.json")] * 8})
+    c = CMCClient(FAKE_KEY, data_dir=data_dir, transport=replay, run_credit_cap=1,
+                  daily_credit_cap=400, sleep=lambda s: None, clock=lambda: now)
+    meta.refresh_extra(c, data_dir, now)
+    assert len(replay.calls) <= 1 and c.spent <= 1

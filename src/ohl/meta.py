@@ -11,10 +11,14 @@ import math
 from datetime import datetime
 from pathlib import Path
 
-from .client import INFO, ISSUERS_LIST, KEY_INFO, QUOTES_LATEST, CMCClient, credits_for
+from .backfill import all_receipts
+from .client import ASSETS_LIST, INFO, ISSUER, ISSUERS_LIST, KEY_INFO, QUOTES_LATEST, CMCClient, credits_for
 
 INFO_CHUNK = 250  # 1 credit per 250 ids, like quotes/latest
 ISSUERS_PAGE = 100  # limit=500 is rejected with 4001 "Invalid parameter." (FEEDBACK-NOTES)
+LIST_LIMIT = 250  # assets/list: 1 credit per 250 assets, sorted by rwa_rank
+TOP_ISSUERS = 8  # single-issuer detail for the biggest issuers by token count, 1 credit each
+ISSUER_TOKENS_SHOWN = 12
 
 
 def parse_info(body: dict) -> dict[int, dict]:
@@ -64,6 +68,29 @@ def parse_key_info(body: dict) -> dict:
             "day_used": (use.get("current_day") or {}).get("credits_used")}
 
 
+def parse_assets_list(body: dict) -> dict[int, dict]:
+    """{rwa_id: {rank, tokenized_market_cap, avg_price}} from an /assets/list body; rows with rwa_id null are skipped."""
+    out = {}
+    for a in (body.get("data") or {}).get("rwa_assets") or []:
+        try:
+            rid = int(a["rwa_id"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        out[rid] = {"rank": a.get("rwa_rank"), "tokenized_market_cap": a.get("tokenized_market_cap"),
+                    "avg_price": a.get("average_tokenized_price")}
+    return out
+
+
+def parse_issuer(body: dict) -> dict | None:
+    """{issuer_id, name, num_tokens, tokens: [{symbol, name, crypto_id, rwa_id}]} from a single /issuers body."""
+    d = body.get("data") or {}
+    if not isinstance(d, dict) or not d.get("issuer_id"):
+        return None
+    toks = [{"symbol": t.get("symbol"), "name": t.get("name"), "crypto_id": t.get("crypto_id"), "rwa_id": t.get("rwa_id")}
+            for t in d.get("tokens") or []]
+    return {"issuer_id": d["issuer_id"], "name": d.get("name"), "num_tokens": d.get("num_tokens"), "tokens": toks}
+
+
 def _ok(r: dict) -> bool:
     return (r.get("http_status") or r.get("http")) == 200 and str(r.get("error_code")) in ("0", "None")
 
@@ -102,12 +129,21 @@ def load(data_dir: Path, recs: list[dict]) -> dict:
         for rid, m in token_issuers(json.loads(gzip.decompress(p.read_bytes()))).items():
             links[rid] = m
             link_rid[rid] = r["receipt_id"]
+    ranks, rank_rid = {}, None
+    for r, body in latest_bodies(data_dir, recs, ASSETS_LIST):
+        ranks.update(parse_assets_list(body))
+        rank_rid = r["receipt_id"]
+    detail = {}
+    for r, body in latest_bodies(data_dir, recs, ISSUER):
+        if (d := parse_issuer(body)):
+            detail[d["issuer_id"]] = {**d, "receipt_id": r["receipt_id"]}
     usage = {}
     for r, body in latest_bodies(data_dir, recs, KEY_INFO):  # newest call of the newest day wins
         if parse_key_info(body):
             usage = {**parse_key_info(body), "ts": r["ts"], "receipt_id": r["receipt_id"]}
     return {"info": info, "info_rids": info_rids, "issuers": iss, "issuer_rids": iss_rids,
-            "links": links, "link_rid": link_rid, "key_usage": usage or None}
+            "links": links, "link_rid": link_rid, "key_usage": usage or None,
+            "ranks": ranks, "rank_rid": rank_rid, "issuer_detail": detail}
 
 
 def refresh(client: CMCClient, data_dir: Path, ids: list[int], now: datetime) -> list[str]:
@@ -136,4 +172,38 @@ def refresh(client: CMCClient, data_dir: Path, ids: list[int], now: datetime) ->
         notes.append(f"key/info: {res.kind} {res.error_code}")
     state.parent.mkdir(parents=True, exist_ok=True)
     state.write_text(json.dumps({"day": day}) + "\n")
+    return notes
+
+
+def refresh_extra(client: CMCClient, data_dir: Path, now: datetime) -> list[str]:
+    """Once per UTC day, after refresh(): /assets/list (rank, tokenized market cap) and the single-issuer
+    detail of the TOP_ISSUERS biggest issuers. Each call runs only while the run's credit cap has room;
+    what is left waits for the next run of the same day. Returns notes; never raises on API errors."""
+    state = Path(data_dir) / "state" / "meta_extra_day.json"
+    day = now.strftime("%Y-%m-%d")
+    st = json.loads(state.read_text()) if state.exists() else {}
+    done = set(st.get("done", [])) if st.get("day") == day else set()
+    recs = [r for r in all_receipts(data_dir) if r.get("endpoint") == ISSUERS_LIST]
+    iss = {}
+    for _, body in latest_bodies(data_dir, recs, ISSUERS_LIST):
+        iss.update(parse_issuers(body))
+    todo = ["list"] + [i for i, _ in sorted(iss.items(), key=lambda kv: -(kv[1].get("num_tokens") or 0))[:TOP_ISSUERS]]
+    notes = []
+    for item in todo:
+        if item in done:
+            continue
+        if client.spent + 1 > client.run_credit_cap:
+            break
+        if item == "list":
+            res = client.get(ASSETS_LIST, {"start": 1, "limit": LIST_LIMIT}, credits_for(ASSETS_LIST, LIST_LIMIT))
+        else:
+            res = client.get(ISSUER, {"issuer_id": item, "limit": 250}, 1)
+        if not res.ok:
+            notes.append(f"{'assets/list' if item == 'list' else 'issuer'}: {res.kind} {res.error_code}")
+            if res.kind == "plan_locked" or str(res.error_code) == "1006":
+                done.add(item)
+            continue
+        done.add(item)
+    state.parent.mkdir(parents=True, exist_ok=True)
+    state.write_text(json.dumps({"day": day, "done": sorted(done)}) + "\n")
     return notes

@@ -67,3 +67,64 @@ def header(store: Store, now: datetime) -> dict:
     return {"text": h.text, "count": h.count, "scored": h.total, "excluded_stale": h.excluded_stale,
             "excluded_no_reference": h.excluded_no_ref, "reference_close": w.close.isoformat(),
             "computed_at": now.isoformat(), "rows": rows}
+
+
+def wrappers(live_rows: list[dict], weeks, ranks: dict | None = None, top: int = 10) -> dict:
+    """"Same stock, different wrapper": the top `top` underlyings with 2+ issuer tokens.
+
+    live_rows: snapshot rows (crypto_id 0 = the asset's average price, else one issuer token).
+    weeks: [(friday, calendar.Window)]. ranks: {rwa_id: {rank, tokenized_market_cap}} from /assets/list.
+    Underlyings are ordered by tokenized market cap (then wrapper count). Per wrapper: weekends seen
+    (Friday close and a pre-open price both recorded), mean weekend drift, stick rate, last Monday gap.
+    """
+    ranks = ranks or {}
+    pts, latest = defaultdict(list), {}
+    for r in live_rows:
+        if r["crypto_id"] == 0 or r.get("price") is None:
+            if r["crypto_id"] == 0:
+                latest[(r["rwa_id"], 0)] = r
+            continue
+        pts[(r["rwa_id"], r["crypto_id"])].append((_t(r["last_updated"]), r["price"], bool(r["stale"]), r["receipt_id"]))
+        latest[(r["rwa_id"], r["crypto_id"])] = r
+    by_asset = defaultdict(list)
+    for (rid, cid) in pts:
+        by_asset[rid].append(cid)
+    multi = {rid: cids for rid, cids in by_asset.items() if len(cids) >= 2}
+
+    def order(rid):
+        mc = (ranks.get(rid) or {}).get("tokenized_market_cap")
+        return (mc is None, -(mc or 0), -len(multi[rid]), rid)
+
+    out = []
+    for rid in sorted(multi, key=order)[:top]:
+        agg = latest.get((rid, 0))
+        rows = []
+        for cid in multi[rid]:
+            samples = pts[(rid, cid)]
+            rid_at = {ts: rc for ts, _, _, rc in samples}
+            wks = [stats.weekend_from_samples(cid, [(ts, p, s) for ts, p, s, _ in samples], close=w.close, open_=w.open)
+                   for _, w in weeks]
+            seen = [w for w in wks if w.drift is not None]
+            gaps = [w for w in wks if w.gap is not None]
+            sr = stats.stick_rate(seen)
+            last = latest[(rid, cid)]
+            w_rids = sorted({rid_at[t] for w in seen for t in (w.fri_close_ts, w.pre_open_ts, w.mon_open_ts) if rid_at.get(t)})
+            prem = (last["price"] / agg["price"] - 1) if agg and agg.get("price") and not last["stale"] else None
+            rows.append({
+                "issuer_name": last.get("issuer_name"), "token_symbol": last.get("symbol"), "crypto_id": cid,
+                "price": round(last["price"], 4), "stale": bool(last["stale"]),
+                "vs_average_pct": None if prem is None else round(prem * 100, 2),
+                "weekends_seen": len(seen),
+                "mean_drift_pct": round(sum(w.drift for w in seen) / len(seen) * 100, 2) if seen else None,
+                "n_scored": sr.scored, "n_stuck": sr.stuck,
+                "stick_rate": None if sr.rate is None else round(sr.rate, 4),
+                "last_gap_pct": round(gaps[-1].gap * 100, 2) if gaps else None,
+                "receipt_id": last["receipt_id"], "weekend_receipt_ids": w_rids,
+            })
+        rows.sort(key=lambda x: (x["issuer_name"] or "", x["token_symbol"] or ""))
+        rk = ranks.get(rid) or {}
+        out.append({"rwa_id": rid, "symbol": (agg or latest[(rid, multi[rid][0])]).get("rwa_symbol"),
+                    "rank": rk.get("rank"), "tokenized_market_cap": rk.get("tokenized_market_cap"),
+                    "n_wrappers": len(rows), "wrappers": rows})
+    return {"n_qualifying": len(multi), "n_shown": len(out),
+            "enough": len(multi) >= 3, "underlyings": out}

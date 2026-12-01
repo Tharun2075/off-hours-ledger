@@ -62,6 +62,26 @@ Base URL `https://pro-api.coinmarketcap.com`, header `X-CMC_PRO_API_KEY`.
 Issuer stats join `issuers/list` to quotes/latest `tokens[].issuer_id`; each issuer row is the weekend record
 of the securities it tokenizes (asset-level average price, not the issuer's own token price).
 
+## `GET /v5/real-world-assets/assets/list`
+
+| | |
+|---|---|
+| Purpose | CMC rank and tokenized market cap per security; orders the "Same stock, different wrapper" view; once per UTC day (`meta.refresh_extra`) |
+| Params we send | `start=1`, `limit=250` |
+| Credit cost | 1 per 250 assets (probe 2026-12-01, `limit=100`, receipt `b02196621d3f`, 1 credit) |
+| Plan tier | works on Basic |
+| Fields used | `data.rwa_assets[]`: `rwa_id` (rows with `rwa_id` null are skipped), `rwa_rank`, `tokenized_market_cap`, `average_tokenized_price` |
+
+## `GET /v5/real-world-assets/issuers`
+
+| | |
+|---|---|
+| Purpose | one issuer with its linked tokens: the drill-down under each row of the "By issuer" table; once per UTC day for the 8 biggest issuers |
+| Params we send | `issuer_id` (24-hex id from `issuers/list`), `limit=250` |
+| Credit cost | 1 per call (probe 2026-12-01, Backed Assets, receipt `a2e1541357b6`) |
+| Plan tier | works on Basic |
+| Fields used | `data.name`, `data.num_tokens`, `data.tokens[]`: `symbol`, `name`, `crypto_id`, `rwa_id` |
+
 ## `GET /v5/real-world-assets/market-pairs/list`
 
 | | |

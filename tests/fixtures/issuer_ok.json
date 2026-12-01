@@ -1,0 +1,43 @@
+{
+ "data": {
+  "name": "Backed Assets",
+  "website": "https://assets.backed.fi/",
+  "tokens": [
+   {
+    "name": "Coinbase tokenized stock (xStock)",
+    "symbol": "COINX",
+    "crypto_id": 36989,
+    "rwa_id": 82
+   },
+   {
+    "name": "NVIDIA tokenized stock (xStock)",
+    "symbol": "NVDAX",
+    "crypto_id": 36992,
+    "rwa_id": 2
+   },
+   {
+    "name": "Apple tokenized stock (xStock)",
+    "symbol": "AAPLX",
+    "crypto_id": 36994,
+    "rwa_id": 3
+   },
+   {
+    "name": "MicroStrategy tokenized stock (xStock)",
+    "symbol": "MSTRX",
+    "crypto_id": 37003,
+    "rwa_id": 114
+   }
+  ],
+  "issuer_id": "6878977dcbbf471de3366e85",
+  "num_tokens": 1218,
+  "total_size": 1218,
+  "has_more": true
+ },
+ "status": {
+  "timestamp": "2026-12-01T18:40:45.951Z",
+  "error_code": "0",
+  "error_message": "",
+  "elapsed": 3,
+  "credit_count": 1
+ }
+}

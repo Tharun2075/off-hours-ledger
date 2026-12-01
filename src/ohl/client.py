@@ -24,10 +24,12 @@ QUOTES_LATEST = "/v5/real-world-assets/quotes/latest"
 QUOTES_HISTORICAL = "/v5/real-world-assets/quotes/historical"
 INFO = "/v5/real-world-assets/info"
 ISSUERS_LIST = "/v5/real-world-assets/issuers/list"
+ASSETS_LIST = "/v5/real-world-assets/assets/list"  # rank + tokenized market cap, once a day (meta.refresh_extra)
+ISSUER = "/v5/real-world-assets/issuers"  # one issuer with its linked tokens, once a day per top issuer
 MARKET_PAIRS = "/v5/real-world-assets/market-pairs/list"  # plan-locked on Basic (1006); ohl venues, off by default
 EXCHANGE_MAP = "/v1/exchange/map"  # names market-pair venues (ohl venues)
 KEY_INFO = "/v1/key/info"  # credits used today and this month, once a day for the budget panel
-ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL, INFO, ISSUERS_LIST, MARKET_PAIRS, EXCHANGE_MAP, KEY_INFO)
+ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL, INFO, ISSUERS_LIST, ASSETS_LIST, ISSUER, MARKET_PAIRS, EXCHANGE_MAP, KEY_INFO)
 
 BACKOFF_SECONDS = 60  # the minute limit (1008) resets each minute
 
@@ -45,7 +47,7 @@ def credits_for(path: str, n_items: int = 0) -> int:
     """Credit estimate before the call (docs/ENDPOINTS.md)."""
     if path in (MAP, KEY_INFO):
         return 0
-    if path in (QUOTES_LATEST, INFO):
+    if path in (QUOTES_LATEST, INFO, ASSETS_LIST):
         return max(1, math.ceil(n_items / 250))
     if path == QUOTES_HISTORICAL:  # n_items = data points (assets x hours); 1 credit per 100 points
         return max(1, math.ceil(n_items / 100))

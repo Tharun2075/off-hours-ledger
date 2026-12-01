@@ -232,7 +232,8 @@ def derive(data_dir: Path, recs: list[dict]) -> dict:
         return {"status": "ok", "receipt_id": None, "map_receipt_id": map_rid, "tokens": tokens}
     if str(last.get("error_code")) == "1006":
         return {"status": "plan_locked", "receipt_id": last["receipt_id"], "http": last.get("http_status"),
-                "error_code": 1006, "ts": last["ts"], "tokens": []}
+                "error_code": 1006, "ts": last["ts"], "tokens": [],
+                "map_receipt_id": map_rid, "n_exchanges": len(names)}
     return {"status": "off", "receipt_id": last["receipt_id"], "tokens": []}
 
 
