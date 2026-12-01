@@ -150,3 +150,6 @@ kbd{font:12px "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--lin
 .rc div:last-child{border-bottom:0}
 .rc dt{color:var(--muted)}
 .rc dd{margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+/* where it trades (injected by app.js only when venues.json exists) */
+.venue-lock{margin-top:14px;font-size:14px}
+.grid td.venue-list{max-width:420px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:14px}

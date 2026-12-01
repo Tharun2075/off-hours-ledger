@@ -1,0 +1,52 @@
+{
+ "data": [
+  {
+   "id": 24,
+   "name": "Kraken",
+   "slug": "kraken",
+   "first_historical_data": "2018-04-26T00:45:00.000Z",
+   "last_historical_data": "2026-11-30T19:10:00.000Z",
+   "is_active": 1,
+   "is_listed": 0,
+   "is_redistributable": 1
+  },
+  {
+   "id": 89,
+   "name": "Coinbase Exchange",
+   "slug": "coinbase-exchange",
+   "first_historical_data": "2018-04-26T00:45:00.000Z",
+   "last_historical_data": "2026-11-30T19:10:00.000Z",
+   "is_active": 1,
+   "is_listed": 0,
+   "is_redistributable": 1
+  },
+  {
+   "id": 270,
+   "name": "Binance",
+   "slug": "binance",
+   "first_historical_data": "2018-04-26T00:45:00.000Z",
+   "last_historical_data": "2026-11-30T19:10:00.000Z",
+   "is_active": 1,
+   "is_listed": 0,
+   "is_redistributable": 1
+  },
+  {
+   "id": 294,
+   "name": "OKX",
+   "slug": "okx",
+   "first_historical_data": "2018-04-26T00:45:00.000Z",
+   "last_historical_data": "2026-11-30T19:10:00.000Z",
+   "is_active": 1,
+   "is_listed": 0,
+   "is_redistributable": 1
+  }
+ ],
+ "status": {
+  "timestamp": "2026-11-30T19:21:56.386Z",
+  "error_code": 0,
+  "error_message": null,
+  "elapsed": 4,
+  "credit_count": 1,
+  "notice": null
+ }
+}

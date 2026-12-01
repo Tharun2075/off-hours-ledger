@@ -1,0 +1,1 @@
+{"credit_count": 0, "endpoint": "/v5/real-world-assets/market-pairs/list", "error_code": 1006, "http": 403, "params": {"symbol": "NVDA"}, "raw_url": "https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/main/data/raw/2026/12/01/174607-v5-real-world-assets-market-pairs-list-0.json.gz", "receipt_id": "ac6af5525e81", "ts": "2026-12-01T17:46:07Z"}

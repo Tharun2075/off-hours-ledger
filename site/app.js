@@ -89,6 +89,9 @@
         getJSON('assets.json').catch(function (e) { S.errors.push('assets'); return []; }),
         getJSON('issuers.json').catch(function (e) { S.errors.push('issuers'); return null; })
       ]).then(function (r) { S.assets = r[0] || []; S.issuers = r[1]; });
+    }).then(function () {
+      // optional: the venue block shows nothing when this file is missing
+      return getJSON('venues.json').then(function (v) { S.venues = v; }, function () { S.venues = null; });
     });
   }
 
@@ -270,6 +273,44 @@
       return el('th', { scope: 'col', cls: i ? 'r' : '', text: t });
     }));
     box.append(el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])]));
+  }
+
+  // ---------- where it trades (per-venue prices; off until the plan allows market-pairs) ----------
+  function usd(v) { return v == null ? '—' : '$' + v.toFixed(v < 10 ? 4 : 2); }
+  function renderVenues() {
+    var v = S.venues, anchor = $('issuers');
+    if (!v || !anchor) return;
+    if (v.status === 'plan_locked' && v.receipt_id) {
+      anchor.append(el('p', { cls: 'note venue-lock' }, [
+        'Per-venue prices need a higher CMC plan (' + (v.http || 403) + '/' + v.error_code + ', receipt ',
+        num(v.receipt_id, 'market-pairs refused on the current plan', [v.receipt_id]), ').']));
+      return;
+    }
+    if (v.status !== 'ok' || !(v.tokens || []).length) return;
+    var tb = el('tbody');
+    v.tokens.forEach(function (t) {
+      var src = [t.receipt_id].concat(t.map_receipt_id ? [t.map_receipt_id] : []);
+      var list = t.venues.slice(0, 4).map(function (x) { return x.venue + ' ' + usd(x.price); }).join(' · ')
+        + (t.venues.length > 4 ? ' · +' + (t.venues.length - 4) + ' more' : '');
+      tb.append(el('tr', null, [
+        el('td', { text: t.symbol }),
+        el('td', { cls: 'r num', text: String(t.n_venues) }),
+        el('td', { cls: 'venue-list', text: list, title: list }),
+        el('td', { cls: 'r' }, [t.spread_pct == null ? '—'
+          : num(t.spread_pct.toFixed(2) + '%', t.symbol + ' spread across ' + t.n_venues + ' venues', src)]),
+        el('td', { text: t.furthest ? t.furthest.venue + ' (' + (t.furthest.off_pct > 0 ? '+' : '')
+          + t.furthest.off_pct.toFixed(2) + '%)' : '—' }),
+        el('td', null, [num(t.receipt_id, t.symbol + ' market pairs', [t.receipt_id])])
+      ]));
+    });
+    var head = el('tr', null, ['Token', 'Venues', 'Price per venue (USD)', 'Spread', 'Furthest from median', 'Receipt'].map(function (h, i) {
+      return el('th', { scope: 'col', cls: i === 1 || i === 3 ? 'r' : '', text: h });
+    }));
+    var sec = el('section', { id: 'venues', cls: 'block', 'aria-labelledby': 'venues-h' }, [
+      el('div', { cls: 'block-head' }, [el('h2', { id: 'venues-h', text: 'Where it trades' }),
+        el('p', { cls: 'note', text: 'The 10 most-held tokens: the busiest USD pair on each venue. Spread is highest minus lowest price as a share of the median.' })]),
+      el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])])]);
+    anchor.after(sec);
   }
 
   // ---------- detail ----------
@@ -509,7 +550,7 @@
   // ---------- boot ----------
   wireTable(); wireDrawer(); wireTheme();
   load().then(function () {
-    renderHero(); renderTable(); renderIssuers(); route();
+    renderHero(); renderTable(); renderIssuers(); renderVenues(); route();
     window.addEventListener('hashchange', route);
     setInterval(renderFlags, 60000);
   }).catch(function (e) {

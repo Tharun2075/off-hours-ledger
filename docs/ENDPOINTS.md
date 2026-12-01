@@ -66,8 +66,11 @@ of the securities it tokenizes (asset-level average price, not the issuer's own 
 
 | | |
 |---|---|
-| Purpose | would give per-venue prices for a spread column |
-| Result on Basic | 403 / 1006 "Your API Key subscription plan doesn't support this endpoint.", 0 credits (2026-11-30, `symbol=AAPL`); stored in `data/state/plan_locked.json`, never called again |
+| Purpose | per-venue prices and spread for the 10 most-held tokens (`src/ohl/venues.py`, page block "Where it trades") |
+| Result on Basic | 403 / 1006 "Your API Key subscription plan doesn't support this endpoint.", 0 credits (2026-11-30, `symbol=AAPL`; re-probed 2026-12-01 with `rwa_id=2`, receipt `ac6af5525e81`, while `/v1/key/info` receipt `3a7aff83e705` still showed the 15,000-credit plan); stored in `data/state/plan_locked.json` |
+| Docs vs key | the docs page lists this endpoint for Basic, our Basic key gets 1006 |
+| Wiring | off until `uv run ohl venues --enable`; the sampler then calls it only when the plan check passes (lock absent, or `/v1/key/info` shows a plan above Basic). One try per new key/info reading, never a retry loop. `uv run ohl venues --probe` makes one call (at most 1 credit) and clears the lock on 200 |
+| Call | `rwa_id=<id>&limit=250&convert=USD`, 1 credit per token, each token at most every 6 h |
 
 ## `GET /v1/key/info`
 
@@ -85,8 +88,9 @@ of the securities it tokenizes (asset-level average price, not the issuer's own 
 
 | | |
 |---|---|
-| Purpose | would turn market-pair venue ids into names |
-| Result on Basic | works, 1 credit, 500 exchanges (`limit=500`, 2026-11-30); called once as a probe and not wired, since market pairs are plan-locked |
+| Purpose | turns market-pair venue ids into names (a venue missing from the map shows as "venue #id", never a guessed name) |
+| Result on Basic | works, 1 credit, 500 exchanges (`limit=500`, 2026-11-30, receipt `91ac3e96f413`) |
+| Wiring | `ohl venues` fetches it once per UTC day (`limit=5000`), only while venues are switched on |
 | Fields seen | `data[]`: `id`, `name`, `slug`, `is_active`, `first_historical_data`, `last_historical_data` |
 
 ## Error handling (client.py)

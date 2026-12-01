@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import backfill, calendar, stats
+from . import backfill, calendar, stats, venues
 from .client import CODES, MAP, QUOTES_LATEST
 from . import meta as refdata
 from .receipts import iso
@@ -371,6 +371,9 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     nights = weeknights(pts, now, by_rid)
     if nights and nights["receipt_id"]:
         shown_rids.add(nights["receipt_id"])
+    files["venues.json"] = venues.derive(data_dir, recs)
+    shown_rids.update(x for x in [files["venues.json"].get("receipt_id"), files["venues.json"].get("map_receipt_id")] if x)
+    shown_rids.update(t["receipt_id"] for t in files["venues.json"]["tokens"])
     for r in sorted(x for x in shown_rids if x in by_rid):
         rec = by_rid[r]
         files[f"receipts/{r}.json"] = {

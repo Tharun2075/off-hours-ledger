@@ -5,7 +5,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
-from . import calendar, meta
+from . import calendar, meta, venues
 from .client import MAP, QUOTES_LATEST, CMCClient, credits_for
 from .receipts import iso
 from .store import Store
@@ -121,5 +121,10 @@ def run(now: datetime, client: CMCClient, store: Store, force: bool = False) -> 
             notes = meta.refresh(client, store.data_dir, ids, now)
         except Exception as e:  # noqa: BLE001
             notes = [f"meta refresh skipped: {type(e).__name__}"]
+        # per-venue prices: off unless switched on and the plan check passes; never fails the sample
+        try:
+            notes = notes + venues.run(client, store.data_dir, now)
+        except Exception as e:  # noqa: BLE001
+            notes = notes + [f"venues skipped: {type(e).__name__}"]
         return Report("ok", mode, snap.relative_to(store.data_dir.parent).as_posix(), len(rows), client.spent,
                       notes=notes)

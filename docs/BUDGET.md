@@ -36,12 +36,17 @@ Reproduce with `uv run python scripts/budget.py 2026-12 912 25`.
 | Reference data once per UTC day: `info` ceil(912/250) = 4 + `issuers/list` 1 (25 issuers, one page of 100) = 5, x 31 days | 155 | 1% |
 | `/v1/key/info` once per UTC day (credit check for the page chip; receipt `3f9b0e0b4cbe` shows `credit_count` 0) | 0 | 0% |
 | **Planned total** (6,356 + 155) | **6,511** | **43%** |
+| Venue prices (`ohl venues`): **off on Basic** (market-pairs is plan-locked); if switched on, at most 10 tokens x 4 a day + 1 exchange map = 41/day x 31 | 0 now; at most 1,271 | 8% |
+| Total if venues are switched on (6,511 + 1,271) | 7,782 | 52% |
 | `ohl derive` (reads committed files only) | 0 | 0% |
 | Hard ceiling: daily cap 400 x 31 days, even if every call is retried | 12,400 | 83% |
 | Reserve left under the ceiling (repros, one-off history patches) | 2,600 | 17% |
 
 So with the sampler every 15 minutes all month, December needs 6,511 of 15,000 credits and leaves 8,489.
-`market-pairs/list` and `/v1/exchange/map` are not in the plan: they were probed once in November (0 and 1 credit).
+`market-pairs/list` is refused on our Basic key (403/1006, 0 credits; re-probed 2026-12-01, receipt `ac6af5525e81`),
+so `ohl venues` stays off and costs nothing. Switched on after a plan upgrade it adds at most 1,271 credits
+(7,782 of 15,000 in total, leaves 7,218); it also keeps 4 credits per remaining quote sample of the day in reserve,
+so venues can never push the sampler over the 400/day cap. Tested in `tests/test_venues.py`.
 Cross-check from the API itself: `/v1/key/info` on 2026-11-30T19:52Z reported 3,281 credits used in November and
 11,719 left (receipt `3f9b0e0b4cbe`); the counter resets 2026-12-01T00:00Z, and the page shows the latest reading.
 

@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-01T16:14:24Z",
+ "generated_at": "2026-12-01T17:53:42Z",
  "header": {
   "as_of": "2026-12-01T16:14:22Z",
   "key_usage": {
-   "day_used": 9,
-   "month_left": 14991,
+   "day_used": 65,
+   "month_left": 14935,
    "month_limit": 15000,
-   "month_used": 9,
-   "receipt_id": "cefa49bf5b85",
+   "month_used": 65,
+   "receipt_id": "3a7aff83e705",
    "reset": "2027-01-01T00:00:00.000Z",
-   "ts": "2026-12-01T00:10:53Z"
+   "ts": "2026-12-01T17:46:06Z"
   },
   "last_fault": null,
   "n_away_1pct": 262,

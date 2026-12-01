@@ -24,8 +24,8 @@ QUOTES_LATEST = "/v5/real-world-assets/quotes/latest"
 QUOTES_HISTORICAL = "/v5/real-world-assets/quotes/historical"
 INFO = "/v5/real-world-assets/info"
 ISSUERS_LIST = "/v5/real-world-assets/issuers/list"
-MARKET_PAIRS = "/v5/real-world-assets/market-pairs/list"  # plan-locked on Basic (1006), probed once
-EXCHANGE_MAP = "/v1/exchange/map"  # probed once; would name market-pair venues
+MARKET_PAIRS = "/v5/real-world-assets/market-pairs/list"  # plan-locked on Basic (1006); ohl venues, off by default
+EXCHANGE_MAP = "/v1/exchange/map"  # names market-pair venues (ohl venues)
 KEY_INFO = "/v1/key/info"  # credits used today and this month, once a day for the budget panel
 ENDPOINTS_USED = (MAP, QUOTES_LATEST, QUOTES_HISTORICAL, INFO, ISSUERS_LIST, MARKET_PAIRS, EXCHANGE_MAP, KEY_INFO)
 

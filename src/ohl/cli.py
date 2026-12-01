@@ -1,4 +1,4 @@
-"""ohl sample | rebuild | header | weekends | derive | backfill | import-backfill"""
+"""ohl sample | rebuild | header | weekends | derive | backfill | import-backfill | venues"""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import backfill, derive, publish, sampler
+from . import backfill, derive, publish, sampler, venues
 from .client import CMCClient
 from .store import Store
 
@@ -32,6 +32,12 @@ def main(argv=None) -> int:
     b.add_argument("--chunk", type=int, default=backfill.CHUNK)
     i = sub.add_parser("import-backfill", help="copy a backfill dir (receipts.jsonl, raw/, map.json) into data/")
     i.add_argument("dir")
+    v = sub.add_parser("venues", help="per-venue prices of the top-10 held tokens (off until --enable)")
+    vg = v.add_mutually_exclusive_group()
+    vg.add_argument("--enable", action="store_true", help="let the hourly sampler fetch venues when the plan check passes")
+    vg.add_argument("--disable", action="store_true", help="switch venue fetching off")
+    vg.add_argument("--probe", action="store_true", help="one market-pairs call that ignores the stored lock (<= 1 credit)")
+    vg.add_argument("--run", action="store_true", help="fetch due tokens now (same guards as the sampler)")
     a = p.parse_args(argv)
     data = Path(a.data)
     now = datetime.now(timezone.utc).replace(microsecond=0)
@@ -49,6 +55,21 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "import-backfill":
         print(json.dumps(backfill.import_dir(Path(a.dir), data)))
+        return 0
+    if a.cmd == "venues":
+        if a.enable or a.disable:
+            venues.set_enabled(data, a.enable)
+        out = {"enabled": venues.enabled(data), "state": str(data / "state" / venues.STATE)}
+        if a.probe or a.run:
+            key = os.environ.get("CMC_API_KEY", "")
+            if not key:
+                print("ohl: CMC_API_KEY is empty, nothing fetched")
+                return 0
+            client = CMCClient(key, data_dir=data)
+            out["probe" if a.probe else "notes"] = (venues.probe(client, data) if a.probe
+                                                     else venues.run(client, data, now, force=True))
+        out["derived"] = {k: v for k, v in venues.derive(data, backfill.all_receipts(data)).items() if k != "tokens"}
+        print(json.dumps(out, indent=1, default=str))
         return 0
     if a.cmd == "backfill":
         key = os.environ.get("CMC_API_KEY", "")
