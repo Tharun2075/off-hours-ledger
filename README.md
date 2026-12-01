@@ -36,6 +36,11 @@ count is what actually landed. Check it yourself in the live
 [summary.json](https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/main/data/derived/summary.json)
 (`header.plan`) or the [run list](https://github.com/Tharun2075/off-hours-ledger/actions/workflows/sample.yml).
 
+<!-- refresh at submit: header.plan.last_sample_at, samples_last_24h, newest "data: sample" commit -->
+Built and run on the free Basic plan: running on the CoinMarketCap Basic plan since 2026-11-30 · last sample
+2026-12-01 16:14 UTC · 18 samples in the last 24 h. Newest sample commit:
+[a46a809](https://github.com/Tharun2075/off-hours-ledger/commit/a46a809a10218247657447445613405e27042c9a).
+
 ## Who it is for
 
 - People who hold or track tokenized securities and want to know how often weekend prices carried into Monday.
@@ -102,9 +107,9 @@ Per issuer (all tracked securities, from `data/derived/issuers.json`, receipts `
 | `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`); Basic serves one month back, so 5 weekends (2026-10-30 to 11-27); 10-23 and older were refused (403/1014, 0 credits) | 1 per 100 data points |
 | `/v5/real-world-assets/info` | industry and primary exchange on each security's page; refreshed once a day | 1 per 250 assets |
 | `/v5/real-world-assets/issuers/list` | issuer names, websites and token counts for the issuer table; once a day (`limit=100`; 500 is refused with 4001) | 1 |
-| `/v5/real-world-assets/market-pairs/list` | per-venue spreads: probed once, refused on Basic (403/1006, plan-locked), so not shown | 0 |
+| `/v5/real-world-assets/market-pairs/list` | per-venue prices: built and tested (`src/ohl/venues.py`, 13 tests), off by default and switched on by `ohl venues --enable` when the plan allows; Basic refuses it (403/1006, re-probed 2026-12-01T17:46Z, receipt `ac6af5525e81`), so the page shows one line only | 0 |
 | `/v1/key/info` | credits used and left this month, shown as a chip under the headline with its receipt; once a day | 0 |
-| `/v1/exchange/map` | venue names for market pairs: probed once (1 credit); not wired, because market pairs are plan-locked | 1 |
+| `/v1/exchange/map` | venue names for market pairs: joined by `src/ohl/venues.py` once market pairs are allowed (receipt `91ac3e96f413`) | 1 |
 
 Details, parameters and error handling: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).
 `uv run python scripts/check_endpoints.py` fails if this list and the code disagree.
@@ -139,11 +144,11 @@ gets a `last_fault` label (code, reason, receipt). The page shows it as a chip, 
 really sent us (`tests/fixtures/err_*.json`: 1006 plan-locked, 1008 rate limit, 1009 daily cap, 1014 history
 window) and check the derived page data: header source, receipt, asset list and the label.
 
-Output of `uv run pytest -q -k "fault or error or 100"` (30 Nov 2026):
+Output of `uv run pytest -q -k "fault or error or 100"` (1 Dec 2026):
 
 ```
-..........                                                               [100%]
-10 passed, 64 deselected in 0.47s
+............                                                             [100%]
+12 passed, 82 deselected in 0.40s
 ```
 
 The same run with `-v`:
@@ -159,7 +164,11 @@ tests/test_sampler.py::test_429_1008_twice_writes_nothing PASSED
 tests/test_sampler.py::test_1009_daily_cap_stops_run PASSED
 tests/test_sampler.py::test_403_1006_marks_plan_locked_and_skips_next_run PASSED
 tests/test_sampler.py::test_string_error_code_is_success PASSED
+tests/test_venues.py::test_off_by_default_makes_no_call PASSED
+tests/test_venues.py::test_1006_is_recorded_once_and_never_retried PASSED
 ```
+
+The full suite: `uv run pytest -q` gives `94 passed in 1.07s` (1 Dec 2026).
 
 ## Budget
 
