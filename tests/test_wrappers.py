@@ -64,5 +64,47 @@ def test_vs_median_ignores_one_odd_token():
     rows = [row(1, 0, 300, t, "a0"), row(1, 11, 90, t, "a1", "Backed", "AX"), row(1, 12, 91, t, "a2", "Ondo", "AON"),
             row(1, 13, 89, t, "a3", "Dinari", "AD"), row(1, 14, 720, t, "a4", "Backpack", "AB")]
     out = derive.wrappers(rows, [], {1: {"rank": 1, "tokenized_market_cap": 9e9}})
-    w = {x["token_symbol"]: x["vs_median_pct"] for x in out["underlyings"][0]["wrappers"]}
-    assert abs(w["AX"]) < 2 and abs(w["AD"]) < 2 and w["AB"] > 500  # median 90.5, not pulled up by 720
+    u = out["underlyings"][0]
+    w = {x["token_symbol"]: x["vs_median_pct"] for x in u["wrappers"]}
+    assert abs(w["AX"]) < 2 and abs(w["AD"]) < 2 and "AB" not in w  # median 90.5, not pulled up by 720
+    (ab,) = u["not_compared"]
+    assert ab["token_symbol"] == "AB" and ab["receipt_id"] == "a4" and ab["vs_median_pct"] > 500
+    assert "about 8.0x its siblings" in ab["reason"] and "mapping error" in ab["reason"]
+    assert u["n_wrappers"] == 3 and u["spread_min_pct"] == round((89 / 90.5 - 1) * 100, 2)
+    assert u["spread_max_pct"] == round((91 / 90.5 - 1) * 100, 2)
+
+
+def test_not_compared_reasons_frozen_and_percent():
+    t1, t2 = "2026-12-01T10:00:00+00:00", "2026-12-01T12:00:00+00:00"
+    rows = [row(1, 11, 100, t1, "a1", sym="A"), row(1, 11, 102, t2, "a1b", sym="A"),
+            row(1, 12, 101, t1, "b1", sym="B"), row(1, 12, 101.5, t2, "b1b", sym="B"),
+            row(1, 15, 100, t1, "e1", sym="E"), row(1, 15, 101.8, t2, "e1b", sym="E"),
+            row(1, 13, 94, t1, "c1", sym="C"), row(1, 13, 94, t2, "c1b", sym="C"),  # same price twice: stale feed
+            row(1, 14, 90, t1, "d1", sym="D"), row(1, 14, 91, t2, "d1b", sym="D")]  # moves, but 10% low
+    u = derive.wrappers(rows, [])["underlyings"][0]
+    why = {x["token_symbol"]: x["reason"] for x in u["not_compared"]}
+    assert set(why) == {"C", "D"} and [w["token_symbol"] for w in u["wrappers"]] == ["A", "B", "E"]
+    assert "unchanged across 2 samples" in why["C"] and "stale feed" in why["C"]
+    assert why["D"].startswith("price is 10% below its siblings' median")
+
+
+def test_token_history_fills_weekends_and_held_best_worst():
+    now = "2026-12-08T10:00:00+00:00"
+    rows = [row(5, 51, 104, now, "l1", sym="A"), row(5, 52, 101, now, "l2", "Ondo", "B")]
+    f, p, m = (datetime(2026, 12, 4, 20, 0, tzinfo=UTC), datetime(2026, 12, 7, 13, 0, tzinfo=UTC),
+               datetime(2026, 12, 7, 16, 0, tzinfo=UTC))
+    hist = {51: {f: (100, "h1"), p: (103, "h1"), m: (104, "h2")}, 52: {f: (100, "h3"), p: (98, "h3"), m: (101, "h3")},
+            99: {f: (1, "hx")}}  # 99 is not a shown wrapper: ignored
+    u = derive.wrappers(rows, [(None, W)], token_points=hist)["underlyings"][0]
+    by = {w["crypto_id"]: w for w in u["wrappers"]}
+    assert by[51]["weekends_seen"] == 1 and by[51]["mean_drift_pct"] == 3.0 and by[51]["stick_rate"] == 1.0
+    assert by[51]["weekend_receipt_ids"] == ["h1", "h2"] and by[51]["receipt_id"] == "l1"
+    assert by[52]["stick_rate"] == 0.0 and len(u["wrappers"]) == 2
+    assert u["held_best"]["token_symbol"] == "A" and u["held_worst"]["token_symbol"] == "B"
+    assert u["held_best"]["n_stuck"] == 1 and u["held_best"]["n_scored"] == 1
+
+
+def test_held_worst_is_none_when_all_hold_equally():
+    rows = [row(5, 51, 100, "2026-12-04T20:55:00+00:00", "f1"), row(5, 52, 100, "2026-12-04T20:55:00+00:00", "f2")]
+    u = derive.wrappers(rows, [(None, W)])["underlyings"][0]
+    assert u["held_best"] is None and u["held_worst"] is None

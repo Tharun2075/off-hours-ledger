@@ -291,14 +291,13 @@
       return;
     }
     if (!w.enough) box.append(el('p', { cls: 'note', text: 'Only ' + w.n_qualifying + ' stocks have two or more issuer tokens so far.' }));
-    var tb = el('tbody');
-    w.underlyings.forEach(function (u) {
-      u.wrappers.forEach(function (t, i) {
+    w.underlyings.forEach(function (u, k) {
+      var tb = el('tbody');
+      u.wrappers.forEach(function (t) {
         var src = [t.receipt_id].concat(t.weekend_receipt_ids || []);
-        tb.append(el('tr', { cls: i ? '' : 'grp' }, [
-          el('td', null, i ? [] : [el('a', { href: '#/asset/' + u.rwa_id, text: u.symbol || String(u.rwa_id) })]),
-          el('td', { text: t.issuer_name || '—' }),
+        tb.append(el('tr', null, [
           el('td', { text: t.token_symbol || '—' }),
+          el('td', { text: t.issuer_name || '—' }),
           el('td', { cls: 'r' }, [num(usd(t.price), t.token_symbol + ' latest price', src)]),
           el('td', { cls: 'r num', text: pct(t.vs_median_pct) }),
           el('td', { cls: 'r num', text: String(t.weekends_seen) }),
@@ -307,13 +306,28 @@
           el('td', { cls: 'r num', text: pct(t.last_gap_pct) })
         ]));
       });
+      var head = el('tr', null, ['Token', 'Issuer', 'Price', 'vs median', 'Weekends seen', 'Mean weekend drift', 'Stick rate', 'Last Monday gap'].map(function (h, i) {
+        return el('th', { scope: 'col', cls: i > 1 ? 'r' : '', text: h });
+      }));
+      function held(h) { return h ? h.token_symbol + ' ' + h.n_stuck + '/' + h.n_scored : null; }
+      var sum = el('summary', null, [
+        el('span', { cls: 'wr-sym', text: u.symbol || String(u.rwa_id) }),
+        el('span', { text: u.n_wrappers + ' wrappers' }),
+        el('span', { cls: 'num', text: 'spread ' + pct(u.spread_min_pct) + ' to ' + pct(u.spread_max_pct) }),
+        u.held_best ? el('span', { text: 'held best ' + held(u.held_best) + (u.held_worst ? ', worst ' + held(u.held_worst) : ', all equal') }) : null
+      ]);
+      var kids = [sum, el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])])];
+      (u.not_compared || []).forEach(function (x) {
+        kids.push(el('p', { cls: 'note wr-out' }, ['Not compared: ' + x.token_symbol + ' (' + x.issuer_name + ') at ',
+          num(usd(x.price), x.token_symbol + ' latest price', [x.receipt_id]), ', ' + x.reason + '.']));
+      });
+      kids.push(el('p', { cls: 'note' }, [el('a', { href: '#/asset/' + u.rwa_id, text: (u.symbol || u.rwa_id) + ' weekend history' })]));
+      var d = el('details', { cls: 'wr' }, kids);
+      if (!k) d.open = true;
+      box.append(d);
     });
-    var head = el('tr', null, ['Stock', 'Issuer', 'Token', 'Price', 'vs median', 'Weekends seen', 'Mean weekend drift', 'Stick rate', 'Last Monday gap'].map(function (h, i) {
-      return el('th', { scope: 'col', cls: i > 2 ? 'r' : '', text: h });
-    }));
-    box.append(el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])]));
     if (!w.underlyings.some(function (u) { return u.wrappers.some(function (t) { return t.weekends_seen; }); }))
-      box.append(el('p', { cls: 'note', text: 'Per-token prices are recorded since 30 Nov 2026, so weekend columns fill from the weekend of 5 Dec on; until then they show —.' }));
+      box.append(el('p', { cls: 'note', text: 'No weekend of per-token prices is recorded yet, so the weekend columns show —.' }));
   }
 
   // ---------- where it trades (per-venue prices; off until the plan allows market-pairs) ----------

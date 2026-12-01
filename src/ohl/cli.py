@@ -27,7 +27,8 @@ def main(argv=None) -> int:
     sub.add_parser("derive", help="write data/derived/ (summary, assets, asset/, issuers, receipts/, coverage)")
     b = sub.add_parser("backfill", help="fetch hourly history for past weekends (budget-guarded)")
     b.add_argument("--friday", required=True, action="append", help="YYYY-MM-DD, repeatable")
-    b.add_argument("--ids", required=True, help="comma list of rwa_id")
+    b.add_argument("--ids", required=True, help="comma list of rwa_id (crypto_id with --tokens)")
+    b.add_argument("--tokens", action="store_true", help="per issuer token history by crypto_id")
     b.add_argument("--max-credits", type=int, default=10, help="stop before spending more (default 10)")
     b.add_argument("--chunk", type=int, default=backfill.CHUNK)
     i = sub.add_parser("import-backfill", help="copy a backfill dir (receipts.jsonl, raw/, map.json) into data/")
@@ -82,7 +83,7 @@ def main(argv=None) -> int:
         total = {"calls": 0, "credits": 0, "stopped": None}
         for f in a.friday:
             start, end = backfill.weekend_span(date.fromisoformat(f))
-            rep = backfill.fetch(client, ids, start, end, max_credits=a.max_credits - total["credits"],
+            rep = (backfill.fetch_tokens if a.tokens else backfill.fetch)(client, ids, start, end, max_credits=a.max_credits - total["credits"],
                                  chunk=a.chunk)
             total = {"calls": total["calls"] + rep["calls"], "credits": total["credits"] + rep["credits"],
                      "stopped": rep["stopped"]}

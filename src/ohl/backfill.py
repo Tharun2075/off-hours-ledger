@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import calendar
-from .client import QUOTES_HISTORICAL, CMCClient, credits_for
+from .client import QUOTES_HISTORICAL, TOKEN_HISTORICAL, CMCClient, credits_for
 from .receipts import iso, receipt_id
 
 CHUNK = 10  # ids per request, as in the first backfill
@@ -53,6 +53,50 @@ def fetch(client: CMCClient, ids: list[int], start: datetime, end: datetime, *, 
             stopped = f"{res.kind}: {res.error_code} {res.error_message}"
             break
     return {"calls": calls, "credits": spent, "stopped": stopped}
+
+
+def fetch_tokens(client: CMCClient, crypto_ids: list[int], start: datetime, end: datetime, *, max_credits: int,
+                 chunk: int = CHUNK, log=print) -> dict:
+    """Hourly history per issuer token (/v2/cryptocurrency/quotes/historical by crypto_id), same guard as fetch."""
+    hours = int((end - start).total_seconds() // 3600) + 1
+    spent, calls, stopped = 0, 0, None
+    for i in range(0, len(crypto_ids), chunk):
+        part = crypto_ids[i:i + chunk]
+        est = credits_for(TOKEN_HISTORICAL, len(part) * hours)
+        if spent + est > max_credits:
+            stopped = f"credit cap {max_credits} reached before ids {part[0]}.."
+            break
+        res = client.get(TOKEN_HISTORICAL, {"id": ",".join(map(str, part)), "time_start": iso(start),
+                                            "time_end": iso(end), "interval": "hourly",
+                                            "skip_invalid": "true"}, est)
+        calls += 1
+        spent += res.credit_count
+        log(f"{res.kind} ids={len(part)} credits={res.credit_count} raw={res.raw_path}")
+        if not res.ok:
+            stopped = f"{res.kind}: {res.error_code} {res.error_message}"
+            break
+    return {"calls": calls, "credits": spent, "stopped": stopped}
+
+
+def token_history(data_dir: Path) -> dict:
+    """points[crypto_id] = {ts: (price, receipt_id)} from every OK per-token historical receipt."""
+    data_dir = Path(data_dir)
+    points = {}
+    for r in all_receipts(data_dir):
+        if r["endpoint"] != TOKEN_HISTORICAL or not _ok(r):
+            continue
+        data = json.loads(gzip.decompress((data_dir.parent / r["raw_path"]).read_bytes())).get("data") or {}
+        # one id: data is the token; several ids: data is {id: token}
+        for t in ([data] if "quotes" in data else data.values()):
+            if not isinstance(t, dict) or t.get("id") is None:
+                continue
+            pts = points.setdefault(int(t["id"]), {})
+            for q in t.get("quotes") or []:
+                p = ((q.get("quote") or {}).get("USD") or {}).get("price")
+                if p is None or not q.get("timestamp"):
+                    continue
+                pts.setdefault(_t(q["timestamp"]).replace(microsecond=0), (float(p), r["receipt_id"]))
+    return points
 
 
 def import_dir(src: Path, data_dir: Path) -> dict:

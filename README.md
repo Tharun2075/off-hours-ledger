@@ -107,6 +107,7 @@ Per issuer (all tracked securities, from `data/derived/issuers.json`, receipts `
 | `/v5/real-world-assets/map` | list tokenized stocks and ETFs, refreshed once a day | 0 |
 | `/v5/real-world-assets/quotes/latest` | price, per-token quotes and `last_updated` for every asset | 1 per 250 assets |
 | `/v5/real-world-assets/quotes/historical` | hourly prices for past weekends (`ohl backfill`); Basic serves one month back, so 5 weekends (2026-10-30 to 11-27); 10-23 and older were refused (403/1014, 0 credits) | 1 per 100 data points |
+| `/v2/cryptocurrency/quotes/historical` | hourly prices per issuer token (by `crypto_id`) for the weekend columns of "Same stock, different wrapper" (`ohl backfill --tokens`): 86 shown tokens x 4 weekends (2026-11-06 to 11-27) = 252 credits on 2026-12-01; 10-30 was already past Basic's one-month window (400, 0 credits) | 1 per 100 data points |
 | `/v5/real-world-assets/info` | industry and primary exchange on each security's page; refreshed once a day | 1 per 250 assets |
 | `/v5/real-world-assets/issuers/list` | issuer names, websites and token counts for the issuer table; once a day (`limit=100`; 500 is refused with 4001) | 1 |
 | `/v5/real-world-assets/assets/list` | CMC rank and tokenized market cap; picks the top 10 securities for "Same stock, different wrapper"; once a day | 1 per 250 |

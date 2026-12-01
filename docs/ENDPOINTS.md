@@ -38,6 +38,18 @@ Base URL `https://pro-api.coinmarketcap.com`, header `X-CMC_PRO_API_KEY`.
 | Fields used | `data.rwa_assets[]`: `rwa_id`, `symbol`, `name`, `asset_type`; `quotes[]`: `timestamp`, `average_tokenized_price`; `status.error_code`, `status.credit_count` |
 | Budget guard | `ohl backfill --max-credits N` estimates each request as ceil(assets x hours / 100) and stops before the cap |
 
+## `GET /v2/cryptocurrency/quotes/historical`
+
+| | |
+|---|---|
+| Purpose | hourly prices per issuer token, so each wrapper in "Same stock, different wrapper" gets its own weekend drift, stick rate and Monday gap (`ohl backfill --tokens`) |
+| Params we send | `id` = comma list of token `crypto_id` (10 per request), `time_start`, `time_end` (ISO UTC), `interval=hourly`, `skip_invalid=true` |
+| Credit cost | 1 credit per 100 data points (10 tokens x 71 hours = 8 credits in our receipts) |
+| Plan tier | works on Basic for one month back; on 2026-12-01 the 2026-10-30 weekend was refused (400, "choose a startDate that is newer than 2026-10-31T19:01:15Z", 0 credits) |
+| Fields used | `data` (one id: the token; several: `{id: token}`): `id`, `quotes[].timestamp`, `quotes[].quote.USD.price`; `status.error_code`, `status.credit_count` |
+| Why not v5 | `/v5/real-world-assets/quotes/historical` returns only the asset average; it ignores `crypto_id` and refuses `id` alone (400/4002) |
+| Budget guard | same as above: ceil(tokens x hours / 100) per request, stops before `--max-credits` |
+
 ## `GET /v5/real-world-assets/info`
 
 | | |

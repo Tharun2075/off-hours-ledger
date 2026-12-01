@@ -91,6 +91,16 @@ h2{margin:0;font:400 clamp(30px,3.6vw,44px)/1.1 "Instrument Serif",Georgia,serif
 td.c-name{color:var(--ink)}
 .type{color:var(--muted)}
 .pos{color:var(--ink)}
+/* same stock, different wrapper: one row per stock, wrapper table inside */
+.wr{border-bottom:1px solid var(--line)}
+.wr summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:12px 4px;cursor:pointer;font-size:15px;color:var(--muted)}
+.wr summary{list-style:none}.wr summary::-webkit-details-marker{display:none}
+.wr summary::before{content:"\25B8";color:var(--muted);width:1ch}
+.wr[open] summary::before{content:"\25BE"}
+.wr summary:hover{color:var(--ink)}
+.wr .wr-sym{font:500 15px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);min-width:5ch}
+.wr .tablewrap{margin:4px 0 10px}
+.wr .note{margin:0 0 10px}
 .empty td{color:var(--muted);text-align:center;padding:28px}
 
 .st{display:inline-flex;align-items:center;gap:6px;font-weight:500}

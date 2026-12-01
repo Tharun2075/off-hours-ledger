@@ -370,13 +370,14 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
     for row in files["issuers.json"]:
         if row.get("detail_receipt_id"):
             shown_rids.add(row["detail_receipt_id"])
-    wr = derive.wrappers(live_rows, weeks, ref.get("ranks"))
+    wr = derive.wrappers(live_rows, weeks, ref.get("ranks"), token_points=backfill.token_history(data_dir))
     wr["rank_receipt_id"] = ref.get("rank_rid")
     files["wrappers.json"] = wr
     for u in wr["underlyings"]:
         for w in u["wrappers"]:
             shown_rids.add(w["receipt_id"])
             shown_rids.update(w["weekend_receipt_ids"])
+        shown_rids.update(x["receipt_id"] for x in u["not_compared"])
     if wr["rank_receipt_id"]:
         shown_rids.add(wr["rank_receipt_id"])
     files["coverage.json"] = coverage(data_dir, recs, pts, weeks)
