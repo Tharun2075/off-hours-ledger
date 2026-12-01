@@ -113,7 +113,7 @@ Per issuer (all tracked securities, from `data/derived/issuers.json`, receipts `
 | `/v5/real-world-assets/issuers` | one issuer's linked tokens: the drill-down under each issuer row; once a day for the 8 biggest issuers | 1 |
 | `/v5/real-world-assets/market-pairs/list` | per-venue prices: built and tested (`src/ohl/venues.py`, 13 tests), off by default and switched on by `ohl venues --enable` when the plan allows; Basic refuses it (403/1006, re-probed 2026-12-01T17:46Z, receipt `ac6af5525e81`), so the page shows one line only | 0 |
 | `/v1/key/info` | credits used and left this month, shown as a chip under the headline with its receipt; once a day | 0 |
-| `/v1/exchange/map` | venue names for market pairs: joined by `src/ohl/venues.py` once market pairs are allowed (receipt `91ac3e96f413`) | 1 |
+| `/v1/exchange/map` | venue names, loaded daily and shown on the venue line (receipt `91ac3e96f413`); later joined to market pairs. Listing exchanges (Nasdaq, NYSE) are not in this crypto map | 1 |
 
 Details, parameters and error handling: [docs/ENDPOINTS.md](docs/ENDPOINTS.md).
 `uv run python scripts/check_endpoints.py` fails if this list and the code disagree.
@@ -172,7 +172,7 @@ tests/test_venues.py::test_off_by_default_makes_no_call PASSED
 tests/test_venues.py::test_1006_is_recorded_once_and_never_retried PASSED
 ```
 
-The full suite: `uv run pytest -q` gives `94 passed in 1.07s` (1 Dec 2026).
+The full suite: `uv run pytest -q` gives `102 passed in 0.61s` (1 Dec 2026).
 
 ## Budget
 

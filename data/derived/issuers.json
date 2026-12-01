@@ -1,5 +1,24 @@
 [
  {
+  "detail": {
+   "n_linked": 1218,
+   "n_listed": 250,
+   "sample": [
+    "COINX",
+    "NVDAX",
+    "AAPLX",
+    "MSTRX",
+    "TSLAX",
+    "CRCLX",
+    "SPYX",
+    "ABTX",
+    "ABBVX",
+    "ACNX",
+    "GOOGLX",
+    "AMZNX"
+   ]
+  },
+  "detail_receipt_id": "fcb23c1d8355",
   "issuer_id": "6878977dcbbf471de3366e85",
   "issuer_name": "Backed Assets",
   "median_abs_drift_pct": 1.42,
@@ -20,6 +39,25 @@
   "website": "https://assets.backed.fi/"
  },
  {
+  "detail": {
+   "n_linked": 251,
+   "n_listed": 250,
+   "sample": [
+    "MRVLc",
+    "PYPLc",
+    "GOOGLc",
+    "AEOc",
+    "WENc",
+    "RDDTc",
+    "AMZNc",
+    "ASTSc",
+    "AAPLc",
+    "DUOLc",
+    "CAKEc",
+    "LLYc"
+   ]
+  },
+  "detail_receipt_id": "9e54a7aaf7ee",
   "issuer_id": "6a72fe7072996604d45c6733",
   "issuer_name": "Coinbase",
   "median_abs_drift_pct": 1.47,
@@ -40,6 +78,25 @@
   "website": "https://www.coinbase.com/en-sg/tokenize"
  },
  {
+  "detail": {
+   "n_linked": 592,
+   "n_listed": 250,
+   "sample": [
+    "SMCIon",
+    "GMEon",
+    "IWNon",
+    "PBRon",
+    "PFEon",
+    "GOOGLon",
+    "NVOon",
+    "ITOTon",
+    "HOODon",
+    "LINon",
+    "ABTon",
+    "EFAon"
+   ]
+  },
+  "detail_receipt_id": "36a1ee638181",
   "issuer_id": "688ca4ccabae9b5b9fb3167a",
   "issuer_name": "Ondo Assets",
   "median_abs_drift_pct": 0.9,
@@ -60,6 +117,25 @@
   "website": "https://ondo.finance/"
  },
  {
+  "detail": {
+   "n_linked": 328,
+   "n_listed": 250,
+   "sample": [
+    "TSLA",
+    "NVDA",
+    "CRCL",
+    null,
+    "XAG",
+    "XAU",
+    "XCU",
+    "IXIC",
+    "MU",
+    "GOOGL",
+    "AMZN",
+    "INTC"
+   ]
+  },
+  "detail_receipt_id": "f36791c3b986",
   "issuer_id": "695e11f774b54210f3b95dc3",
   "issuer_name": "NA (Derivatives)",
   "median_abs_drift_pct": 1.69,
@@ -80,6 +156,25 @@
   "website": null
  },
  {
+  "detail": {
+   "n_linked": 123,
+   "n_listed": 123,
+   "sample": [
+    "MUB",
+    "CRCLB",
+    "TSLAB",
+    "NVDAB",
+    "SNDKB",
+    "SPCXB",
+    "MSTRB",
+    "AMDB",
+    "EWYB",
+    "INTCB",
+    "MSFTB",
+    "PLTRB"
+   ]
+  },
+  "detail_receipt_id": "ea9362560987",
   "issuer_id": "6a2aed5097c45356b1a5f710",
   "issuer_name": "bStocks",
   "median_abs_drift_pct": 2.31,
@@ -100,6 +195,25 @@
   "website": null
  },
  {
+  "detail": {
+   "n_linked": 111,
+   "n_listed": 111,
+   "sample": [
+    "SPCX",
+    "NVDA",
+    "QQQ",
+    "AMD",
+    "NFLX",
+    "PLTR",
+    "RKLB",
+    "TSLA",
+    "CRWV",
+    "ARM",
+    "SPY",
+    "MSFT"
+   ]
+  },
+  "detail_receipt_id": "9b43d8fef2d4",
   "issuer_id": "6a465832fbe3004b1a0ea2dd",
   "issuer_name": "Robinhood",
   "median_abs_drift_pct": 1.9,
@@ -120,6 +234,25 @@
   "website": "https://robinhood.com/us/en/"
  },
  {
+  "detail": {
+   "n_linked": 71,
+   "n_listed": 71,
+   "sample": [
+    "rAAPL",
+    "rSMCI",
+    "rSOXL",
+    "rAMD",
+    "rMETA",
+    "rAMZN",
+    "rAVGO",
+    "rNVDA",
+    "rQQQ",
+    "rTSM",
+    "rLLY",
+    "rMSFT"
+   ]
+  },
+  "detail_receipt_id": "17300769e279",
   "issuer_id": "6a43600c282e7240b76c8bbb",
   "issuer_name": "Reality",
   "median_abs_drift_pct": 2.56,
@@ -140,6 +273,25 @@
   "website": null
  },
  {
+  "detail": {
+   "n_linked": 91,
+   "n_listed": 91,
+   "sample": [
+    "NVDA.D",
+    "NFLX.D",
+    "MSFT.D",
+    "META.D",
+    "DIS.D",
+    "PYPL.D",
+    "AAPL.D",
+    "COIN.D",
+    "TSLA.D",
+    "USFR.D",
+    "SPY.D",
+    "PFE.D"
+   ]
+  },
+  "detail_receipt_id": "55fd91235fd0",
   "issuer_id": "688c6172abae9b5b9fb30359",
   "issuer_name": "Dinari Assets",
   "median_abs_drift_pct": 1.15,
@@ -157,6 +309,8 @@
   "website": "https://dinari.com/"
  },
  {
+  "detail": null,
+  "detail_receipt_id": null,
   "issuer_id": "6a2d54b697c45356b1a634f4",
   "issuer_name": "Backpack",
   "median_abs_drift_pct": 1.98,
@@ -176,6 +330,8 @@
   "website": "https://backpack.exchange"
  },
  {
+  "detail": null,
+  "detail_receipt_id": null,
   "issuer_id": "699ed38db54c9320b15928e3",
   "issuer_name": "Hyperliquid Assets",
   "median_abs_drift_pct": 1.2,
@@ -193,6 +349,8 @@
   "website": "https://app.hyperliquid.xyz/trade"
  },
  {
+  "detail": null,
+  "detail_receipt_id": null,
   "issuer_id": "689612983f270c6ff4781b96",
   "issuer_name": "PreStocks Assets",
   "median_abs_drift_pct": 2.04,
@@ -210,6 +368,8 @@
   "website": "https://prestocks.com/"
  },
  {
+  "detail": null,
+  "detail_receipt_id": null,
   "issuer_id": "6a436076282e7240b76c8bf9",
   "issuer_name": "Republic",
   "median_abs_drift_pct": 2.01,
@@ -227,6 +387,8 @@
   "website": "https://republic.com/"
  },
  {
+  "detail": null,
+  "detail_receipt_id": null,
   "issuer_id": "68b902a8f972b459c80de6a5",
   "issuer_name": "Superstate Assets",
   "median_abs_drift_pct": 1.3,
@@ -244,6 +406,8 @@
   "website": "https://superstate.com/"
  },
  {
+  "detail": null,
+  "detail_receipt_id": null,
   "issuer_id": "6a0be4e680ee5978ec4455ce",
   "issuer_name": "Tessera Assets",
   "median_abs_drift_pct": 2.01,

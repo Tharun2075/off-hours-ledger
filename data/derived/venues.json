@@ -1,6 +1,8 @@
 {
  "error_code": 1006,
  "http": 403,
+ "map_receipt_id": "91ac3e96f413",
+ "n_exchanges": 500,
  "receipt_id": "ac6af5525e81",
  "status": "plan_locked",
  "tokens": [],
