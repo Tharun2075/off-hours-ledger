@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-01T06:12:18Z",
+ "generated_at": "2026-12-01T07:12:31Z",
  "header": {
-  "as_of": "2026-12-01T06:12:16Z",
+  "as_of": "2026-12-01T07:12:30Z",
   "key_usage": {
    "day_used": 9,
    "month_left": 14991,
@@ -12,17 +12,17 @@
    "ts": "2026-12-01T00:10:53Z"
   },
   "last_fault": null,
-  "n_away_1pct": 241,
+  "n_away_1pct": 239,
   "n_tracked": 362,
   "plan": {
    "credit_limit_monthly": 15000,
-   "last_sample_at": "2026-12-01T06:12:17Z",
-   "last_sample_receipt_id": "bf59e9c6e128",
+   "last_sample_at": "2026-12-01T07:12:30Z",
+   "last_sample_receipt_id": "fe96435ebf64",
    "name": "Basic",
-   "samples_last_24h": 10,
+   "samples_last_24h": 11,
    "since": "2026-11-30T19:21:54Z"
   },
-  "receipt_id": "139998417d2b",
+  "receipt_id": "fe96435ebf64",
   "ref_friday_close_ts": "2026-11-27T18:00:00Z",
   "source": "live"
  },
