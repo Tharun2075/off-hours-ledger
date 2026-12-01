@@ -20,6 +20,8 @@ These are historical statistics about past weekends. The project makes no predic
 
 https://tharun2075.github.io/off-hours-ledger/
 
+Demo (2:26, 4K, captions): https://youtu.be/OjggZytkmfI
+
 A static page (in `site/`) that reads the JSON in `data/derived/` straight from this repo: the live headline,
 every tracked security with its weekend record, an hourly chart per weekend, and a receipt for every number
 (endpoint, parameters, time, HTTP status, credit count, raw response). If the data cannot be fetched it falls back to
