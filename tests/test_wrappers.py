@@ -23,7 +23,7 @@ def test_only_underlyings_with_two_wrappers_and_market_cap_order():
     u1 = out["underlyings"][0]
     assert u1["n_wrappers"] == 2 and u1["symbol"] == "U1" and u1["rank"] == 1
     ax = next(w for w in u1["wrappers"] if w["token_symbol"] == "AX")
-    assert ax["vs_average_pct"] == 1.0 and ax["receipt_id"] == "a1"
+    assert ax["vs_median_pct"] == 1.0 and ax["receipt_id"] == "a1"
     assert ax["weekends_seen"] == 0 and ax["mean_drift_pct"] is None and ax["stick_rate"] is None
 
 
@@ -56,4 +56,13 @@ def test_stale_and_priceless_rows_never_count():
     out = derive.wrappers(rows, [(None, W)])
     u = out["underlyings"][0]
     assert u["n_wrappers"] == 2 and all(w["weekends_seen"] == 0 for w in u["wrappers"])
-    assert next(w for w in u["wrappers"] if w["crypto_id"] == 63)["vs_average_pct"] is None
+    assert next(w for w in u["wrappers"] if w["crypto_id"] == 63)["vs_median_pct"] is None
+
+
+def test_vs_median_ignores_one_odd_token():
+    t = "2026-12-01T10:00:00+00:00"
+    rows = [row(1, 0, 300, t, "a0"), row(1, 11, 90, t, "a1", "Backed", "AX"), row(1, 12, 91, t, "a2", "Ondo", "AON"),
+            row(1, 13, 89, t, "a3", "Dinari", "AD"), row(1, 14, 720, t, "a4", "Backpack", "AB")]
+    out = derive.wrappers(rows, [], {1: {"rank": 1, "tokenized_market_cap": 9e9}})
+    w = {x["token_symbol"]: x["vs_median_pct"] for x in out["underlyings"][0]["wrappers"]}
+    assert abs(w["AX"]) < 2 and abs(w["AD"]) < 2 and w["AB"] > 500  # median 90.5, not pulled up by 720

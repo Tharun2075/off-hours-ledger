@@ -172,7 +172,7 @@ tests/test_venues.py::test_off_by_default_makes_no_call PASSED
 tests/test_venues.py::test_1006_is_recorded_once_and_never_retried PASSED
 ```
 
-The full suite: `uv run pytest -q` gives `102 passed in 0.61s` (1 Dec 2026).
+The full suite: `uv run pytest -q` gives `103 passed in 0.82s` (1 Dec 2026).
 
 ## Budget
 

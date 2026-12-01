@@ -23,7 +23,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "NVDAX",
-     "vs_average_pct": 0.02,
+     "vs_median_pct": -0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -39,7 +39,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "WNVDAX",
-     "vs_average_pct": 0.1,
+     "vs_median_pct": 0.05,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -55,7 +55,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "NVDAc",
-     "vs_average_pct": 0.23,
+     "vs_median_pct": 0.18,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -71,7 +71,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "NVDA",
-     "vs_average_pct": 0.08,
+     "vs_median_pct": 0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -87,7 +87,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "NVDAon",
-     "vs_average_pct": 0.16,
+     "vs_median_pct": 0.11,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -103,7 +103,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rNVDA",
-     "vs_average_pct": -0.17,
+     "vs_median_pct": -0.22,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -119,7 +119,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "NVDA",
-     "vs_average_pct": -0.07,
+     "vs_median_pct": -0.12,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -135,7 +135,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "NVDAB",
-     "vs_average_pct": -0.03,
+     "vs_median_pct": -0.08,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -160,7 +160,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPCXx",
-     "vs_average_pct": -0.04,
+     "vs_median_pct": -0.14,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -176,7 +176,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "wSPCXx",
-     "vs_average_pct": 0.17,
+     "vs_median_pct": 0.08,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -192,7 +192,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPCX",
-     "vs_average_pct": 0.01,
+     "vs_median_pct": -0.08,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -208,7 +208,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPCXc",
-     "vs_average_pct": 0.36,
+     "vs_median_pct": 0.27,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -224,7 +224,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPCX",
-     "vs_average_pct": 0.07,
+     "vs_median_pct": -0.02,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -240,7 +240,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPCXon",
-     "vs_average_pct": 0.03,
+     "vs_median_pct": -0.06,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -256,7 +256,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPACEX",
-     "vs_average_pct": 316.88,
+     "vs_median_pct": 316.5,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -272,7 +272,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rSPCX",
-     "vs_average_pct": -0.07,
+     "vs_median_pct": -0.16,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -288,7 +288,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "preSPCX",
-     "vs_average_pct": -0.73,
+     "vs_median_pct": -0.82,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -304,7 +304,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPCX",
-     "vs_average_pct": 0.11,
+     "vs_median_pct": 0.02,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -320,7 +320,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "tSpaceX",
-     "vs_average_pct": 296.56,
+     "vs_median_pct": 296.2,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -336,7 +336,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SPCXB",
-     "vs_average_pct": 0.14,
+     "vs_median_pct": 0.05,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -361,7 +361,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGLX",
-     "vs_average_pct": -0.07,
+     "vs_median_pct": -0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -377,7 +377,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "WGOOGLX",
-     "vs_average_pct": 0.15,
+     "vs_median_pct": 0.19,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -393,7 +393,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGLc",
-     "vs_average_pct": 0.06,
+     "vs_median_pct": 0.09,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -409,7 +409,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGL",
-     "vs_average_pct": -10.36,
+     "vs_median_pct": -10.33,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -425,7 +425,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGL",
-     "vs_average_pct": 0.09,
+     "vs_median_pct": 0.12,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -441,7 +441,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGLon",
-     "vs_average_pct": 0.06,
+     "vs_median_pct": 0.09,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -457,7 +457,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGon",
-     "vs_average_pct": -1.47,
+     "vs_median_pct": -1.44,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -473,7 +473,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rGOOGL",
-     "vs_average_pct": -0.0,
+     "vs_median_pct": 0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -489,7 +489,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGL",
-     "vs_average_pct": -0.11,
+     "vs_median_pct": -0.08,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -505,7 +505,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "GOOGLB",
-     "vs_average_pct": -0.06,
+     "vs_median_pct": -0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -530,7 +530,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "MUx",
-     "vs_average_pct": -0.19,
+     "vs_median_pct": -0.28,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -546,7 +546,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "MU",
-     "vs_average_pct": 0.11,
+     "vs_median_pct": 0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -562,7 +562,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "MUc",
-     "vs_average_pct": 0.15,
+     "vs_median_pct": 0.07,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -578,7 +578,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "MU",
-     "vs_average_pct": 0.12,
+     "vs_median_pct": 0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -594,7 +594,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "MUon",
-     "vs_average_pct": 0.19,
+     "vs_median_pct": 0.1,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -610,7 +610,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rMU",
-     "vs_average_pct": -0.43,
+     "vs_median_pct": -0.51,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -626,7 +626,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "MU",
-     "vs_average_pct": 0.05,
+     "vs_median_pct": -0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -642,7 +642,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "MUB",
-     "vs_average_pct": -0.08,
+     "vs_median_pct": -0.16,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -667,7 +667,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "TSLAX",
-     "vs_average_pct": -0.0,
+     "vs_median_pct": 0.0,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -683,7 +683,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "WTSLAX",
-     "vs_average_pct": -0.27,
+     "vs_median_pct": -0.27,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -699,7 +699,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "TSLAc",
-     "vs_average_pct": 0.17,
+     "vs_median_pct": 0.17,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -715,7 +715,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "TSLA",
-     "vs_average_pct": 243.13,
+     "vs_median_pct": 243.13,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -731,7 +731,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "TSLA",
-     "vs_average_pct": -0.11,
+     "vs_median_pct": -0.11,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -747,7 +747,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "TSLAon",
-     "vs_average_pct": 0.06,
+     "vs_median_pct": 0.06,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -763,7 +763,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rTSLA",
-     "vs_average_pct": -0.01,
+     "vs_median_pct": -0.01,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -779,7 +779,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "TSLA",
-     "vs_average_pct": 0.0,
+     "vs_median_pct": 0.01,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -795,7 +795,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "TSLAB",
-     "vs_average_pct": -0.06,
+     "vs_median_pct": -0.06,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -820,7 +820,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "INTCX",
-     "vs_average_pct": -0.11,
+     "vs_median_pct": -0.12,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -836,7 +836,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "INTCc",
-     "vs_average_pct": 0.14,
+     "vs_median_pct": 0.13,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -852,7 +852,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "INTC",
-     "vs_average_pct": 0.2,
+     "vs_median_pct": 0.19,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -868,7 +868,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "INTCon",
-     "vs_average_pct": 0.22,
+     "vs_median_pct": 0.21,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -884,7 +884,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rINTC",
-     "vs_average_pct": -0.1,
+     "vs_median_pct": -0.11,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -900,7 +900,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "INTC",
-     "vs_average_pct": 0.01,
+     "vs_median_pct": 0.0,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -916,7 +916,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "INTCB",
-     "vs_average_pct": -0.02,
+     "vs_median_pct": -0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -941,7 +941,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SNDKX",
-     "vs_average_pct": -15.47,
+     "vs_median_pct": -0.19,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -957,7 +957,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SNDK",
-     "vs_average_pct": 573.65,
+     "vs_median_pct": 695.43,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -973,7 +973,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SNDKc",
-     "vs_average_pct": -15.42,
+     "vs_median_pct": -0.12,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -989,7 +989,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SNDK",
-     "vs_average_pct": -15.2,
+     "vs_median_pct": 0.12,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1005,7 +1005,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SNDKon",
-     "vs_average_pct": 574.04,
+     "vs_median_pct": 695.89,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1021,7 +1021,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rSNDK",
-     "vs_average_pct": -16.19,
+     "vs_median_pct": -1.04,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1037,7 +1037,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SNDK",
-     "vs_average_pct": -15.03,
+     "vs_median_pct": 0.33,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1053,7 +1053,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SNDKB",
-     "vs_average_pct": -15.44,
+     "vs_median_pct": -0.16,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -1078,7 +1078,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SKHYx",
-     "vs_average_pct": 0.14,
+     "vs_median_pct": -0.16,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1094,7 +1094,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "wSKHYx",
-     "vs_average_pct": -6.62,
+     "vs_median_pct": -6.91,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1110,7 +1110,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SKHY",
-     "vs_average_pct": 1.06,
+     "vs_median_pct": 0.75,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1126,7 +1126,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SKHYc",
-     "vs_average_pct": 0.31,
+     "vs_median_pct": 0.0,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1142,7 +1142,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SKHY",
-     "vs_average_pct": 0.37,
+     "vs_median_pct": 0.06,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1158,7 +1158,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SKHYon",
-     "vs_average_pct": 0.34,
+     "vs_median_pct": 0.03,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1174,7 +1174,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "SKHYB",
-     "vs_average_pct": -0.1,
+     "vs_median_pct": -0.41,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -1199,7 +1199,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "METAX",
-     "vs_average_pct": 0.04,
+     "vs_median_pct": 0.12,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1215,7 +1215,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "WMETAX",
-     "vs_average_pct": 0.18,
+     "vs_median_pct": 0.25,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1231,7 +1231,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "METAc",
-     "vs_average_pct": 0.06,
+     "vs_median_pct": 0.14,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1247,7 +1247,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "META",
-     "vs_average_pct": -13.07,
+     "vs_median_pct": -13.0,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1263,7 +1263,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "METAon",
-     "vs_average_pct": -0.03,
+     "vs_median_pct": 0.04,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1279,7 +1279,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rMETA",
-     "vs_average_pct": -0.17,
+     "vs_median_pct": -0.09,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1295,7 +1295,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "META",
-     "vs_average_pct": -0.12,
+     "vs_median_pct": -0.04,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1311,7 +1311,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "METAB",
-     "vs_average_pct": -0.15,
+     "vs_median_pct": -0.08,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }
@@ -1336,7 +1336,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "AAPLX",
-     "vs_average_pct": 0.09,
+     "vs_median_pct": 0.21,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1352,7 +1352,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "WAAPLX",
-     "vs_average_pct": 0.23,
+     "vs_median_pct": 0.35,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1368,7 +1368,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "AAPLc",
-     "vs_average_pct": 0.02,
+     "vs_median_pct": 0.14,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1384,7 +1384,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "AAPL",
-     "vs_average_pct": 1.54,
+     "vs_median_pct": 1.66,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1400,7 +1400,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "AAPL",
-     "vs_average_pct": -0.18,
+     "vs_median_pct": -0.06,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1416,7 +1416,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "AAPLon",
-     "vs_average_pct": -0.12,
+     "vs_median_pct": 0.0,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1432,7 +1432,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "rAAPL",
-     "vs_average_pct": -0.21,
+     "vs_median_pct": -0.09,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1448,7 +1448,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "AAPL",
-     "vs_average_pct": -0.21,
+     "vs_median_pct": -0.09,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     },
@@ -1464,7 +1464,7 @@
      "stale": false,
      "stick_rate": null,
      "token_symbol": "AAPLB",
-     "vs_average_pct": -0.22,
+     "vs_median_pct": -0.1,
      "weekend_receipt_ids": [],
      "weekends_seen": 0
     }

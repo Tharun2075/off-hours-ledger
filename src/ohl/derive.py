@@ -99,6 +99,9 @@ def wrappers(live_rows: list[dict], weeks, ranks: dict | None = None, top: int =
     for rid in sorted(multi, key=order)[:top]:
         agg = latest.get((rid, 0))
         rows = []
+        # median of fresh wrapper prices: CMC's aggregate price is pulled far off by a few odd tokens (e.g. SNDK)
+        fresh = sorted(latest[(rid, c)]["price"] for c in multi[rid] if not latest[(rid, c)]["stale"] and latest[(rid, c)]["price"])
+        med = (fresh[len(fresh) // 2] if len(fresh) % 2 else (fresh[len(fresh) // 2 - 1] + fresh[len(fresh) // 2]) / 2) if fresh else None
         for cid in multi[rid]:
             samples = pts[(rid, cid)]
             rid_at = {ts: rc for ts, _, _, rc in samples}
@@ -109,11 +112,11 @@ def wrappers(live_rows: list[dict], weeks, ranks: dict | None = None, top: int =
             sr = stats.stick_rate(seen)
             last = latest[(rid, cid)]
             w_rids = sorted({rid_at[t] for w in seen for t in (w.fri_close_ts, w.pre_open_ts, w.mon_open_ts) if rid_at.get(t)})
-            prem = (last["price"] / agg["price"] - 1) if agg and agg.get("price") and not last["stale"] else None
+            prem = (last["price"] / med - 1) if med and not last["stale"] else None
             rows.append({
                 "issuer_name": last.get("issuer_name"), "token_symbol": last.get("symbol"), "crypto_id": cid,
                 "price": round(last["price"], 4), "stale": bool(last["stale"]),
-                "vs_average_pct": None if prem is None else round(prem * 100, 2),
+                "vs_median_pct": None if prem is None else round(prem * 100, 2),
                 "weekends_seen": len(seen),
                 "mean_drift_pct": round(sum(w.drift for w in seen) / len(seen) * 100, 2) if seen else None,
                 "n_scored": sr.scored, "n_stuck": sr.stuck,

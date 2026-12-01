@@ -300,7 +300,7 @@
           el('td', { text: t.issuer_name || '—' }),
           el('td', { text: t.token_symbol || '—' }),
           el('td', { cls: 'r' }, [num(usd(t.price), t.token_symbol + ' latest price', src)]),
-          el('td', { cls: 'r num', text: pct(t.vs_average_pct) }),
+          el('td', { cls: 'r num', text: pct(t.vs_median_pct) }),
           el('td', { cls: 'r num', text: String(t.weekends_seen) }),
           el('td', { cls: 'r num', text: pct(t.mean_drift_pct) }),
           el('td', { cls: 'r num', text: rate(t.stick_rate) }),
@@ -308,7 +308,7 @@
         ]));
       });
     });
-    var head = el('tr', null, ['Stock', 'Issuer', 'Token', 'Price', 'vs average', 'Weekends seen', 'Mean weekend drift', 'Stick rate', 'Last Monday gap'].map(function (h, i) {
+    var head = el('tr', null, ['Stock', 'Issuer', 'Token', 'Price', 'vs median', 'Weekends seen', 'Mean weekend drift', 'Stick rate', 'Last Monday gap'].map(function (h, i) {
       return el('th', { scope: 'col', cls: i > 2 ? 'r' : '', text: h });
     }));
     box.append(el('div', { cls: 'tablewrap' }, [el('table', { cls: 'grid' }, [el('thead', null, [head]), tb])]));
