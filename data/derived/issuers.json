@@ -9,12 +9,11 @@
   "n_stuck": 912,
   "n_tokens": 1218,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "54d97e666627",
-   "553c4f4772c6",
-   "352cece84192"
+   "1e3b801c3ec2",
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.839,
@@ -30,12 +29,11 @@
   "n_stuck": 813,
   "n_tokens": 592,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "54d97e666627",
-   "553c4f4772c6",
-   "352cece84192"
+   "1e3b801c3ec2",
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8504,
@@ -51,12 +49,11 @@
   "n_stuck": 563,
   "n_tokens": 233,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "54d97e666627",
-   "553c4f4772c6",
-   "352cece84192"
+   "1e3b801c3ec2",
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8124,
@@ -72,12 +69,11 @@
   "n_stuck": 685,
   "n_tokens": 325,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "54d97e666627",
-   "553c4f4772c6",
-   "352cece84192"
+   "1e3b801c3ec2",
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8384,
@@ -93,12 +89,11 @@
   "n_stuck": 453,
   "n_tokens": 123,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "54d97e666627",
-   "553c4f4772c6",
-   "352cece84192"
+   "1e3b801c3ec2",
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8467,
@@ -114,12 +109,11 @@
   "n_stuck": 415,
   "n_tokens": 111,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "54d97e666627",
-   "553c4f4772c6",
-   "352cece84192"
+   "1e3b801c3ec2",
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8185,
@@ -135,12 +129,11 @@
   "n_stuck": 308,
   "n_tokens": 71,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "54d97e666627",
-   "553c4f4772c6",
-   "352cece84192"
+   "1e3b801c3ec2",
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8775,
@@ -156,9 +149,8 @@
   "n_stuck": 94,
   "n_tokens": 91,
   "receipt_ids": [
-   "3891b529c507",
-   "553c4f4772c6",
-   "352cece84192"
+   "82fe2c080404",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8319,
@@ -174,11 +166,10 @@
   "n_stuck": 57,
   "n_tokens": 16,
   "receipt_ids": [
-   "097ba073a008",
-   "2f1da2fbde49",
-   "3891b529c507",
-   "553c4f4772c6",
-   "352cece84192"
+   "75c04d821037",
+   "82fe2c080404",
+   "a2c63582c61b",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8143,
@@ -194,9 +185,8 @@
   "n_stuck": 50,
   "n_tokens": 12,
   "receipt_ids": [
-   "3891b529c507",
-   "553c4f4772c6",
-   "352cece84192"
+   "82fe2c080404",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.9091,
@@ -212,9 +202,8 @@
   "n_stuck": 8,
   "n_tokens": 22,
   "receipt_ids": [
-   "3891b529c507",
-   "553c4f4772c6",
-   "352cece84192"
+   "82fe2c080404",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8,
@@ -230,9 +219,8 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "3891b529c507",
-   "553c4f4772c6",
-   "352cece84192"
+   "82fe2c080404",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8,
@@ -248,9 +236,8 @@
   "n_stuck": 3,
   "n_tokens": 1,
   "receipt_ids": [
-   "3891b529c507",
-   "553c4f4772c6",
-   "352cece84192"
+   "82fe2c080404",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.6,
@@ -266,9 +253,8 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "3891b529c507",
-   "553c4f4772c6",
-   "352cece84192"
+   "82fe2c080404",
+   "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8,

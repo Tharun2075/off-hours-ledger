@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-11-30T23:10:33Z",
+ "generated_at": "2026-12-01T00:10:54Z",
  "header": {
-  "as_of": "2026-11-30T23:10:31Z",
+  "as_of": "2026-12-01T00:10:45Z",
   "key_usage": {
-   "day_used": 3290,
-   "month_left": 11710,
+   "day_used": 9,
+   "month_left": 14991,
    "month_limit": 15000,
-   "month_used": 3290,
-   "receipt_id": "eaa804d5a5a5",
-   "reset": "2026-12-01T00:00:00.000Z",
-   "ts": "2026-11-30T22:10:27Z"
+   "month_used": 9,
+   "receipt_id": "cefa49bf5b85",
+   "reset": "2027-01-01T00:00:00.000Z",
+   "ts": "2026-12-01T00:10:53Z"
   },
   "last_fault": null,
-  "n_away_1pct": 231,
+  "n_away_1pct": 230,
   "n_tracked": 362,
-  "receipt_id": "3891b529c507",
+  "receipt_id": "82fe2c080404",
   "ref_friday_close_ts": "2026-11-27T18:00:00Z",
   "source": "live"
  },
