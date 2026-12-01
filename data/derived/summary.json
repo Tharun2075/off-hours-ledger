@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-01T01:11:03Z",
+ "generated_at": "2026-12-01T02:11:10Z",
  "header": {
-  "as_of": "2026-12-01T01:11:02Z",
+  "as_of": "2026-12-01T02:11:07Z",
   "key_usage": {
    "day_used": 9,
    "month_left": 14991,
@@ -12,9 +12,9 @@
    "ts": "2026-12-01T00:10:53Z"
   },
   "last_fault": null,
-  "n_away_1pct": 234,
+  "n_away_1pct": 237,
   "n_tracked": 362,
-  "receipt_id": "b62fdef01be6",
+  "receipt_id": "0237754c1fcc",
   "ref_friday_close_ts": "2026-11-27T18:00:00Z",
   "source": "live"
  },
