@@ -9,15 +9,35 @@
   "n_stuck": 912,
   "n_tokens": 1218,
   "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "e1443f89f9a7",
-   "ea8ac4621f4f",
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
+   "fcf4e4deeead",
    "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.839,
   "website": "https://assets.backed.fi/"
+ },
+ {
+  "issuer_id": "6a72fe7072996604d45c6733",
+  "issuer_name": "Coinbase",
+  "median_abs_drift_pct": 1.47,
+  "n_asset_weekends": 753,
+  "n_assets": 243,
+  "n_scored": 731,
+  "n_stuck": 599,
+  "n_tokens": 233,
+  "receipt_ids": [
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
+   "fcf4e4deeead",
+   "f8579efefad0"
+  ],
+  "source": "asset_level",
+  "stick_rate": 0.8194,
+  "website": "https://www.coinbase.com/en-sg/tokenize"
  },
  {
   "issuer_id": "688ca4ccabae9b5b9fb3167a",
@@ -29,35 +49,15 @@
   "n_stuck": 813,
   "n_tokens": 592,
   "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "e1443f89f9a7",
-   "ea8ac4621f4f",
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
+   "fcf4e4deeead",
    "f8579efefad0"
   ],
   "source": "asset_level",
   "stick_rate": 0.8504,
   "website": "https://ondo.finance/"
- },
- {
-  "issuer_id": "6a72fe7072996604d45c6733",
-  "issuer_name": "Coinbase",
-  "median_abs_drift_pct": 1.52,
-  "n_asset_weekends": 713,
-  "n_assets": 228,
-  "n_scored": 693,
-  "n_stuck": 563,
-  "n_tokens": 233,
-  "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "e1443f89f9a7",
-   "ea8ac4621f4f",
-   "f8579efefad0"
-  ],
-  "source": "asset_level",
-  "stick_rate": 0.8124,
-  "website": "https://www.coinbase.com/en-sg/tokenize"
  },
  {
   "issuer_id": "695e11f774b54210f3b95dc3",
@@ -69,10 +69,10 @@
   "n_stuck": 692,
   "n_tokens": 325,
   "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "e1443f89f9a7",
-   "ea8ac4621f4f",
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
+   "fcf4e4deeead",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -89,10 +89,10 @@
   "n_stuck": 453,
   "n_tokens": 123,
   "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "e1443f89f9a7",
-   "ea8ac4621f4f",
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
+   "fcf4e4deeead",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -109,10 +109,10 @@
   "n_stuck": 415,
   "n_tokens": 111,
   "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "e1443f89f9a7",
-   "ea8ac4621f4f",
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
+   "fcf4e4deeead",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -129,10 +129,10 @@
   "n_stuck": 308,
   "n_tokens": 71,
   "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "e1443f89f9a7",
-   "ea8ac4621f4f",
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
+   "fcf4e4deeead",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -149,7 +149,7 @@
   "n_stuck": 94,
   "n_tokens": 91,
   "receipt_ids": [
-   "1b40ffeedebc",
+   "18faf08179c6",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -166,9 +166,9 @@
   "n_stuck": 57,
   "n_tokens": 16,
   "receipt_ids": [
-   "1b40ffeedebc",
-   "bb2c54c62c43",
-   "ea8ac4621f4f",
+   "18faf08179c6",
+   "ade431225eec",
+   "b8747102461c",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -185,7 +185,7 @@
   "n_stuck": 50,
   "n_tokens": 12,
   "receipt_ids": [
-   "1b40ffeedebc",
+   "18faf08179c6",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -202,7 +202,7 @@
   "n_stuck": 8,
   "n_tokens": 22,
   "receipt_ids": [
-   "1b40ffeedebc",
+   "18faf08179c6",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -219,7 +219,7 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "1b40ffeedebc",
+   "18faf08179c6",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -236,7 +236,7 @@
   "n_stuck": 3,
   "n_tokens": 1,
   "receipt_ids": [
-   "1b40ffeedebc",
+   "18faf08179c6",
    "f8579efefad0"
   ],
   "source": "asset_level",
@@ -253,7 +253,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "1b40ffeedebc",
+   "18faf08179c6",
    "f8579efefad0"
   ],
   "source": "asset_level",
