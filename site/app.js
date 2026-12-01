@@ -153,6 +153,17 @@
       kc.addEventListener('click', function () { openDrawer('CMC credit usage', [ku.receipt_id], kc); });
       f.append(kc);
     }
+    var pl = h.plan;
+    if (pl && pl.last_sample_at) {
+      var planAge = (Date.now() - new Date(pl.last_sample_at).getTime()) / 60000;
+      var pline = el('p', { cls: 'plan-line' + (planAge > STALE_MIN ? ' stale' : '') }, [
+        'Running on the CoinMarketCap ' + pl.name + ' plan since ' + utc(pl.since).slice(0, 10) + ' \u00b7 last sample ']);
+      var pt = el('button', { cls: 'linkish', type: 'button', title: 'Open the receipt of the newest sampler call' }, [hhmm(new Date(pl.last_sample_at))]);
+      pt.addEventListener('click', function () { openDrawer('Newest sample', [pl.last_sample_receipt_id], pt); });
+      pline.append(pt, ' \u00b7 ' + thou(pl.samples_last_24h) + ' samples in the last 24 h');
+      if (planAge > STALE_MIN) pline.append(' ', el('span', { cls: 'chip warn', title: 'Newest sample is more than ' + STALE_MIN + ' minutes old' }, [icon('i-clock'), 'stale']));
+      f.append(pline);
+    }
     if (S.errors.length) f.append(el('span', { cls: 'chip err', title: 'Could not load: ' + S.errors.join(', ') }, [icon('i-error'), 'error loading ' + S.errors.join(', ')]));
   }
 

@@ -44,6 +44,9 @@ main:focus{outline:none}
 .chip.warn{color:var(--warn)}
 .chip.err{color:var(--error)}
 .chip.info{color:var(--accent)}
+.plan-line{flex-basis:100%;margin:0}
+.plan-line.stale{color:var(--warn)}
+.linkish{background:none;border:0;padding:0;cursor:pointer;color:var(--accent);text-decoration:underline}
 
 /* clickable numbers */
 .n{font:inherit;font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;background:none;border:0;padding:0 1px;color:inherit;cursor:pointer;border-bottom:1px dotted var(--muted)}

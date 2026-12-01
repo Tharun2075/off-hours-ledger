@@ -184,6 +184,50 @@ def is_history(receipt: dict) -> bool:
     return "/backfill/" in receipt["raw_path"] or receipt.get("endpoint", "").endswith("/quotes/historical")
 
 
+RUN_GAP = timedelta(minutes=5)  # quotes/latest calls of one sampler run sit within seconds of each other
+BASIC_CREDITS = 15000
+
+
+def live_runs(recs: list[dict]) -> list[tuple[datetime, datetime, str]]:
+    """(first call, newest call, newest receipt id) of each live sampler run: OK quotes/latest calls,
+    history excluded, calls of one run clustered by time gap."""
+    calls = sorted((_t(r["ts"]), r["receipt_id"]) for r in recs if r.get("endpoint") == QUOTES_LATEST
+                   and not is_history(r) and (r.get("http_status") or r.get("http")) == 200
+                   and str(r.get("error_code")) in ("0", "None"))
+    runs: list[tuple[datetime, datetime, str]] = []
+    for t, rid in calls:
+        if runs and t - runs[-1][1] <= RUN_GAP:
+            runs[-1] = (runs[-1][0], t, rid)
+        else:
+            runs.append((t, t, rid))
+    return runs
+
+
+def plan_name(limit: int | None) -> str:
+    if limit == BASIC_CREDITS:
+        return "Basic"
+    return "Startup (hackathon)" if limit and limit > BASIC_CREDITS else "unknown"
+
+
+def plan(data_dir: Path, recs: list[dict], usage: dict | None, now: datetime) -> dict:
+    """The key's plan, since when it has been sampled on it (state file keeps it), newest sample and runs in 24 h."""
+    runs = live_runs(recs)
+    limit = (usage or {}).get("month_limit")
+    name = plan_name(limit)
+    state_p = Path(data_dir) / "state" / "plan_since.json"
+    state = json.loads(state_p.read_text()) if state_p.exists() else {}
+    last = runs[-1] if runs else None  # (first, newest, receipt)
+    if state.get("name") == name and state.get("since"):
+        since = state["since"]
+    elif not state and runs:
+        since = _z(runs[0][0])  # first live sample on record
+    else:
+        since = _z(last[1]) if last else None  # the plan changed: first sample seen on the new one
+    return {"name": name, "credit_limit_monthly": limit, "since": since, "last_sample_at": _z(last[1]) if last else None,
+            "last_sample_receipt_id": last[2] if last else None,
+            "samples_last_24h": sum(now - timedelta(hours=24) < r[0] <= now for r in runs)}
+
+
 def build(data_dir: Path, now: datetime) -> dict[str, object]:
     """All derived files as {relative path: content}."""
     data_dir = Path(data_dir)
@@ -267,6 +311,9 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
         shown_rids.add(fault["receipt_id"])
     if ref.get("key_usage"):
         shown_rids.add(ref["key_usage"]["receipt_id"])
+    plan_hdr = plan(data_dir, recs, ref.get("key_usage"), now)
+    if plan_hdr["last_sample_receipt_id"]:
+        shown_rids.add(plan_hdr["last_sample_receipt_id"])
     assets = []
     for rid, wks in per_asset.items():
         m = meta.get(rid, {})
@@ -338,7 +385,8 @@ def build(data_dir: Path, now: datetime) -> dict[str, object]:
         "state_since": _z(calendar.state_since(now)), "next_open": _z(calendar.next_open(now)),
         "header": {"n_away_1pct": away, "n_tracked": tracked, "ref_friday_close_ts": _z(ref_w.close),
                    "as_of": as_of, "receipt_id": head_rid, "source": head_src, "last_fault": fault,
-                   "key_usage": ref.get("key_usage")},
+                   "key_usage": ref.get("key_usage"),
+                   "plan": plan_hdr},
         "overall": {"n_assets": len(per_asset), "n_weekends": len(weekends_out), "n_asset_weekends": len(all_w),
                     "n_scored": len(all_scored), "n_stuck": sum(w["stuck"] for w in all_scored),
                     "stick_rate": _rate(sum(w["stuck"] for w in all_scored), len(all_scored)),
@@ -415,7 +463,13 @@ def write(data_dir: Path, now: datetime) -> dict:
     """Write data/derived/; returns counts of written and unchanged files."""
     out_dir = Path(data_dir) / "derived"
     written = same = 0
-    for rel, content in build(data_dir, now).items():
+    files = build(data_dir, now)
+    pl = files["summary.json"]["header"]["plan"]
+    state_p = Path(data_dir) / "state" / "plan_since.json"
+    if pl["name"] != "unknown" and pl["since"] and (not state_p.exists() or json.loads(state_p.read_text()).get("name") != pl["name"]):
+        state_p.parent.mkdir(parents=True, exist_ok=True)
+        state_p.write_text(json.dumps({"name": pl["name"], "since": pl["since"]}, indent=1) + "\n")
+    for rel, content in files.items():
         p = out_dir / rel
         text = json.dumps(content, sort_keys=True, separators=(",", ":") if rel.startswith("asset/") else None,
                           indent=None if rel.startswith(("asset/", "receipts/")) else 1) + "\n"

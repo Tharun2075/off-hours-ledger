@@ -148,3 +148,46 @@ def test_weeknights_two_night_fixture(tmp_path):
                   "receipt_id": rid}
     assert f"receipts/{rid}.json" in files
     assert files["summary.json"]["overall"]["n_asset_weekends"] == 0  # weekends stay separate
+
+
+def _live(ts, ok=True, history=False):
+    return {"receipt_id": "r" + ts[8:10] + ts[11:13] + ts[14:16] + ts[17:19], "ts": ts, "endpoint": "/v5/real-world-assets/quotes/latest", "http_status": 200 if ok else 403,
+            "error_code": "0" if ok else "1006",
+            "raw_path": "data/raw/backfill/x.json.gz" if history else "data/raw/2026/12/01/x.json.gz"}
+
+
+def test_plan_names_by_credit_limit(tmp_path):
+    for limit, name in ((15000, "Basic"), (30000, "Startup (hackathon)"), (None, "unknown"), (500, "unknown")):
+        assert publish.plan(tmp_path, [], {"month_limit": limit}, NOW)["name"] == name
+    assert publish.plan(tmp_path, [], None, NOW)["name"] == "unknown"
+
+
+def test_plan_counts_runs_not_chunk_calls(tmp_path):
+    now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+    recs = [_live("2026-11-30T19:21:54Z"), _live("2026-11-30T19:21:58Z"),      # run 1 (two chunks)
+            _live("2026-12-01T01:11:02Z"), _live("2026-12-01T01:11:05Z"), _live("2026-12-01T01:11:09Z"),
+            _live("2026-12-01T11:41:00Z"), _live("2026-12-01T11:50:00Z", ok=False),   # refused call is no sample
+            _live("2026-12-01T11:45:00Z", history=True)]                       # backfill is no sample
+    p = publish.plan(tmp_path, recs, {"month_limit": 15000}, now)
+    assert p == {"name": "Basic", "credit_limit_monthly": 15000, "since": "2026-11-30T19:21:54Z",
+                 "last_sample_at": "2026-12-01T11:41:00Z", "last_sample_receipt_id": "r01114100",
+                 "samples_last_24h": 3}
+
+
+def test_plan_since_survives_in_state_and_resets_on_change(tmp_path):
+    now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+    recs = [_live("2026-11-30T19:21:54Z"), _live("2026-12-01T11:41:00Z")]
+    (tmp_path / "state").mkdir()
+    (tmp_path / "state" / "plan_since.json").write_text('{"name": "Startup (hackathon)", "since": "2026-11-20T00:00:00Z"}')
+    assert publish.plan(tmp_path, recs, {"month_limit": 30000}, now)["since"] == "2026-11-20T00:00:00Z"
+    # plan changed to Basic: since = the first sample seen on it
+    assert publish.plan(tmp_path, recs, {"month_limit": 15000}, now)["since"] == "2026-12-01T11:41:00Z"
+
+
+def test_write_keeps_plan_state_file_idempotent(tmp_path):
+    src, data = tmp_path / "bf", tmp_path / "repo" / "data"
+    make_backfill(src)
+    backfill.import_dir(src, data)
+    publish.write(data, NOW)
+    assert publish.build(data, NOW)["summary.json"]["header"]["plan"]["name"] == "unknown"  # no key info yet
+    assert not (data / "state" / "plan_since.json").exists()

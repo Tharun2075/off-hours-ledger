@@ -26,6 +26,16 @@ every tracked security with its weekend record, an hourly chart per weekend, and
 the bundled sample and says "sample data". No API key is ever sent to the browser.
 Informational purposes only. Not financial advice.
 
+## Running on the free key
+
+Under the credits chip the page prints one line: "Running on the CoinMarketCap Basic plan since <date> · last sample
+<time> UTC · <n> samples in the last 24 h". The plan name comes from the monthly credit limit that `/v1/key/info`
+reports (15,000 is Basic); the date is the first sample made on that plan; the sample time opens its receipt, and
+the line turns "stale" if the newest sample is older than 45 minutes. Samples are triggered every 15 minutes; the
+count is what actually landed. Check it yourself in the live
+[summary.json](https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/main/data/derived/summary.json)
+(`header.plan`) or the [run list](https://github.com/Tharun2075/off-hours-ledger/actions/workflows/sample.yml).
+
 ## Who it is for
 
 - People who hold or track tokenized securities and want to know how often weekend prices carried into Monday.
