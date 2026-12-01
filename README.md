@@ -153,7 +153,7 @@ Output of `uv run pytest -q -k "fault or error or 100"` (1 Dec 2026):
 
 ```
 ............                                                             [100%]
-12 passed, 82 deselected in 0.40s
+12 passed, 95 deselected in 0.44s
 ```
 
 The same run with `-v`:
@@ -173,7 +173,7 @@ tests/test_venues.py::test_off_by_default_makes_no_call PASSED
 tests/test_venues.py::test_1006_is_recorded_once_and_never_retried PASSED
 ```
 
-The full suite: `uv run pytest -q` gives `103 passed in 0.82s` (1 Dec 2026).
+The full suite: `uv run pytest -q` gives `107 passed in 1.24s` (1 Dec 2026).
 
 ## Budget
 
