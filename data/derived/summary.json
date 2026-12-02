@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T00:01:11Z",
+ "generated_at": "2026-12-02T00:16:09Z",
  "header": {
   "as_of": "2026-12-02T00:01:04Z",
   "key_usage": {
@@ -19,7 +19,7 @@
    "last_sample_at": "2026-12-02T00:01:09Z",
    "last_sample_receipt_id": "fdf09682e04d",
    "name": "Basic",
-   "samples_last_24h": 21,
+   "samples_last_24h": 20,
    "since": "2026-11-30T19:21:54Z"
   },
   "receipt_id": "7624977da4ab",
