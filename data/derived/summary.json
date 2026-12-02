@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-02T20:05:33Z",
+ "generated_at": "2026-12-02T21:05:49Z",
  "header": {
-  "as_of": "2026-12-02T20:05:26Z",
+  "as_of": "2026-12-02T21:05:46Z",
   "key_usage": {
    "day_used": 9,
    "month_left": 14641,
@@ -12,21 +12,21 @@
    "ts": "2026-12-02T00:01:10Z"
   },
   "last_fault": null,
-  "n_away_1pct": 281,
+  "n_away_1pct": 279,
   "n_tracked": 361,
   "plan": {
    "credit_limit_monthly": 15000,
-   "last_sample_at": "2026-12-02T20:05:32Z",
-   "last_sample_receipt_id": "b2b213749935",
+   "last_sample_at": "2026-12-02T21:05:48Z",
+   "last_sample_receipt_id": "8a1948c49363",
    "name": "Basic",
    "samples_last_24h": 20,
    "since": "2026-11-30T19:21:54Z"
   },
-  "receipt_id": "21a3654b893c",
+  "receipt_id": "8a1948c49363",
   "ref_friday_close_ts": "2026-11-27T18:00:00Z",
   "source": "live"
  },
- "market_state": "open",
+ "market_state": "closed",
  "next_open": "2026-12-03T14:30:00Z",
  "overall": {
   "median_abs_drift_pct": 1.29,
@@ -37,7 +37,7 @@
   "n_weekends": 5,
   "stick_rate": 0.8397
  },
- "state_since": "2026-12-02T14:30:00Z",
+ "state_since": "2026-12-02T21:00:00Z",
  "weekends": [
   {
    "friday": "2026-10-30",
