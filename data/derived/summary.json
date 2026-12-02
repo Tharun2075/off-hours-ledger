@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-02T15:34:31Z",
+ "generated_at": "2026-12-02T16:04:40Z",
  "header": {
-  "as_of": "2026-12-02T14:04:06Z",
+  "as_of": "2026-12-02T16:04:35Z",
   "key_usage": {
    "day_used": 9,
    "month_left": 14641,
@@ -12,17 +12,17 @@
    "ts": "2026-12-02T00:01:10Z"
   },
   "last_fault": null,
-  "n_away_1pct": 273,
+  "n_away_1pct": 277,
   "n_tracked": 361,
   "plan": {
    "credit_limit_monthly": 15000,
-   "last_sample_at": "2026-12-02T14:04:08Z",
-   "last_sample_receipt_id": "d6cb39a2ba5b",
+   "last_sample_at": "2026-12-02T16:04:39Z",
+   "last_sample_receipt_id": "93b927cbd971",
    "name": "Basic",
-   "samples_last_24h": 20,
+   "samples_last_24h": 21,
    "since": "2026-11-30T19:21:54Z"
   },
-  "receipt_id": "01120f450945",
+  "receipt_id": "aa55c784ea31",
   "ref_friday_close_ts": "2026-11-27T18:00:00Z",
   "source": "live"
  },
@@ -96,9 +96,9 @@
   "median_abs_drift_pct": 1.11,
   "n_asset_nights": 5240,
   "n_nights": 15,
-  "n_scored": 4418,
-  "n_stuck": 3158,
+  "n_scored": 4734,
+  "n_stuck": 3393,
   "receipt_id": "d6cb39a2ba5b",
-  "stick_rate": 0.7148
+  "stick_rate": 0.7167
  }
 }
