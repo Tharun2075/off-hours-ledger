@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T14:39:26Z",
+ "generated_at": "2026-12-03T15:39:39Z",
  "header": {
   "as_of": "2026-12-03T14:09:15Z",
   "key_usage": {
@@ -92,13 +92,13 @@
  ],
  "weeknights": {
   "first_night": "2026-11-02",
-  "last_night": "2026-12-01",
+  "last_night": "2026-12-02",
   "median_abs_drift_pct": 1.11,
-  "n_asset_nights": 5240,
-  "n_nights": 15,
+  "n_asset_nights": 5602,
+  "n_nights": 16,
   "n_scored": 4734,
   "n_stuck": 3393,
-  "receipt_id": "d6cb39a2ba5b",
+  "receipt_id": "d01c86e08307",
   "stick_rate": 0.7167
  }
 }
