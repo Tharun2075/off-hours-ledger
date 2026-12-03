@@ -28,10 +28,10 @@
   "n_stuck": 912,
   "n_tokens": 1218,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
-   "cdfe2cb8f9a0",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
+   "fd940c3300c5",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -67,10 +67,10 @@
   "n_stuck": 599,
   "n_tokens": 251,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
-   "cdfe2cb8f9a0",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
+   "fd940c3300c5",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -106,10 +106,10 @@
   "n_stuck": 813,
   "n_tokens": 592,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
-   "cdfe2cb8f9a0",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
+   "fd940c3300c5",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -145,10 +145,10 @@
   "n_stuck": 692,
   "n_tokens": 328,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
-   "cdfe2cb8f9a0",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
+   "fd940c3300c5",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -184,10 +184,10 @@
   "n_stuck": 453,
   "n_tokens": 123,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
-   "cdfe2cb8f9a0",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
+   "fd940c3300c5",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -223,10 +223,10 @@
   "n_stuck": 415,
   "n_tokens": 111,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
-   "cdfe2cb8f9a0",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
+   "fd940c3300c5",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -262,10 +262,10 @@
   "n_stuck": 308,
   "n_tokens": 71,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
-   "cdfe2cb8f9a0",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
+   "fd940c3300c5",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -301,7 +301,7 @@
   "n_stuck": 94,
   "n_tokens": 91,
   "receipt_ids": [
-   "310be6225fac",
+   "20632d3a508c",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -313,20 +313,20 @@
   "detail_receipt_id": null,
   "issuer_id": "6a2d54b697c45356b1a634f4",
   "issuer_name": "Backpack",
-  "median_abs_drift_pct": 1.98,
-  "n_asset_weekends": 70,
-  "n_assets": 14,
-  "n_scored": 70,
-  "n_stuck": 57,
+  "median_abs_drift_pct": 1.87,
+  "n_asset_weekends": 75,
+  "n_assets": 15,
+  "n_scored": 75,
+  "n_stuck": 61,
   "n_tokens": 16,
   "receipt_ids": [
-   "310be6225fac",
-   "6fc494eaeba3",
-   "a88f2bdfba5f",
+   "20632d3a508c",
+   "b5485ff84932",
+   "d582b68d07bb",
    "888bf96acbe2"
   ],
   "source": "asset_level",
-  "stick_rate": 0.8143,
+  "stick_rate": 0.8133,
   "website": "https://backpack.exchange"
  },
  {
@@ -341,7 +341,7 @@
   "n_stuck": 50,
   "n_tokens": 12,
   "receipt_ids": [
-   "310be6225fac",
+   "20632d3a508c",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -360,7 +360,7 @@
   "n_stuck": 8,
   "n_tokens": 22,
   "receipt_ids": [
-   "310be6225fac",
+   "20632d3a508c",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -379,7 +379,7 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "310be6225fac",
+   "20632d3a508c",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -398,7 +398,7 @@
   "n_stuck": 3,
   "n_tokens": 1,
   "receipt_ids": [
-   "310be6225fac",
+   "20632d3a508c",
    "888bf96acbe2"
   ],
   "source": "asset_level",
@@ -417,7 +417,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "310be6225fac",
+   "20632d3a508c",
    "888bf96acbe2"
   ],
   "source": "asset_level",
