@@ -28,10 +28,10 @@
   "n_stuck": 912,
   "n_tokens": 1218,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "dd4c3e612623",
-   "fc0936e33963",
+   "0a34bdd695d1",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -39,8 +39,25 @@
   "website": "https://assets.backed.fi/"
  },
  {
-  "detail": null,
-  "detail_receipt_id": null,
+  "detail": {
+   "n_linked": 251,
+   "n_listed": 250,
+   "sample": [
+    "MRVLc",
+    "PYPLc",
+    "GOOGLc",
+    "AEOc",
+    "WENc",
+    "RDDTc",
+    "AMZNc",
+    "ASTSc",
+    "AAPLc",
+    "DUOLc",
+    "CAKEc",
+    "LLYc"
+   ]
+  },
+  "detail_receipt_id": "60b2449a4501",
   "issuer_id": "6a72fe7072996604d45c6733",
   "issuer_name": "Coinbase",
   "median_abs_drift_pct": 1.47,
@@ -50,10 +67,10 @@
   "n_stuck": 599,
   "n_tokens": 251,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "dd4c3e612623",
-   "fc0936e33963",
+   "0a34bdd695d1",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -89,10 +106,10 @@
   "n_stuck": 813,
   "n_tokens": 592,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "dd4c3e612623",
-   "fc0936e33963",
+   "0a34bdd695d1",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -100,8 +117,25 @@
   "website": "https://ondo.finance/"
  },
  {
-  "detail": null,
-  "detail_receipt_id": null,
+  "detail": {
+   "n_linked": 331,
+   "n_listed": 250,
+   "sample": [
+    "TSLA",
+    "NVDA",
+    "CRCL",
+    null,
+    "XAG",
+    "XAU",
+    "XCU",
+    "IXIC",
+    "MU",
+    "GOOGL",
+    "AMZN",
+    "INTC"
+   ]
+  },
+  "detail_receipt_id": "f9f143d3567e",
   "issuer_id": "695e11f774b54210f3b95dc3",
   "issuer_name": "NA (Derivatives)",
   "median_abs_drift_pct": 1.69,
@@ -111,10 +145,10 @@
   "n_stuck": 692,
   "n_tokens": 331,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "dd4c3e612623",
-   "fc0936e33963",
+   "0a34bdd695d1",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -122,8 +156,25 @@
   "website": null
  },
  {
-  "detail": null,
-  "detail_receipt_id": null,
+  "detail": {
+   "n_linked": 123,
+   "n_listed": 123,
+   "sample": [
+    "MUB",
+    "CRCLB",
+    "TSLAB",
+    "NVDAB",
+    "SNDKB",
+    "SPCXB",
+    "MSTRB",
+    "AMDB",
+    "EWYB",
+    "INTCB",
+    "MSFTB",
+    "PLTRB"
+   ]
+  },
+  "detail_receipt_id": "b0871fba9525",
   "issuer_id": "6a2aed5097c45356b1a5f710",
   "issuer_name": "bStocks",
   "median_abs_drift_pct": 2.31,
@@ -133,10 +184,10 @@
   "n_stuck": 453,
   "n_tokens": 123,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "dd4c3e612623",
-   "fc0936e33963",
+   "0a34bdd695d1",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -144,8 +195,25 @@
   "website": null
  },
  {
-  "detail": null,
-  "detail_receipt_id": null,
+  "detail": {
+   "n_linked": 111,
+   "n_listed": 111,
+   "sample": [
+    "SPCX",
+    "NVDA",
+    "QQQ",
+    "AMD",
+    "NFLX",
+    "PLTR",
+    "RKLB",
+    "TSLA",
+    "CRWV",
+    "ARM",
+    "SPY",
+    "MSFT"
+   ]
+  },
+  "detail_receipt_id": "0ffc152e97c5",
   "issuer_id": "6a465832fbe3004b1a0ea2dd",
   "issuer_name": "Robinhood",
   "median_abs_drift_pct": 1.9,
@@ -155,10 +223,10 @@
   "n_stuck": 415,
   "n_tokens": 111,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "dd4c3e612623",
-   "fc0936e33963",
+   "0a34bdd695d1",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -166,8 +234,25 @@
   "website": "https://robinhood.com/us/en/"
  },
  {
-  "detail": null,
-  "detail_receipt_id": null,
+  "detail": {
+   "n_linked": 71,
+   "n_listed": 71,
+   "sample": [
+    "rAAPL",
+    "rSMCI",
+    "rSOXL",
+    "rAMD",
+    "rMETA",
+    "rAMZN",
+    "rAVGO",
+    "rNVDA",
+    "rQQQ",
+    "rTSM",
+    "rLLY",
+    "rMSFT"
+   ]
+  },
+  "detail_receipt_id": "fcef191cac5a",
   "issuer_id": "6a43600c282e7240b76c8bbb",
   "issuer_name": "Reality",
   "median_abs_drift_pct": 2.56,
@@ -177,10 +262,10 @@
   "n_stuck": 308,
   "n_tokens": 71,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "dd4c3e612623",
-   "fc0936e33963",
+   "0a34bdd695d1",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -188,8 +273,25 @@
   "website": null
  },
  {
-  "detail": null,
-  "detail_receipt_id": null,
+  "detail": {
+   "n_linked": 91,
+   "n_listed": 91,
+   "sample": [
+    "NVDA.D",
+    "NFLX.D",
+    "MSFT.D",
+    "META.D",
+    "DIS.D",
+    "PYPL.D",
+    "AAPL.D",
+    "COIN.D",
+    "TSLA.D",
+    "USFR.D",
+    "SPY.D",
+    "PFE.D"
+   ]
+  },
+  "detail_receipt_id": "679cb30ef9cf",
   "issuer_id": "688c6172abae9b5b9fb30359",
   "issuer_name": "Dinari Assets",
   "median_abs_drift_pct": 1.15,
@@ -199,7 +301,7 @@
   "n_stuck": 94,
   "n_tokens": 91,
   "receipt_ids": [
-   "a9a0f453c35b",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -218,9 +320,9 @@
   "n_stuck": 61,
   "n_tokens": 17,
   "receipt_ids": [
-   "3eed3982c106",
-   "a9a0f453c35b",
-   "fc0936e33963",
+   "69f277cfb93b",
+   "93ca050cf9e5",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -239,7 +341,7 @@
   "n_stuck": 50,
   "n_tokens": 12,
   "receipt_ids": [
-   "a9a0f453c35b",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -258,7 +360,7 @@
   "n_stuck": 8,
   "n_tokens": 22,
   "receipt_ids": [
-   "a9a0f453c35b",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -277,7 +379,7 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "a9a0f453c35b",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -296,7 +398,7 @@
   "n_stuck": 3,
   "n_tokens": 1,
   "receipt_ids": [
-   "a9a0f453c35b",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
@@ -315,7 +417,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "a9a0f453c35b",
+   "bc533076afda",
    "017919f08b17"
   ],
   "source": "asset_level",
