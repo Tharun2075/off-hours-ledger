@@ -28,10 +28,10 @@
   "n_stuck": 912,
   "n_tokens": 1218,
   "receipt_ids": [
-   "25906fae407c",
-   "2f3c6b648149",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "1b1d056bff55",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -67,10 +67,10 @@
   "n_stuck": 599,
   "n_tokens": 251,
   "receipt_ids": [
-   "25906fae407c",
-   "2f3c6b648149",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "1b1d056bff55",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -106,10 +106,10 @@
   "n_stuck": 813,
   "n_tokens": 592,
   "receipt_ids": [
-   "25906fae407c",
-   "2f3c6b648149",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "1b1d056bff55",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -138,21 +138,21 @@
   "detail_receipt_id": "39a3f85cb9fa",
   "issuer_id": "695e11f774b54210f3b95dc3",
   "issuer_name": "NA (Derivatives)",
-  "median_abs_drift_pct": 1.69,
-  "n_asset_weekends": 840,
-  "n_assets": 176,
-  "n_scored": 827,
-  "n_stuck": 692,
+  "median_abs_drift_pct": 1.68,
+  "n_asset_weekends": 845,
+  "n_assets": 177,
+  "n_scored": 832,
+  "n_stuck": 694,
   "n_tokens": 331,
   "receipt_ids": [
-   "25906fae407c",
-   "2f3c6b648149",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "1b1d056bff55",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
-  "stick_rate": 0.8368,
+  "stick_rate": 0.8341,
   "website": null
  },
  {
@@ -184,10 +184,10 @@
   "n_stuck": 453,
   "n_tokens": 123,
   "receipt_ids": [
-   "25906fae407c",
-   "2f3c6b648149",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "1b1d056bff55",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -223,10 +223,10 @@
   "n_stuck": 415,
   "n_tokens": 111,
   "receipt_ids": [
-   "25906fae407c",
-   "2f3c6b648149",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "1b1d056bff55",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -262,10 +262,10 @@
   "n_stuck": 308,
   "n_tokens": 71,
   "receipt_ids": [
-   "25906fae407c",
-   "2f3c6b648149",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "1b1d056bff55",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -301,7 +301,7 @@
   "n_stuck": 94,
   "n_tokens": 91,
   "receipt_ids": [
-   "cacc77e5f8da",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -320,9 +320,9 @@
   "n_stuck": 61,
   "n_tokens": 17,
   "receipt_ids": [
-   "25906fae407c",
-   "9bacb6090f16",
-   "cacc77e5f8da",
+   "39f842c6cbea",
+   "6144efd0868c",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -341,7 +341,7 @@
   "n_stuck": 50,
   "n_tokens": 12,
   "receipt_ids": [
-   "cacc77e5f8da",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -360,7 +360,7 @@
   "n_stuck": 8,
   "n_tokens": 22,
   "receipt_ids": [
-   "cacc77e5f8da",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -379,7 +379,7 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "cacc77e5f8da",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -398,7 +398,7 @@
   "n_stuck": 3,
   "n_tokens": 1,
   "receipt_ids": [
-   "cacc77e5f8da",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
@@ -417,7 +417,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "cacc77e5f8da",
+   "852a94a7787b",
    "7c2dd554fea5"
   ],
   "source": "asset_level",
