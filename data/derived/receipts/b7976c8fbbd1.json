@@ -1,0 +1,1 @@
+{"credit_count": 1, "endpoint": "/v5/real-world-assets/assets/list", "error_code": 0, "http": 200, "params": {"limit": 250, "start": 1}, "raw_url": "https://raw.githubusercontent.com/Tharun2075/off-hours-ledger/main/data/raw/2026/12/06/000839-v5-real-world-assets-assets-list-0.json.gz", "receipt_id": "b7976c8fbbd1", "ts": "2026-12-06T00:08:39Z"}
