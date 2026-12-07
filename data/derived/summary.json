@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-07T15:16:37Z",
+ "generated_at": "2026-12-07T15:31:52Z",
  "header": {
-  "as_of": "2026-12-07T15:15:46Z",
+  "as_of": "2026-12-07T15:30:48Z",
   "key_usage": {
    "day_used": 9,
    "month_left": 448511,
@@ -16,26 +16,26 @@
   "n_tracked": 362,
   "plan": {
    "credit_limit_monthly": 450000,
-   "last_sample_at": "2026-12-07T15:16:36Z",
-   "last_sample_receipt_id": "d5dd2a06e057",
+   "last_sample_at": "2026-12-07T15:31:51Z",
+   "last_sample_receipt_id": "b6d19c079d66",
    "name": "Startup (hackathon)",
    "samples_last_24h": 94,
    "since": "2026-12-03T00:06:31Z"
   },
-  "receipt_id": "48dce1230dd4",
+  "receipt_id": "9abcb68008cf",
   "ref_friday_close_ts": "2026-12-04T21:00:00Z",
   "source": "live"
  },
  "market_state": "open",
  "next_open": "2026-12-08T14:30:00Z",
  "overall": {
-  "median_abs_drift_pct": 1.29,
-  "n_asset_weekends": 1756,
-  "n_assets": 362,
-  "n_scored": 1609,
-  "n_stuck": 1351,
-  "n_weekends": 5,
-  "stick_rate": 0.8397
+  "median_abs_drift_pct": 1.22,
+  "n_asset_weekends": 2118,
+  "n_assets": 363,
+  "n_scored": 1923,
+  "n_stuck": 1620,
+  "n_weekends": 6,
+  "stick_rate": 0.8424
  },
  "state_since": "2026-12-07T14:30:00Z",
  "weekends": [
@@ -88,6 +88,16 @@
    "n_stuck": 262,
    "source": "backfill",
    "stick_rate": 0.8344
+  },
+  {
+   "friday": "2026-12-04",
+   "median_drift_pct": -0.15,
+   "monday": "2026-12-07",
+   "n_assets": 362,
+   "n_scored": 314,
+   "n_stuck": 269,
+   "source": "live",
+   "stick_rate": 0.8567
   }
  ],
  "weeknights": {
