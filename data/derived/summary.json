@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T19:36:01Z",
+ "generated_at": "2026-12-07T19:47:30Z",
  "header": {
   "as_of": "2026-12-07T18:01:19Z",
   "key_usage": {
@@ -19,7 +19,7 @@
    "last_sample_at": "2026-12-07T18:02:23Z",
    "last_sample_receipt_id": "54a49dc5cea8",
    "name": "Startup (hackathon)",
-   "samples_last_24h": 81,
+   "samples_last_24h": 80,
    "since": "2026-12-03T00:06:31Z"
   },
   "receipt_id": "3be536d47e80",
