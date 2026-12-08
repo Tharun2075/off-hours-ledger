@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-08T00:48:27Z",
+ "generated_at": "2026-12-08T01:03:50Z",
  "header": {
-  "as_of": "2026-12-07T23:02:27Z",
+  "as_of": "2026-12-08T01:02:44Z",
   "key_usage": {
    "day_used": 9,
-   "month_left": 448511,
+   "month_left": 448225,
    "month_limit": 450000,
-   "month_used": 1489,
-   "receipt_id": "79f7e4219f08",
+   "month_used": 1775,
+   "receipt_id": "6464b17acf47",
    "reset": "2027-01-01T00:00:00.000Z",
-   "ts": "2026-12-07T00:13:26Z"
+   "ts": "2026-12-08T01:03:50Z"
   },
   "last_fault": null,
-  "n_away_1pct": 225,
+  "n_away_1pct": 228,
   "n_tracked": 362,
   "plan": {
    "credit_limit_monthly": 450000,
-   "last_sample_at": "2026-12-07T23:03:35Z",
-   "last_sample_receipt_id": "8e4fa85b95c2",
+   "last_sample_at": "2026-12-08T01:03:49Z",
+   "last_sample_receipt_id": "9c7a627b3be0",
    "name": "Startup (hackathon)",
    "samples_last_24h": 64,
    "since": "2026-12-03T00:06:31Z"
   },
-  "receipt_id": "422c83941c52",
+  "receipt_id": "237101a4fa56",
   "ref_friday_close_ts": "2026-12-04T21:00:00Z",
   "source": "live"
  },
