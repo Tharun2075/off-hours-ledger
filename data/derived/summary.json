@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T15:21:19Z",
+ "generated_at": "2026-12-08T15:36:49Z",
  "header": {
   "as_of": "2026-12-08T14:05:29Z",
   "key_usage": {
@@ -19,7 +19,7 @@
    "last_sample_at": "2026-12-08T14:06:34Z",
    "last_sample_receipt_id": "8725b8dbcfab",
    "name": "Startup (hackathon)",
-   "samples_last_24h": 21,
+   "samples_last_24h": 20,
    "since": "2026-12-03T00:06:31Z"
   },
   "receipt_id": "7bf997dcbaa6",
@@ -102,13 +102,13 @@
  ],
  "weeknights": {
   "first_night": "2026-11-02",
-  "last_night": "2026-12-03",
-  "median_abs_drift_pct": 1.11,
-  "n_asset_nights": 5964,
-  "n_nights": 17,
+  "last_night": "2026-12-07",
+  "median_abs_drift_pct": 1.08,
+  "n_asset_nights": 6326,
+  "n_nights": 18,
   "n_scored": 5367,
   "n_stuck": 3858,
-  "receipt_id": "a08eb667bb65",
+  "receipt_id": "8725b8dbcfab",
   "stick_rate": 0.7188
  }
 }
