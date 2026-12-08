@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T20:07:42Z",
+ "generated_at": "2026-12-08T21:22:58Z",
  "header": {
   "as_of": "2026-12-08T20:06:35Z",
   "key_usage": {
@@ -19,14 +19,14 @@
    "last_sample_at": "2026-12-08T20:07:41Z",
    "last_sample_receipt_id": "f462c51f5ed1",
    "name": "Startup (hackathon)",
-   "samples_last_24h": 20,
+   "samples_last_24h": 19,
    "since": "2026-12-03T00:06:31Z"
   },
   "receipt_id": "deae89a2fece",
   "ref_friday_close_ts": "2026-12-04T21:00:00Z",
   "source": "live"
  },
- "market_state": "open",
+ "market_state": "closed",
  "next_open": "2026-12-09T14:30:00Z",
  "overall": {
   "median_abs_drift_pct": 1.22,
@@ -37,7 +37,7 @@
   "n_weekends": 6,
   "stick_rate": 0.8424
  },
- "state_since": "2026-12-08T14:30:00Z",
+ "state_since": "2026-12-08T21:00:00Z",
  "weekends": [
   {
    "friday": "2026-10-30",
