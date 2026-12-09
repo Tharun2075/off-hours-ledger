@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T14:11:42Z",
+ "generated_at": "2026-12-09T14:41:39Z",
  "header": {
   "as_of": "2026-12-09T14:10:33Z",
   "key_usage": {
@@ -26,8 +26,8 @@
   "ref_friday_close_ts": "2026-12-04T21:00:00Z",
   "source": "live"
  },
- "market_state": "closed",
- "next_open": "2026-12-09T14:30:00Z",
+ "market_state": "open",
+ "next_open": "2026-12-10T14:30:00Z",
  "overall": {
   "median_abs_drift_pct": 1.22,
   "n_asset_weekends": 2118,
@@ -37,7 +37,7 @@
   "n_weekends": 6,
   "stick_rate": 0.8424
  },
- "state_since": "2026-12-08T21:00:00Z",
+ "state_since": "2026-12-09T14:30:00Z",
  "weekends": [
   {
    "friday": "2026-10-30",
