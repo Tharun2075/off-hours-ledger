@@ -28,10 +28,10 @@
   "n_stuck": 1095,
   "n_tokens": 1218,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -67,10 +67,10 @@
   "n_stuck": 809,
   "n_tokens": 251,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -106,10 +106,10 @@
   "n_stuck": 966,
   "n_tokens": 592,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -145,10 +145,10 @@
   "n_stuck": 841,
   "n_tokens": 336,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -184,10 +184,10 @@
   "n_stuck": 555,
   "n_tokens": 126,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -223,10 +223,10 @@
   "n_stuck": 503,
   "n_tokens": 111,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -262,10 +262,10 @@
   "n_stuck": 373,
   "n_tokens": 71,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -301,7 +301,7 @@
   "n_stuck": 116,
   "n_tokens": 91,
   "receipt_ids": [
-   "633217e65ab5",
+   "3a2e02d18d22",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -320,10 +320,10 @@
   "n_stuck": 79,
   "n_tokens": 17,
   "receipt_ids": [
-   "2c3fc032b0e4",
-   "633217e65ab5",
-   "d224c3433234",
-   "e13d0b424350",
+   "3a2e02d18d22",
+   "4ce8c323b446",
+   "58688aa8cf03",
+   "7fa3cce03bd2",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -342,7 +342,7 @@
   "n_stuck": 61,
   "n_tokens": 12,
   "receipt_ids": [
-   "633217e65ab5",
+   "3a2e02d18d22",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -361,7 +361,7 @@
   "n_stuck": 9,
   "n_tokens": 22,
   "receipt_ids": [
-   "633217e65ab5",
+   "3a2e02d18d22",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -380,7 +380,7 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "633217e65ab5",
+   "3a2e02d18d22",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -399,7 +399,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "633217e65ab5",
+   "3a2e02d18d22",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -418,7 +418,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "633217e65ab5",
+   "3a2e02d18d22",
    "292fc03f11da"
   ],
   "source": "asset_level",
