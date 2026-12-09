@@ -28,10 +28,10 @@
   "n_stuck": 1095,
   "n_tokens": 1218,
   "receipt_ids": [
-   "12d142ee8c00",
-   "31a4facc9ed7",
-   "a13368410e83",
-   "a5281203883a",
+   "0e4e9bf9beda",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -60,21 +60,21 @@
   "detail_receipt_id": "784da5b4d672",
   "issuer_id": "6a72fe7072996604d45c6733",
   "issuer_name": "Coinbase",
-  "median_abs_drift_pct": 1.41,
-  "n_asset_weekends": 903,
-  "n_assets": 246,
-  "n_scored": 872,
-  "n_stuck": 714,
+  "median_abs_drift_pct": 1.46,
+  "n_asset_weekends": 1017,
+  "n_assets": 269,
+  "n_scored": 981,
+  "n_stuck": 809,
   "n_tokens": 251,
   "receipt_ids": [
-   "12d142ee8c00",
-   "31a4facc9ed7",
-   "a13368410e83",
-   "a5281203883a",
+   "0e4e9bf9beda",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
-  "stick_rate": 0.8188,
+  "stick_rate": 0.8247,
   "website": "https://www.coinbase.com/en-sg/tokenize"
  },
  {
@@ -106,10 +106,10 @@
   "n_stuck": 966,
   "n_tokens": 592,
   "receipt_ids": [
-   "12d142ee8c00",
-   "31a4facc9ed7",
-   "a13368410e83",
-   "a5281203883a",
+   "0e4e9bf9beda",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -145,10 +145,10 @@
   "n_stuck": 841,
   "n_tokens": 336,
   "receipt_ids": [
-   "12d142ee8c00",
-   "31a4facc9ed7",
-   "a13368410e83",
-   "a5281203883a",
+   "0e4e9bf9beda",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -184,10 +184,10 @@
   "n_stuck": 555,
   "n_tokens": 126,
   "receipt_ids": [
-   "12d142ee8c00",
-   "31a4facc9ed7",
-   "a13368410e83",
-   "a5281203883a",
+   "0e4e9bf9beda",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -223,10 +223,10 @@
   "n_stuck": 503,
   "n_tokens": 111,
   "receipt_ids": [
-   "12d142ee8c00",
-   "31a4facc9ed7",
-   "a13368410e83",
-   "a5281203883a",
+   "0e4e9bf9beda",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -262,10 +262,10 @@
   "n_stuck": 373,
   "n_tokens": 71,
   "receipt_ids": [
-   "12d142ee8c00",
-   "31a4facc9ed7",
-   "a13368410e83",
-   "a5281203883a",
+   "0e4e9bf9beda",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -301,7 +301,7 @@
   "n_stuck": 116,
   "n_tokens": 91,
   "receipt_ids": [
-   "a5281203883a",
+   "30f32bf3cf1d",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -320,9 +320,9 @@
   "n_stuck": 74,
   "n_tokens": 17,
   "receipt_ids": [
-   "12d142ee8c00",
-   "a13368410e83",
-   "a5281203883a",
+   "30f32bf3cf1d",
+   "79d04a934525",
+   "adea6996cbf0",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -341,7 +341,7 @@
   "n_stuck": 61,
   "n_tokens": 12,
   "receipt_ids": [
-   "a5281203883a",
+   "30f32bf3cf1d",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -360,7 +360,7 @@
   "n_stuck": 9,
   "n_tokens": 22,
   "receipt_ids": [
-   "a5281203883a",
+   "30f32bf3cf1d",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -379,7 +379,7 @@
   "n_stuck": 4,
   "n_tokens": 2,
   "receipt_ids": [
-   "a5281203883a",
+   "30f32bf3cf1d",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -398,7 +398,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "a5281203883a",
+   "30f32bf3cf1d",
    "292fc03f11da"
   ],
   "source": "asset_level",
@@ -417,7 +417,7 @@
   "n_stuck": 4,
   "n_tokens": 1,
   "receipt_ids": [
-   "a5281203883a",
+   "30f32bf3cf1d",
    "292fc03f11da"
   ],
   "source": "asset_level",
