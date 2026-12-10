@@ -1,7 +1,7 @@
 [
  {
   "asset_type": "stock",
-  "current_away_pct": -2.73,
+  "current_away_pct": -2.25,
   "issuers": [
    "Coinbase",
    "Ondo Assets"
@@ -19,7 +19,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -6.88,
+  "current_away_pct": -7.2,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -40,7 +40,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.95,
+  "current_away_pct": 0.72,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -65,7 +65,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.14,
+  "current_away_pct": 1.01,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -84,7 +84,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 3.87,
+  "current_away_pct": 3.34,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -104,7 +104,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.17,
+  "current_away_pct": 2.07,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -122,7 +122,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.01,
+  "current_away_pct": -3.98,
   "issuers": [
    "Coinbase",
    "Ondo Assets"
@@ -140,7 +140,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -6.89,
+  "current_away_pct": -6.77,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -159,7 +159,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -9.18,
+  "current_away_pct": -9.04,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -180,7 +180,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.81,
+  "current_away_pct": -1.54,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -199,7 +199,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.16,
+  "current_away_pct": 0.25,
   "issuers": [
    "Ondo Assets"
   ],
@@ -216,7 +216,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -20.25,
+  "current_away_pct": -20.1,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -234,7 +234,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.66,
+  "current_away_pct": 5.69,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -252,7 +252,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.71,
+  "current_away_pct": -6.16,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -271,7 +271,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.26,
+  "current_away_pct": -1.73,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -311,7 +311,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 8.22,
+  "current_away_pct": 8.08,
   "issuers": [
    "Backpack",
    "Coinbase",
@@ -333,7 +333,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.2,
+  "current_away_pct": -5.62,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -358,7 +358,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.13,
+  "current_away_pct": -1.08,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -378,7 +378,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.16,
+  "current_away_pct": -0.21,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -402,7 +402,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.03,
+  "current_away_pct": -1.74,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -461,7 +461,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 10.93,
+  "current_away_pct": 10.67,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -482,7 +482,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.83,
+  "current_away_pct": -2.27,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -505,7 +505,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.0,
+  "current_away_pct": -2.19,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -527,7 +527,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.74,
+  "current_away_pct": -5.01,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -548,7 +548,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.9,
+  "current_away_pct": 1.76,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -571,7 +571,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.5,
+  "current_away_pct": 0.37,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -589,7 +589,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -7.24,
+  "current_away_pct": -8.05,
   "issuers": [
    "Coinbase",
    "Reality",
@@ -608,7 +608,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.47,
+  "current_away_pct": 1.62,
   "issuers": [
    "Backed Assets"
   ],
@@ -625,7 +625,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.78,
+  "current_away_pct": -4.76,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -646,7 +646,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.69,
+  "current_away_pct": 2.36,
   "issuers": [
    "NA (Derivatives)",
    "Ondo Assets",
@@ -667,7 +667,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.54,
+  "current_away_pct": -0.85,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -687,7 +687,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.96,
+  "current_away_pct": -0.82,
   "issuers": [
    "bStocks"
   ],
@@ -721,7 +721,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -11.77,
+  "current_away_pct": -12.29,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -742,7 +742,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 3.81,
+  "current_away_pct": 3.39,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -762,7 +762,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.74,
+  "current_away_pct": 5.92,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)",
@@ -798,7 +798,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.44,
+  "current_away_pct": 0.43,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -834,7 +834,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.64,
+  "current_away_pct": -0.71,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -855,7 +855,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.29,
+  "current_away_pct": 4.84,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -873,7 +873,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.67,
+  "current_away_pct": -1.7,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -928,7 +928,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.15,
+  "current_away_pct": -2.87,
   "issuers": [
    "Backed Assets",
    "Coinbase"
@@ -981,7 +981,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.56,
+  "current_away_pct": -3.53,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1001,7 +1001,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.25,
+  "current_away_pct": -2.69,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -1040,7 +1040,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.88,
+  "current_away_pct": -2.85,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1097,7 +1097,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.04,
+  "current_away_pct": -5.72,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1134,7 +1134,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.01,
+  "current_away_pct": 0.02,
   "issuers": [
    "Ondo Assets"
   ],
@@ -1168,7 +1168,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.46,
+  "current_away_pct": -0.45,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1204,7 +1204,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 11.54,
+  "current_away_pct": 12.2,
   "issuers": [
    "Backed Assets",
    "Coinbase"
@@ -1222,7 +1222,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 3.94,
+  "current_away_pct": 4.59,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -1260,7 +1260,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.08,
+  "current_away_pct": -3.77,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1282,7 +1282,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 14.72,
+  "current_away_pct": 14.58,
   "issuers": [
    "Backed Assets",
    "Dinari Assets",
@@ -1305,7 +1305,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.25,
+  "current_away_pct": -1.23,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1324,7 +1324,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.93,
+  "current_away_pct": 1.44,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -1342,7 +1342,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.0,
+  "current_away_pct": -3.17,
   "issuers": [
    "Backed Assets",
    "Ondo Assets",
@@ -1362,7 +1362,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 6.97,
+  "current_away_pct": 7.0,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1381,7 +1381,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 7.8,
+  "current_away_pct": 7.63,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1404,7 +1404,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -8.77,
+  "current_away_pct": -9.24,
   "issuers": [
    "NA (Derivatives)",
    "Reality",
@@ -1423,7 +1423,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.9,
+  "current_away_pct": -2.57,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1444,7 +1444,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -15.5,
+  "current_away_pct": -15.85,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -1461,7 +1461,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -10.75,
+  "current_away_pct": -10.56,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -1482,7 +1482,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.54,
+  "current_away_pct": -4.0,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1503,7 +1503,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 9.78,
+  "current_away_pct": 9.25,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1544,7 +1544,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.89,
+  "current_away_pct": -0.87,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1564,7 +1564,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.2,
+  "current_away_pct": 4.88,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -1581,7 +1581,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.66,
+  "current_away_pct": -2.86,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1617,7 +1617,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.34,
+  "current_away_pct": 0.35,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1637,7 +1637,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.62,
+  "current_away_pct": 1.63,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -1655,7 +1655,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.07,
+  "current_away_pct": -2.47,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1676,7 +1676,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 3.65,
+  "current_away_pct": 1.18,
   "issuers": [
    "Backed Assets"
   ],
@@ -1710,7 +1710,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.41,
+  "current_away_pct": 2.8,
   "issuers": [
    "Backed Assets",
    "Coinbase"
@@ -1728,7 +1728,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.7,
+  "current_away_pct": 1.49,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1749,7 +1749,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -16.54,
+  "current_away_pct": -16.33,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)",
@@ -1786,7 +1786,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -2.37,
+  "current_away_pct": -2.52,
   "issuers": [
    "Reality",
    "Robinhood",
@@ -1805,7 +1805,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -0.93,
+  "current_away_pct": -1.01,
   "issuers": [
    "Ondo Assets"
   ],
@@ -1822,7 +1822,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.03,
+  "current_away_pct": 3.18,
   "issuers": [
    "Ondo Assets"
   ],
@@ -1857,7 +1857,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.12,
+  "current_away_pct": 0.19,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -1875,7 +1875,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.41,
+  "current_away_pct": 0.38,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -1898,7 +1898,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -6.65,
+  "current_away_pct": -7.51,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -1936,7 +1936,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.41,
+  "current_away_pct": -5.11,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -1973,7 +1973,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -6.44,
+  "current_away_pct": -6.43,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -1991,7 +1991,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 6.08,
+  "current_away_pct": 5.76,
   "issuers": [
    "Coinbase",
    "Robinhood",
@@ -2027,7 +2027,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 4.6,
+  "current_away_pct": 5.22,
   "issuers": [
    "Ondo Assets",
    "Reality",
@@ -2046,7 +2046,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -7.23,
+  "current_away_pct": -7.3,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -2064,7 +2064,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.86,
+  "current_away_pct": 1.19,
   "issuers": [
    "Ondo Assets"
   ],
@@ -2081,7 +2081,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.6,
+  "current_away_pct": 0.1,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -2099,7 +2099,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.52,
+  "current_away_pct": 1.43,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2137,7 +2137,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -7.07,
+  "current_away_pct": -7.45,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -2156,7 +2156,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.17,
+  "current_away_pct": -1.16,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2175,7 +2175,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.45,
+  "current_away_pct": -0.2,
   "issuers": [
    "Backed Assets",
    "Dinari Assets",
@@ -2196,7 +2196,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.3,
+  "current_away_pct": -5.59,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2216,7 +2216,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.85,
+  "current_away_pct": 0.54,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2236,7 +2236,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.08,
+  "current_away_pct": -0.2,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2259,7 +2259,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.26,
+  "current_away_pct": -1.32,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2284,7 +2284,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -10.61,
+  "current_away_pct": -10.77,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)",
@@ -2320,7 +2320,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.11,
+  "current_away_pct": -1.33,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -2340,7 +2340,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.27,
+  "current_away_pct": -1.39,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)"
@@ -2358,7 +2358,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.24,
+  "current_away_pct": -2.11,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -2377,7 +2377,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.06,
+  "current_away_pct": -5.31,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2398,7 +2398,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.11,
+  "current_away_pct": 4.93,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2421,7 +2421,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.61,
+  "current_away_pct": 0.14,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2475,7 +2475,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.58,
+  "current_away_pct": 2.48,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2494,7 +2494,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.55,
+  "current_away_pct": 0.56,
   "issuers": [
    "Ondo Assets"
   ],
@@ -2528,7 +2528,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.54,
+  "current_away_pct": -0.42,
   "issuers": [
    "Ondo Assets"
   ],
@@ -2563,7 +2563,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 4.28,
+  "current_away_pct": 4.2,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -2585,7 +2585,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.63,
+  "current_away_pct": -1.61,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -2603,7 +2603,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -0.53,
+  "current_away_pct": -1.16,
   "issuers": [
    "Ondo Assets"
   ],
@@ -2620,7 +2620,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.7,
+  "current_away_pct": -1.74,
   "issuers": [
    "Ondo Assets"
   ],
@@ -2654,7 +2654,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.12,
+  "current_away_pct": -4.59,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2677,7 +2677,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.13,
+  "current_away_pct": 2.55,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2697,7 +2697,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -8.43,
+  "current_away_pct": -9.39,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -2715,7 +2715,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.62,
+  "current_away_pct": 1.92,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)",
@@ -2735,7 +2735,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.58,
+  "current_away_pct": -3.89,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -2757,7 +2757,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.51,
+  "current_away_pct": -2.6,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2794,7 +2794,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.01,
+  "current_away_pct": -0.91,
   "issuers": [
    "Ondo Assets"
   ],
@@ -2828,7 +2828,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.91,
+  "current_away_pct": -1.94,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -2848,7 +2848,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -4.88,
+  "current_away_pct": -4.64,
   "issuers": [
    "Ondo Assets"
   ],
@@ -2883,7 +2883,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 7.15,
+  "current_away_pct": 6.91,
   "issuers": [
    "NA (Derivatives)",
    "Ondo Assets"
@@ -2901,7 +2901,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.3,
+  "current_away_pct": 0.45,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2921,7 +2921,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.08,
+  "current_away_pct": -3.34,
   "issuers": [
    "Reality"
   ],
@@ -2938,7 +2938,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.4,
+  "current_away_pct": -1.68,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -2958,7 +2958,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -50.69,
+  "current_away_pct": -50.78,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2978,7 +2978,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.42,
+  "current_away_pct": -0.62,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -2998,7 +2998,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.39,
+  "current_away_pct": -0.04,
   "issuers": [
    "bStocks"
   ],
@@ -3015,7 +3015,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 4.25,
+  "current_away_pct": 1.71,
   "issuers": [
    "Backed Assets",
    "bStocks"
@@ -3033,7 +3033,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -7.12,
+  "current_away_pct": -5.8,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)",
@@ -3052,7 +3052,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.87,
+  "current_away_pct": -0.33,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -3070,7 +3070,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.07,
+  "current_away_pct": -1.37,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3091,7 +3091,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.85,
+  "current_away_pct": -0.87,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3114,7 +3114,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.61,
+  "current_away_pct": -0.46,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -3150,7 +3150,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.48,
+  "current_away_pct": -5.04,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3190,7 +3190,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.72,
+  "current_away_pct": -3.71,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3228,7 +3228,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.86,
+  "current_away_pct": 0.93,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -3246,7 +3246,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.11,
+  "current_away_pct": 3.84,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3267,7 +3267,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.78,
+  "current_away_pct": -1.2,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3287,7 +3287,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 3.67,
+  "current_away_pct": 3.56,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3326,7 +3326,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.4,
+  "current_away_pct": -1.55,
   "issuers": [
    "NA (Derivatives)",
    "Ondo Assets",
@@ -3345,7 +3345,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.71,
+  "current_away_pct": 2.72,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3369,7 +3369,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.19,
+  "current_away_pct": -2.33,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3410,7 +3410,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.32,
+  "current_away_pct": -3.71,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3432,7 +3432,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.8,
+  "current_away_pct": -1.26,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3496,7 +3496,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.03,
+  "current_away_pct": 4.72,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3519,7 +3519,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 9.6,
+  "current_away_pct": 9.09,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -3555,7 +3555,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.21,
+  "current_away_pct": -1.17,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -3579,7 +3579,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -7.15,
+  "current_away_pct": -7.56,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -3597,7 +3597,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -2.38,
+  "current_away_pct": -2.99,
   "issuers": [
    "bStocks"
   ],
@@ -3632,7 +3632,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.43,
+  "current_away_pct": -4.77,
   "issuers": [
    "Backed Assets",
    "Reality",
@@ -3687,7 +3687,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -9.53,
+  "current_away_pct": -10.91,
   "issuers": [
    "Backed Assets",
    "Backpack"
@@ -3705,7 +3705,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 4.11,
+  "current_away_pct": 3.69,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3764,7 +3764,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.17,
+  "current_away_pct": 0.44,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -3801,7 +3801,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.35,
+  "current_away_pct": 0.05,
   "issuers": [
    "Backpack",
    "Coinbase",
@@ -3823,7 +3823,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.69,
+  "current_away_pct": -1.53,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3862,7 +3862,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 8.58,
+  "current_away_pct": 8.85,
   "issuers": [
    "NA (Derivatives)",
    "Robinhood",
@@ -3905,7 +3905,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -7.99,
+  "current_away_pct": -7.81,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -3923,7 +3923,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.91,
+  "current_away_pct": -0.76,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3943,7 +3943,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.0,
+  "current_away_pct": -2.22,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3964,7 +3964,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -8.22,
+  "current_away_pct": -8.21,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -3983,7 +3983,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.42,
+  "current_away_pct": -3.41,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4002,7 +4002,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -6.5,
+  "current_away_pct": -6.78,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -4022,7 +4022,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.52,
+  "current_away_pct": 1.53,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4041,7 +4041,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.77,
+  "current_away_pct": -0.94,
   "issuers": [
    "NA (Derivatives)",
    "Ondo Assets",
@@ -4077,7 +4077,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.21,
+  "current_away_pct": 0.53,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4100,7 +4100,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.66,
+  "current_away_pct": -2.65,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -4119,7 +4119,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -8.05,
+  "current_away_pct": -7.94,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)"
@@ -4175,7 +4175,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -3.14,
+  "current_away_pct": -3.87,
   "issuers": [
    "Backed Assets",
    "Dinari Assets",
@@ -4194,7 +4194,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.56,
+  "current_away_pct": -2.71,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -4213,7 +4213,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.38,
+  "current_away_pct": -5.48,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)"
@@ -4231,7 +4231,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.79,
+  "current_away_pct": -0.91,
   "issuers": [
    "Ondo Assets"
   ],
@@ -4283,7 +4283,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 6.73,
+  "current_away_pct": 6.71,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4304,7 +4304,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -7.86,
+  "current_away_pct": -8.34,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -4324,7 +4324,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.34,
+  "current_away_pct": -2.2,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4343,7 +4343,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.0,
+  "current_away_pct": -0.96,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4364,7 +4364,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.71,
+  "current_away_pct": 0.72,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -4401,7 +4401,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 4.45,
+  "current_away_pct": 4.17,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4424,7 +4424,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -9.73,
+  "current_away_pct": -9.8,
   "issuers": [
    "Coinbase",
    "Ondo Assets"
@@ -4442,7 +4442,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.68,
+  "current_away_pct": -2.41,
   "issuers": [
    "Backed Assets",
    "Coinbase"
@@ -4477,7 +4477,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 3.98,
+  "current_away_pct": 4.26,
   "issuers": [
    "Ondo Assets"
   ],
@@ -4494,7 +4494,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.73,
+  "current_away_pct": -1.75,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4516,7 +4516,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.11,
+  "current_away_pct": 1.74,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)",
@@ -4537,7 +4537,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.65,
+  "current_away_pct": -3.9,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4560,7 +4560,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.29,
+  "current_away_pct": 1.86,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -4578,7 +4578,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.12,
+  "current_away_pct": -1.21,
   "issuers": [
    "Backed Assets",
    "Hyperliquid Assets",
@@ -4619,7 +4619,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.75,
+  "current_away_pct": 1.6,
   "issuers": [
    "Backpack"
   ],
@@ -4636,7 +4636,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 17.18,
+  "current_away_pct": 17.06,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4655,7 +4655,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.18,
+  "current_away_pct": -2.43,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4677,7 +4677,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.33,
+  "current_away_pct": -0.43,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4697,7 +4697,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.46,
+  "current_away_pct": -1.45,
   "issuers": [
    "Ondo Assets"
   ],
@@ -4714,7 +4714,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.23,
+  "current_away_pct": 1.95,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)",
@@ -4735,7 +4735,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.77,
+  "current_away_pct": -2.18,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -4755,7 +4755,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -10.49,
+  "current_away_pct": -10.31,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4776,7 +4776,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.71,
+  "current_away_pct": 1.63,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4834,7 +4834,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 7.55,
+  "current_away_pct": 7.52,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)"
@@ -4887,7 +4887,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 10.0,
+  "current_away_pct": 10.85,
   "issuers": [
    "Coinbase"
   ],
@@ -4904,7 +4904,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.48,
+  "current_away_pct": 1.24,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -4922,7 +4922,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.52,
+  "current_away_pct": -2.51,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -4976,7 +4976,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -2.34,
+  "current_away_pct": -0.76,
   "issuers": [
    "Backed Assets",
    "Ondo Assets",
@@ -4995,7 +4995,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 3.01,
+  "current_away_pct": 2.63,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5014,7 +5014,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.51,
+  "current_away_pct": 0.52,
   "issuers": [
    "Backed Assets"
   ],
@@ -5031,7 +5031,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 7.11,
+  "current_away_pct": 6.9,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5051,7 +5051,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.2,
+  "current_away_pct": -0.19,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5070,7 +5070,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.06,
+  "current_away_pct": -0.34,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -5092,7 +5092,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -0.46,
+  "current_away_pct": -1.57,
   "issuers": [
    "Backed Assets",
    "Hyperliquid Assets",
@@ -5113,7 +5113,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.62,
+  "current_away_pct": -4.68,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5136,7 +5136,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -2.2,
+  "current_away_pct": -2.64,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5155,7 +5155,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -14.28,
+  "current_away_pct": -14.71,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5174,7 +5174,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.36,
+  "current_away_pct": 0.37,
   "issuers": [
    "Coinbase",
    "Ondo Assets",
@@ -5193,7 +5193,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -20.38,
+  "current_away_pct": -20.56,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -5217,7 +5217,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.25,
+  "current_away_pct": -1.31,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5237,7 +5237,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 11.11,
+  "current_away_pct": 10.96,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -5255,7 +5255,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 525.57,
+  "current_away_pct": 520.41,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -5291,7 +5291,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.92,
+  "current_away_pct": 1.88,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5313,7 +5313,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.51,
+  "current_away_pct": -1.44,
   "issuers": [
    "Backed Assets",
    "Coinbase"
@@ -5331,7 +5331,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.92,
+  "current_away_pct": -5.26,
   "issuers": [
    "Coinbase",
    "Ondo Assets"
@@ -5349,7 +5349,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -10.18,
+  "current_away_pct": -11.08,
   "issuers": [
    "Backed Assets",
    "Reality",
@@ -5368,7 +5368,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 7.4,
+  "current_away_pct": 8.81,
   "issuers": [
    "NA (Derivatives)",
    "Reality",
@@ -5387,7 +5387,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -2.96,
+  "current_away_pct": -3.44,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5407,7 +5407,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 4.22,
+  "current_away_pct": 4.15,
   "issuers": [
    "Backed Assets",
    "Backpack",
@@ -5434,7 +5434,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.33,
+  "current_away_pct": 2.49,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -5470,7 +5470,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.74,
+  "current_away_pct": 2.0,
   "issuers": [
    "Ondo Assets"
   ],
@@ -5487,7 +5487,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.16,
+  "current_away_pct": -1.15,
   "issuers": [
    "Backed Assets",
    "Dinari Assets",
@@ -5511,7 +5511,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 3.43,
+  "current_away_pct": 3.68,
   "issuers": [
    "Backed Assets",
    "Ondo Assets",
@@ -5531,7 +5531,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.84,
+  "current_away_pct": -4.1,
   "issuers": [
    "Reality",
    "bStocks"
@@ -5549,7 +5549,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.63,
+  "current_away_pct": -2.93,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -5584,7 +5584,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 5.23,
+  "current_away_pct": 5.24,
   "issuers": [
    "Ondo Assets"
   ],
@@ -5601,7 +5601,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.44,
+  "current_away_pct": -2.47,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5620,7 +5620,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.85,
+  "current_away_pct": -1.27,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5639,7 +5639,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -8.18,
+  "current_away_pct": -8.17,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5658,7 +5658,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.88,
+  "current_away_pct": 0.87,
   "issuers": [
    "Ondo Assets"
   ],
@@ -5675,7 +5675,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.62,
+  "current_away_pct": -0.61,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -5693,7 +5693,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -2.41,
+  "current_away_pct": -2.49,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5712,7 +5712,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.93,
+  "current_away_pct": -1.77,
   "issuers": [
    "Ondo Assets"
   ],
@@ -5729,7 +5729,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 2.48,
+  "current_away_pct": 2.47,
   "issuers": [
    "Backed Assets",
    "bStocks"
@@ -5747,7 +5747,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.5,
+  "current_away_pct": -1.49,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -5765,7 +5765,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.82,
+  "current_away_pct": -4.81,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -5783,7 +5783,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -3.65,
+  "current_away_pct": -3.98,
   "issuers": [
    "Backed Assets",
    "Ondo Assets",
@@ -5803,7 +5803,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -6.04,
+  "current_away_pct": -5.94,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5822,7 +5822,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -14.37,
+  "current_away_pct": -14.3,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5847,7 +5847,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -27.91,
+  "current_away_pct": -27.74,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -5865,7 +5865,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.31,
+  "current_away_pct": -5.84,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5887,7 +5887,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 2.8,
+  "current_away_pct": 2.5,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -5909,7 +5909,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.63,
+  "current_away_pct": -1.64,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5928,7 +5928,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.05,
+  "current_away_pct": -1.07,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -5947,7 +5947,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 5.86,
+  "current_away_pct": 5.91,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -5964,7 +5964,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -5.24,
+  "current_away_pct": -5.25,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6001,7 +6001,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.46,
+  "current_away_pct": -0.45,
   "issuers": [
    "NA (Derivatives)",
    "Robinhood"
@@ -6019,7 +6019,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.62,
+  "current_away_pct": -1.7,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6057,7 +6057,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -7.16,
+  "current_away_pct": -7.68,
   "issuers": [
    "Backed Assets",
    "Reality",
@@ -6077,7 +6077,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.11,
+  "current_away_pct": 0.16,
   "issuers": [
    "Dinari Assets",
    "Ondo Assets"
@@ -6112,7 +6112,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -0.22,
+  "current_away_pct": -0.19,
   "issuers": [
    "NA (Derivatives)",
    "Ondo Assets",
@@ -6131,7 +6131,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 0.63,
+  "current_away_pct": 0.51,
   "issuers": [
    "bStocks"
   ],
@@ -6148,7 +6148,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.57,
+  "current_away_pct": 0.73,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6185,7 +6185,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -7.61,
+  "current_away_pct": -7.74,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -6202,7 +6202,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.44,
+  "current_away_pct": -0.47,
   "issuers": [
    "Coinbase",
    "NA (Derivatives)"
@@ -6220,7 +6220,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.65,
+  "current_away_pct": -3.72,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6239,7 +6239,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 4.46,
+  "current_away_pct": 4.31,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6260,7 +6260,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.36,
+  "current_away_pct": -1.28,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -6278,7 +6278,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.56,
+  "current_away_pct": -0.47,
   "issuers": [
    "Backed Assets",
    "Ondo Assets"
@@ -6296,7 +6296,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.38,
+  "current_away_pct": -0.37,
   "issuers": [
    "Backed Assets",
    "Robinhood"
@@ -6314,7 +6314,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -3.31,
+  "current_away_pct": -3.57,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6334,7 +6334,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.12,
+  "current_away_pct": -4.11,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6373,7 +6373,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.63,
+  "current_away_pct": -0.48,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6430,7 +6430,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -8.34,
+  "current_away_pct": -2.92,
   "issuers": [
    "Robinhood"
   ],
@@ -6447,7 +6447,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -3.39,
+  "current_away_pct": -3.3,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -6481,7 +6481,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 0.76,
+  "current_away_pct": 0.61,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)",
@@ -6520,7 +6520,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -0.92,
+  "current_away_pct": -0.75,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6578,7 +6578,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.13,
+  "current_away_pct": -1.08,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -6595,7 +6595,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.46,
+  "current_away_pct": -2.12,
   "issuers": [
    "Backed Assets",
    "Coinbase",
@@ -6617,7 +6617,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.39,
+  "current_away_pct": -1.41,
   "issuers": [
    "Backed Assets",
    "bStocks"
@@ -6635,7 +6635,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -3.55,
+  "current_away_pct": -3.91,
   "issuers": [
    "Backed Assets",
    "bStocks"
@@ -6653,7 +6653,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -0.09,
+  "current_away_pct": 0.02,
   "issuers": [
    "Backed Assets",
    "bStocks"
@@ -6671,7 +6671,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 35.51,
+  "current_away_pct": 36.11,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -6706,7 +6706,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 9.91,
+  "current_away_pct": 9.92,
   "issuers": [
    "Backed Assets"
   ],
@@ -6723,7 +6723,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -4.49,
+  "current_away_pct": -4.48,
   "issuers": [
    "Backed Assets"
   ],
@@ -6740,7 +6740,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -10.54,
+  "current_away_pct": -11.53,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -6757,7 +6757,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.97,
+  "current_away_pct": -2.33,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -6775,7 +6775,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -1.63,
+  "current_away_pct": -1.68,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -6792,7 +6792,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": -2.18,
+  "current_away_pct": -2.5,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
@@ -6810,7 +6810,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 1.06,
+  "current_away_pct": 0.82,
   "issuers": [
    "Dinari Assets",
    "NA (Derivatives)",
@@ -6829,7 +6829,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -0.47,
+  "current_away_pct": -0.74,
   "issuers": [
    "NA (Derivatives)",
    "bStocks"
@@ -6847,7 +6847,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": -1.38,
+  "current_away_pct": -1.43,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -6898,7 +6898,7 @@
  },
  {
   "asset_type": "etf",
-  "current_away_pct": 4.26,
+  "current_away_pct": 4.36,
   "issuers": [
    "NA (Derivatives)"
   ],
@@ -6933,7 +6933,7 @@
  },
  {
   "asset_type": "stock",
-  "current_away_pct": 1.38,
+  "current_away_pct": 1.41,
   "issuers": [
    "Backed Assets",
    "NA (Derivatives)"
