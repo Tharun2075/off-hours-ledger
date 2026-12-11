@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-11T02:00:40Z",
+ "generated_at": "2026-12-11T18:02:14Z",
  "header": {
-  "as_of": "2026-12-10T23:03:08Z",
+  "as_of": "2026-12-11T18:00:51Z",
   "key_usage": {
    "day_used": 9,
-   "month_left": 448037,
+   "month_left": 447935,
    "month_limit": 450000,
-   "month_used": 1963,
-   "receipt_id": "18981e0c54d3",
+   "month_used": 2065,
+   "receipt_id": "12eacee2c5a3",
    "reset": "2027-01-01T00:00:00.000Z",
-   "ts": "2026-12-10T00:13:44Z"
+   "ts": "2026-12-11T18:02:13Z"
   },
   "last_fault": null,
-  "n_away_1pct": 301,
+  "n_away_1pct": 298,
   "n_tracked": 361,
   "plan": {
    "credit_limit_monthly": 450000,
-   "last_sample_at": "2026-12-10T23:04:30Z",
-   "last_sample_receipt_id": "ec0d39026a33",
+   "last_sample_at": "2026-12-11T18:02:12Z",
+   "last_sample_receipt_id": "c54d601c9d74",
    "name": "Startup (hackathon)",
-   "samples_last_24h": 20,
+   "samples_last_24h": 6,
    "since": "2026-12-03T00:06:31Z"
   },
-  "receipt_id": "b3b68fd07fd5",
+  "receipt_id": "c54d601c9d74",
   "ref_friday_close_ts": "2026-12-04T21:00:00Z",
   "source": "live"
  },
- "market_state": "closed",
- "next_open": "2026-12-11T14:30:00Z",
+ "market_state": "open",
+ "next_open": "2026-12-14T14:30:00Z",
  "overall": {
   "median_abs_drift_pct": 1.22,
   "n_asset_weekends": 2118,
@@ -37,7 +37,7 @@
   "n_weekends": 6,
   "stick_rate": 0.8424
  },
- "state_since": "2026-12-10T21:00:00Z",
+ "state_since": "2026-12-11T14:30:00Z",
  "weekends": [
   {
    "friday": "2026-10-30",
@@ -102,13 +102,13 @@
  ],
  "weeknights": {
   "first_night": "2026-11-02",
-  "last_night": "2026-12-09",
-  "median_abs_drift_pct": 1.0,
-  "n_asset_nights": 7050,
-  "n_nights": 20,
-  "n_scored": 6306,
-  "n_stuck": 4470,
-  "receipt_id": "96cfd810c84f",
-  "stick_rate": 0.7088
+  "last_night": "2026-12-10",
+  "median_abs_drift_pct": 0.97,
+  "n_asset_nights": 7412,
+  "n_nights": 21,
+  "n_scored": 6612,
+  "n_stuck": 4630,
+  "receipt_id": "ec0d39026a33",
+  "stick_rate": 0.7002
  }
 }
