@@ -178,5 +178,17 @@
   "open": "2026-12-07T14:30:00Z",
   "pct_changed": 87.0,
   "status": "not_asked"
+ },
+ {
+  "close": "2026-12-11T21:00:00Z",
+  "friday": "2026-12-11",
+  "n_asked": 0,
+  "n_asked_has_tokens": 0,
+  "n_changed": 0,
+  "n_ge2_points": 0,
+  "n_refused": 0,
+  "open": "2026-12-14T14:30:00Z",
+  "pct_changed": null,
+  "status": "not_asked"
  }
 ]
